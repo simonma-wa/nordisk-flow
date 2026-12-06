@@ -573,6 +573,26 @@
           </div>
         </div>
 
+        <!-- REAL HELLEBÆK DASHBOARD CAPTURES -->
+        <div id="hellebaek-gallery-wrap" class="mb-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span data-i18n="galEyebrow" class="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze block mb-1.5">
+                ÆGTE SKÆRMBILLEDER · LIVE DRIFT I HELLEBÆK
+              </span>
+              <h3 data-i18n="galTitle" class="font-serif text-2xl sm:text-3xl text-alabaster">
+                Direkte fra vægtavlen i Hellebæk
+              </h3>
+            </div>
+            <span data-i18n="galHint" class="font-mono text-[11px] text-alabaster/55">
+              Klik for fuld størrelse ↗
+            </span>
+          </div>
+          <div id="hellebaek-gallery" class="space-y-5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
         <!-- INTERACTIVE WALL-MOUNTED TABLET ("FAMILIETAVLEN") -->
         <div class="bg-[#0D0D0C] rounded-[28px] p-3 sm:p-4 lg:p-5 hairline-dark shadow-2xl mb-8">
           <div class="bg-[#151513] rounded-[20px] hairline-dark overflow-hidden">
@@ -617,6 +637,24 @@
               <span data-i18n="tabletFootLeft">Homey Pro (2026) · 100% lokal drift i Hellebæk-boligen</span>
               <span data-i18n="tabletFootRight" class="text-emerald-300/80">● Alle 13 varmezoner i balance</span>
             </div>
+          </div>
+        </div>
+
+        <!-- LORRAINE MULTI-TURN CONVERSATION SHOWCASE -->
+        <div id="lorraine-showcase-wrap" class="mb-12">
+          <div class="max-w-3xl mb-6">
+            <span data-i18n="convEyebrow" class="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze block mb-1.5">
+              LORRAINE I HVERDAGEN · EKSEMPELSAMTALER
+            </span>
+            <h3 data-i18n="convTitle" class="font-serif text-2xl sm:text-3xl text-alabaster mb-2">
+              Sådan taler familien med deres hus
+            </h3>
+            <p data-i18n="convSubtitle" class="text-sm text-alabaster/70 leading-relaxed">
+              Fire typiske samtaler fra hverdagen i Hellebæk — hvor Lorraine kombinerer energi, kalender, Aula/Zenbi, komfort og tryghed i ét naturligt svar.
+            </p>
+          </div>
+          <div id="lorraine-conversations" class="grid lg:grid-cols-2 gap-6">
+            <!-- Rendered by JS -->
           </div>
         </div>
 
@@ -1075,6 +1113,24 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- 17. DASHBOARD SCREENSHOT LIGHTBOX MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative max-w-6xl w-full bg-[#151513] rounded-2xl hairline-dark shadow-2xl overflow-hidden fade-soft max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 bg-[#191917] border-b border-charcoalLine flex items-start justify-between gap-4">
+        <div>
+          <h4 id="lightbox-title" class="font-serif text-xl sm:text-2xl text-alabaster"></h4>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-alabaster/70 mt-1"></p>
+        </div>
+        <button type="button" id="lightbox-close" aria-label="Luk billede" class="w-9 h-9 rounded-full bg-charcoalCard hairline-dark text-alabaster hover:border-bronze flex items-center justify-center transition-colors text-sm shrink-0">✕</button>
+      </div>
+      <div class="p-3 sm:p-5 bg-[#0D1017] overflow-auto flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[74vh] w-auto h-auto rounded-lg border border-white/10" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- INTERACTIVE APPLICATION SCRIPT (100% SELF-CONTAINED DA / EN)          -->
   <!-- ===================================================================== -->
   <script>
@@ -1117,6 +1173,12 @@
           flagEyebrow: 'FLAGSHIP REFERENCE · HELLEBÆK (3150)',
           flagTitle: 'Oplev Hellebæk-boligen live',
           flagSubtitle: 'Dette er ikke en konceptskitse — det er en rigtig kystvilla i Hellebæk, der hver dag kører på Homey Pro, Apple Silicon, Bosch, Danfoss, Bang & Olufsen og vores skræddersyede Familietavle. Prøv både tavlen og Lorraine herunder.',
+          galEyebrow: 'ÆGTE SKÆRMBILLEDER · LIVE DRIFT I HELLEBÆK',
+          galTitle: 'Direkte fra vægtavlen i Hellebæk',
+          galHint: 'Klik for fuld størrelse ↗',
+          convEyebrow: 'LORRAINE I HVERDAGEN · EKSEMPELSAMTALER',
+          convTitle: 'Sådan taler familien med deres hus',
+          convSubtitle: 'Fire typiske samtaler fra hverdagen i Hellebæk — hvor Lorraine kombinerer energi, kalender, Aula/Zenbi, komfort og tryghed i ét naturligt svar.',
           tabletLorraineBtn: 'Spørg Lorraine',
           tabletFootLeft: 'Homey Pro (2026) · 100% lokal drift i Hellebæk-boligen',
           tabletFootRight: '● Alle 13 varmezoner i balance',
@@ -1223,6 +1285,12 @@
           flagEyebrow: 'FLAGSHIP REFERENCE · HELLEBÆK (3150)',
           flagTitle: 'Experience The Hellebæk Residence Live',
           flagSubtitle: 'This is not a mockup — it is a real coastal villa in Hellebæk running daily on Homey Pro, Apple Silicon, Bosch, Danfoss, Bang & Olufsen, and our custom Family Display. Try both the wall display and Lorraine below.',
+          galEyebrow: 'REAL CAPTURES · LIVE IN HELLEBÆK',
+          galTitle: 'Straight from the Hellebæk wall dashboard',
+          galHint: 'Click to zoom ↗',
+          convEyebrow: 'LORRAINE IN EVERYDAY LIFE · EXAMPLE CONVERSATIONS',
+          convTitle: 'How the family talks with their home',
+          convSubtitle: 'Four typical everyday conversations in Hellebæk — where Lorraine combines energy, calendar, Aula/Zenbi, comfort, and security in one natural flow.',
           tabletLorraineBtn: 'Ask Lorraine',
           tabletFootLeft: 'Homey Pro (2026) · 100% local operation in Hellebæk',
           tabletFootRight: '● All 13 heating zones balanced',
@@ -1763,6 +1831,372 @@
                 ${d.pills.map(p => `<span class="px-3 py-1 rounded-full bg-travertine text-charcoal text-xs font-medium">${p}</span>`).join('')}
               </div>
             </div>
+          `;
+        }).join('');
+      }
+
+      // -------------------------------------------------------------------
+      // 7A. RENDER REAL HELLEBÆK DASHBOARD GALLERY + LIGHTBOX
+      // -------------------------------------------------------------------
+      const galleryData = [
+        {
+          id: 'heatpump',
+          src: 'assets/hellebaek-heatpump.png',
+          da: {
+            badge: 'COP 3.12 · 68% gratis luftvarme',
+            title: 'Bosch Compress 5800i · Live Varmepumpe & Energi-telemetri',
+            caption: 'Ægte realtidsvisning fra Hellebæk: 32,8°C fremløb → 28,1°C retur (ΔT 4,7°), 116,6 kWh produceret varme i dag med ~387 kr. sparet på gratis udeluft og 0% brug af el-patron.'
+          },
+          en: {
+            badge: 'COP 3.12 · 68% free air heat',
+            title: 'Bosch Compress 5800i · Live Heat Pump & Energy Telemetry',
+            caption: 'Real-time schematic from Hellebæk: 32.8°C supply → 28.1°C return (ΔT 4.7°), 116.6 kWh heat produced today with ~387 DKK saved from free outdoor air and 0% electric backup.'
+          }
+        },
+        {
+          id: 'rooms',
+          src: 'assets/hellebaek-rooms-climate.png',
+          da: {
+            badge: 'Multi-zone · Individuel styring',
+            title: 'Danfoss Ally · Rumtemperaturer & Zoner',
+            caption: 'Hvert rum har sin egen ønsketemperatur, ventilåbning, batteristatus og hurtige tilstande (At Home, Away, Pause, Holiday) — med automatisk pause ved åbne vinduer.'
+          },
+          en: {
+            badge: 'Multi-zone · Room-by-room control',
+            title: 'Danfoss Ally · Room Temperatures & Zones',
+            caption: 'Every room shows target temperature, valve opening, battery status, and one-tap modes (At Home, Away, Pause, Holiday) — with automatic pause when a window opens.'
+          }
+        },
+        {
+          id: 'ev',
+          src: 'assets/hellebaek-ev-charging.png',
+          da: {
+            badge: '+50,6 kWh · Mål 85%',
+            title: 'go-eCharger & Porsche Taycan 4S · DK2 Smartladning',
+            caption: 'Direkte kobling mellem Nord Pool DK2-spotpris, væglader og bilens batteri — lader automatisk til ønsket procent i nattens billigste timer med låst ladekabel.'
+          },
+          en: {
+            badge: '+50.6 kWh · Target 85%',
+            title: 'go-eCharger & Porsche Taycan 4S · DK2 Smart Charging',
+            caption: 'Direct link between Nord Pool DK2 spot prices, wallbox, and battery SoC — charging automatically during the cheapest night hours with locked cable.'
+          }
+        },
+        {
+          id: 'audit',
+          src: 'assets/hellebaek-lorraine-audit.png',
+          da: {
+            badge: 'Godkendte automatiseringer',
+            title: 'Lorraine · Selvlærende Hjemme-Audit',
+            caption: 'Lorraine gennemgår løbende Homey-flows, elpriser og husstandens vaner og foreslår konkrete forbedringer — her godkendt natlås-tjek kl. 22:30 og intelligent natladning.'
+          },
+          en: {
+            badge: 'Approved automations',
+            title: 'Lorraine · Autonomous Home Audit',
+            caption: 'Lorraine continuously audits Homey flows, energy usage, and habits to propose concrete improvements — including the approved 22:30 lock check and smart overnight EV charging.'
+          }
+        }
+      ];
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      function openLightbox(item) {
+        if (!lightboxModal || !lightboxImg || !lightboxTitle || !lightboxCaption) return;
+        const d = item[state.lang];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = d.title;
+        lightboxTitle.textContent = d.title;
+        lightboxCaption.textContent = d.caption;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+      lightboxModal?.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      function renderHellebaekGallery() {
+        const el = document.getElementById('hellebaek-gallery');
+        if (!el) return;
+        const isDa = state.lang === 'da';
+        const zoomLabel = isDa ? 'Forstør ↗' : 'Zoom ↗';
+
+        const cardHtml = (item, extraClass = '') => {
+          const d = item[state.lang];
+          return `
+            <button type="button" data-gal-id="${item.id}" class="group text-left bg-charcoalCard rounded-2xl hairline-dark hover:border-bronze/70 transition-all overflow-hidden flex flex-col justify-between ${extraClass}">
+              <div class="p-3 sm:p-4 bg-[#0D1017] border-b border-charcoalLine">
+                <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0D1017]">
+                  <img src="${item.src}" alt="${d.title}" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+                </div>
+              </div>
+              <div class="p-5 flex flex-col justify-between gap-3 flex-1">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-charcoal border border-bronze/40 text-bronze">${d.badge}</span>
+                    <span class="font-mono text-[11px] text-alabaster/45 group-hover:text-bronze transition-colors">${zoomLabel}</span>
+                  </div>
+                  <h4 class="font-serif text-xl sm:text-2xl text-alabaster mb-1.5">${d.title}</h4>
+                  <p class="text-xs sm:text-sm text-alabaster/70 leading-relaxed">${d.caption}</p>
+                </div>
+              </div>
+            </button>
+          `;
+        };
+
+        const [heatpump, rooms, ev, audit] = galleryData;
+        el.innerHTML = `
+          ${cardHtml(heatpump, 'w-full')}
+          <div class="grid lg:grid-cols-12 gap-5 items-stretch">
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              ${cardHtml(rooms, 'w-full')}
+              ${cardHtml(ev, 'w-full')}
+            </div>
+            <div class="lg:col-span-5 flex">
+              ${cardHtml(audit, 'w-full h-full')}
+            </div>
+          </div>
+        `;
+
+        el.querySelectorAll('[data-gal-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = galleryData.find(g => g.id === btn.dataset.galId);
+            if (found) openLightbox(found);
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 7B. RENDER LORRAINE MULTI-TURN CONVERSATION SHOWCASE
+      // -------------------------------------------------------------------
+      const lorraineConversationsData = [
+        {
+          id: 'morning',
+          da: {
+            scenario: '07:12 · Morgenoverblik, Aula & Kystbanen',
+            badge: 'Lokal AI · Live data',
+            turns: [
+              { role: 'user', text: 'Godmorgen Lorraine — hvad skal ungerne huske i dag, og hvornår skal jeg afsted mod København?' },
+              {
+                role: 'lorraine',
+                text: 'Godmorgen! På Aula har skolen idræt og udetur kl. 10:15 — med 6°C og frisk vind fra Øresund bør de få regnjakke med. På Zenbi er musikøvelsen rykket til 15:30. For at nå mødet kl. 09:00 bør du gå hjemmefra kl. 07:35 til Lokalbanen 940R (07:38) og videre med Kystbanen fra Helsingør kl. 07:46.',
+                actions: ['Aula & Zenbi synkroniseret', 'Rejseplanen 940R + RE tjekket', 'Vejrråd tilføjet']
+              },
+              { role: 'user', text: 'Jeg tager Taycanen i stedet. Er den klar, og gider du varme kabinen op?' },
+              {
+                role: 'lorraine',
+                text: 'Taycan 4S står på 84% (312 km rækkevidde) — ladet færdig i nat mellem 01:05 og 03:30 til 0,21 kr/kWh. Jeg har startet forklimatisering til 21°C nu, og trafikken på Helsingørmotorvejen er grøn (39 min til Indre By).',
+                actions: ['Porsche kabinevarme 21°C ON', 'Monta nattariff: ~41 kr. sparet', 'Trafiktid: 39 min']
+              }
+            ]
+          },
+          en: {
+            scenario: '07:12 · Morning Briefing, Aula & Commute',
+            badge: 'Local AI · Live data',
+            turns: [
+              { role: 'user', text: 'Morning Lorraine — what do the kids need today, and when should I leave for Copenhagen?' },
+              {
+                role: 'lorraine',
+                text: 'Good morning! Aula lists PE and an outdoor trip at 10:15 — at 6°C with coastal wind from Øresund, pack rain jackets. Zenbi shows music rehearsal moved to 15:30. For your 09:00 meeting, leave at 07:35 for the 07:38 Lokalbanen 940R from Hellebæk St. connecting to the 07:46 Kystbanen train.',
+                actions: ['Aula & Zenbi synced', 'Transit 940R + RE checked', 'Weather note added']
+              },
+              { role: 'user', text: 'I’ll drive the Taycan instead. Is it ready, and can you pre-heat the cabin?' },
+              {
+                role: 'lorraine',
+                text: 'Your Taycan 4S is at 84% (312 km range) — charged overnight between 01:05 and 03:30 at 0.21 DKK/kWh. Cabin pre-conditioning to 21°C is running now, and traffic on Helsingørmotorvejen is clear (39 min to city center).',
+                actions: ['Porsche cabin heat 21°C ON', 'Monta night tariff: ~41 DKK saved', 'Live ETA: 39 min']
+              }
+            ]
+          }
+        },
+        {
+          id: 'energy',
+          da: {
+            scenario: '21:45 · DK2 Elpris-chok & Varmepumpe-arbitrage',
+            badge: 'Bosch + go-eCharger',
+            turns: [
+              { role: 'user', text: 'Jeg hørte at strømmen bliver ekstremt dyr i morgen tidlig. Hvordan håndterer huset det?' },
+              {
+                role: 'lorraine',
+                text: 'Nord Pool DK2 rammer 4,85 kr/kWh mellem kl. 07:00 og 10:00, men dykker til 0,19 kr/kWh i nat kl. 01:00–04:00. Jeg har allerede sat Bosch 5800i til at forvarme alle gulvzoner +1,5°C og løfte varmtvandsbeholderen til 56°C mellem 01:30 og 04:00, så den holder pause i spidsbelastningen. go-eCharger lader bilen 01:05–03:45.',
+                actions: ['DK2 kurve indlæst', 'Bosch 5800i nat-forvarmning', 'go-eCharger låst til 01:05–03:45']
+              },
+              { role: 'user', text: 'Hvor meget sparer vi cirka på det i morgen alene?' },
+              {
+                role: 'lorraine',
+                text: 'Cirka 92 kr. i morgen alene (~64 kr. på elbil og ~28 kr. på varmepumpe og opvask), mens stuen stadig holder over 20,5°C hele formiddagen med en COP på 3,18.',
+                actions: ['Estimeret besparelse: ~92 kr.', 'Komfortgaranti ≥ 20,5°C']
+              }
+            ]
+          },
+          en: {
+            scenario: '21:45 · DK2 Price Spike & Heat Pump Arbitrage',
+            badge: 'Bosch + go-eCharger',
+            turns: [
+              { role: 'user', text: 'I heard electricity is going to spike tomorrow morning. How is the house handling it?' },
+              {
+                role: 'lorraine',
+                text: 'Nord Pool DK2 peaks at 4.85 DKK/kWh from 07:00 to 10:00, but drops to 0.19 DKK/kWh tonight between 01:00 and 04:00. I’ve scheduled the Bosch 5800i to pre-warm floor zones by +1.5°C and boost hot water to 56°C at 01:30–04:00 so it can coast through peak pricing, and locked go-eCharger to 01:05–03:45.',
+                actions: ['DK2 spot curve loaded', 'Bosch 5800i pre-heat active', 'go-eCharger scheduled 01:05–03:45']
+              },
+              { role: 'user', text: 'Roughly how much does that save us tomorrow alone?' },
+              {
+                role: 'lorraine',
+                text: 'Around 92 DKK tomorrow alone (~64 DKK on EV charging and ~28 DKK on heating and dishwasher), while keeping the living room above 20.5°C all morning at a 3.18 COP.',
+                actions: ['Estimated savings: ~92 DKK', 'Comfort floor ≥ 20.5°C']
+              }
+            ]
+          }
+        },
+        {
+          id: 'guests',
+          da: {
+            scenario: '18:10 · Uventede middagsgæster om 20 min',
+            badge: 'Scener · B&O · Yale · Dreame',
+            turns: [
+              { role: 'user', text: 'Vi får gæster til middag om 20 minutter — kan du gøre stuen og indgangen klar?' },
+              {
+                role: 'lorraine',
+                text: 'Selvfølgelig. Indkørsels- og entrélys er tændt, stue og spisebord er sat til varm 2700K aftenstemning, Luxaflex-gardinerne mod vejen er sænket let, og Bang & Olufsen spiller blød akustisk jazz på 26%.',
+                actions: ['Velkomstlys ON', 'Luxaflex aftenposition', 'B&O Beosound 26%']
+              },
+              { role: 'user', text: 'Perfekt — kør også lige Dreame i entréen og lav en gæstekode til døren i aften.' },
+              {
+                role: 'lorraine',
+                text: 'Dreame X50 Master er sendt ud i entréen (færdig om 7 min, kl. 18:17). Jeg har også oprettet en midlertidig Yale Doorman L3S-kode (4829), der kun virker i aften kl. 18:15–23:30 og derefter sletter sig selv.',
+                actions: ['Dreame X50: Entré-zone (7 min)', 'Yale L3S gæstekode: 4829 (18:15–23:30)']
+              }
+            ]
+          },
+          en: {
+            scenario: '18:10 · Unexpected Dinner Guests in 20 Min',
+            badge: 'Scenes · B&O · Yale · Dreame',
+            turns: [
+              { role: 'user', text: 'We have dinner guests arriving in 20 minutes — can you prep the living room and entrance?' },
+              {
+                role: 'lorraine',
+                text: 'Of course. Driveway and entrance lights are on, living and dining lighting is dimmed to warm 2700K, street-facing Luxaflex shades are gently lowered, and Bang & Olufsen is playing soft acoustic jazz at 26%.',
+                actions: ['Welcome lighting ON', 'Luxaflex evening position', 'B&O Beosound 26%']
+              },
+              { role: 'user', text: 'Great — also run Dreame in the hallway and make a temporary door code for tonight.' },
+              {
+                role: 'lorraine',
+                text: 'Dreame X50 Master is cleaning the hallway now (7 min, finishes at 18:17). I also created a temporary Yale Doorman L3S guest code (4829) valid tonight 18:15–23:30, which auto-expires afterwards.',
+                actions: ['Dreame X50: Hallway zone (7 min)', 'Yale L3S guest PIN: 4829 (18:15–23:30)']
+              }
+            ]
+          }
+        },
+        {
+          id: 'audit',
+          da: {
+            scenario: '22:35 · Selvlærende Hjemme-Audit & Nattryghed',
+            badge: 'Proaktiv lokal audit',
+            turns: [
+              {
+                role: 'lorraine',
+                proactive: true,
+                text: 'Hurtigt nattjek: Vinduet på 1. sal står på klem (Danfoss Ally har automatisk sat varmen dér på pause), og hoveddøren har stået ulåst siden kl. 21:50. Skal jeg låse hoveddøren nu?'
+              },
+              { role: 'user', text: 'Ja tak, lås døren nu — og gør det til en fast regel at du tjekker hoveddøren hver aften kl. 22:30.' },
+              {
+                role: 'lorraine',
+                text: 'Yale Doorman L3S er dobbeltlåst, og stueetagens lys dæmpes blidt til nat om 3 minutter. Jeg har samtidig gemt "22:30 Nat-tjek af hoveddør" i mine lokale regler, så du altid får besked eller automatisk låsning ved sengetid.',
+                actions: ['Yale L3S dobbeltlåst', 'Danfoss Ally vinduespause aktiv', 'Ny regel gemt: 22:30 Lock Check']
+              }
+            ]
+          },
+          en: {
+            scenario: '22:35 · Autonomous Home Audit & Night Security',
+            badge: 'Proactive local audit',
+            turns: [
+              {
+                role: 'lorraine',
+                proactive: true,
+                text: 'Quick night check: the upstairs guest window is slightly ajar (Danfoss Ally auto-paused heating in that room), and the front door has remained unlocked since 21:50. Would you like me to lock the front door now?'
+              },
+              { role: 'user', text: 'Yes please lock it — and make a permanent 22:30 bedtime front door lock check.' },
+              {
+                role: 'lorraine',
+                text: 'Yale Doorman L3S is now deadbolted, and ground-floor lights will fade softly to night mode in 3 minutes. I’ve also saved "22:30 Bedtime Front Door Lock Check" to my local ruleset so it runs automatically every evening.',
+                actions: ['Yale L3S deadbolted', 'Danfoss Ally window pause active', 'Rule saved: 22:30 Lock Check']
+              }
+            ]
+          }
+        }
+      ];
+
+      function renderLorraineConversations() {
+        const el = document.getElementById('lorraine-conversations');
+        if (!el) return;
+        const isDa = state.lang === 'da';
+
+        el.innerHTML = lorraineConversationsData.map(conv => {
+          const d = conv[state.lang];
+          const turnsHtml = d.turns.map(turn => {
+            if (turn.role === 'user') {
+              return `
+                <div class="flex justify-end">
+                  <div class="max-w-[88%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-bronze/20 border border-bronze/40 text-xs sm:text-[13px] text-alabaster leading-relaxed">
+                    ${turn.text}
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="flex justify-start">
+                <div class="max-w-[94%] space-y-2">
+                  <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-[#161B26] border border-white/10 text-xs sm:text-[13px] text-alabaster/90 leading-relaxed">
+                    ${turn.proactive ? `<span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 block mb-1">● ${isDa ? 'Proaktivt nattjek' : 'Proactive night check'}</span>` : ''}
+                    ${turn.text}
+                  </div>
+                  ${turn.actions ? `
+                    <div class="flex flex-wrap gap-1.5 pl-1">
+                      ${turn.actions.map(a => `<span class="px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 font-mono text-[10px] text-emerald-300">✓ ${a}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="bg-[#0D1017] rounded-2xl hairline-dark overflow-hidden flex flex-col">
+              <div class="px-5 py-3.5 bg-[#141821] border-b border-charcoalLine flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-[#1C202B] border border-bronze/60 flex items-center justify-center shrink-0">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-br from-amber-200 via-bronze to-amber-900 shadow-[0_0_10px_rgba(154,107,76,0.75)]"></span>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-alabaster">Lorraine</span>
+                      <span class="font-mono text-[10px] text-emerald-300/90">● ${isDa ? '100% lokal' : '100% local'}</span>
+                    </div>
+                    <p class="font-mono text-[10px] text-alabaster/55 truncate">${d.scenario}</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-charcoalCard border border-white/10 text-alabaster/70 shrink-0">${d.badge}</span>
+              </div>
+              <div class="p-4 sm:p-5 space-y-3 flex-1">
+                ${turnsHtml}
+              </div>
+            </article>
           `;
         }).join('');
       }
@@ -2626,7 +3060,9 @@
       function renderAll() {
         applyStaticI18n();
         renderSolutions();
+        renderHellebaekGallery();
         renderTablet();
+        renderLorraineConversations();
         renderLorraine();
         renderSpotlights();
         renderComparison();
