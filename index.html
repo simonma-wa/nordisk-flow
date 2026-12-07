@@ -199,6 +199,14 @@
           },
           {
             "@type": "Question",
+            "name": "Kan vi bruge dashboardet og Lorraine fra mobilen, når vi ikke er hjemme?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Hele oplevelsen fungerer direkte på mobilen (iPhone, Android og iPad) med sikker, krypteret fjernadgang fra internettet via din egen WireGuard VPN — uden åbne porte i routeren eller tredjeparts cloud-mellemled."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Kan vi opleve Hellebæk-boligen i virkeligheden før vi beslutter os?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -465,6 +473,8 @@
           <span class="text-bronze/40">•</span>
           <span class="font-sans text-sm sm:text-base tracking-[0.18em] text-charcoal/70 font-semibold">HOME ASSISTANT</span>
           <span class="text-bronze/40">•</span>
+          <span class="font-sans text-sm sm:text-base tracking-[0.18em] text-charcoal/70 font-semibold">WIREGUARD VPN</span>
+          <span class="text-bronze/40">•</span>
           <span class="font-sans text-sm sm:text-base tracking-[0.2em] text-charcoal/70 font-semibold">DREAME</span>
           <span class="text-bronze/40">•</span>
           <span class="font-sans text-sm sm:text-base tracking-[0.2em] text-charcoal/70 font-semibold">AULA</span>
@@ -495,6 +505,8 @@
           <span class="font-sans text-sm sm:text-base tracking-[0.18em] text-charcoal/70 font-semibold">HOMEY PRO</span>
           <span class="text-bronze/40">•</span>
           <span class="font-sans text-sm sm:text-base tracking-[0.18em] text-charcoal/70 font-semibold">HOME ASSISTANT</span>
+          <span class="text-bronze/40">•</span>
+          <span class="font-sans text-sm sm:text-base tracking-[0.18em] text-charcoal/70 font-semibold">WIREGUARD VPN</span>
           <span class="text-bronze/40">•</span>
           <span class="font-sans text-sm sm:text-base tracking-[0.2em] text-charcoal/70 font-semibold">DREAME</span>
           <span class="text-bronze/40">•</span>
@@ -638,7 +650,7 @@
 
             <!-- Bottom Status Strip -->
             <div class="px-4 sm:px-6 py-2.5 bg-[#191917] border-t border-charcoalLine flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-alabaster/50">
-              <span data-i18n="tabletFootLeft">Homey Pro (2026) i Hellebæk · Leveres på Homey Pro eller Home Assistant</span>
+              <span data-i18n="tabletFootLeft">Homey Pro (2026) i Hellebæk · Homey Pro / Home Assistant · Mobil via WireGuard VPN</span>
               <span data-i18n="tabletFootRight" class="text-emerald-300/80">● Alle 13 varmezoner i balance</span>
             </div>
           </div>
@@ -1203,7 +1215,7 @@
           convCap2: '✦ Høj ræsonnering · OpenAI, Claude & Google',
           convCap3: '⌘ 100% lokal LLM-inferens på f.eks. Mac mini',
           tabletLorraineBtn: 'Spørg Lorraine',
-          tabletFootLeft: 'Homey Pro (2026) i Hellebæk · Leveres på Homey Pro eller Home Assistant',
+          tabletFootLeft: 'Homey Pro (2026) i Hellebæk · Homey Pro / Home Assistant · Mobil via WireGuard VPN',
           tabletFootRight: '● Alle 13 varmezoner i balance',
           lorEyebrow: 'Stemme & tekst · OpenAI, Claude eller Google — eller 100% lokal LLM på Mac mini',
           lorTitle: 'Spørg Lorraine — Din private AI-concierge',
@@ -1319,7 +1331,7 @@
           convCap2: '✦ High Reasoning · OpenAI, Claude & Google',
           convCap3: '⌘ 100% Local LLM Inference (e.g. Mac mini)',
           tabletLorraineBtn: 'Ask Lorraine',
-          tabletFootLeft: 'Homey Pro (2026) in Hellebæk · Delivered on Homey Pro or Home Assistant',
+          tabletFootLeft: 'Homey Pro (2026) in Hellebæk · Homey Pro / Home Assistant · Mobile via WireGuard VPN',
           tabletFootRight: '● All 13 heating zones balanced',
           lorEyebrow: 'Voice & text · OpenAI, Claude, or Google — or 100% local LLM on Mac mini',
           lorTitle: 'Ask Lorraine — Your Private AI Concierge',
@@ -1417,14 +1429,14 @@
           da: {
             num: '02',
             title: 'Familietavlen — Hjemmets Overblik',
-            desc: 'Én smukt indrammet vægskærm i køkken-alrummet, som både børn, forældre og gæster forstår på tre sekunder. Skole, tog, kalender og hjemmets stemninger på ét sted.',
-            pills: ['Aula & Zenbi', 'Familiekalender', 'Kystbanen live', 'Apple Find My', '1-tryk scener']
+            desc: 'Én smukt indrammet vægskærm i køkken-alrummet — og samme intuitive oplevelse på mobil og tablet, sikkert tilgængelig udefra via krypteret WireGuard VPN. Skole, tog, kalender og hjemmets stemninger på ét sted.',
+            pills: ['Aula & Zenbi', 'Familiekalender', 'Kystbanen live', 'Mobil + WireGuard VPN', '1-tryk scener']
           },
           en: {
             num: '02',
             title: 'The Family Display — Calm Overview',
-            desc: 'One beautifully framed wall display in the kitchen that children, parents, and guests grasp in three seconds. School, trains, calendar, and scenes unified.',
-            pills: ['School & parent apps (Aula/Zenbi)', 'Family calendar', 'Kystbanen live', 'Apple Find My', '1-tap scenes']
+            desc: 'One beautifully framed wall display in the kitchen — plus the exact same interface on mobile devices, securely accessible over the internet via encrypted WireGuard VPN. School, trains, calendar, and scenes unified.',
+            pills: ['School & parent apps (Aula/Zenbi)', 'Family calendar', 'Kystbanen live', 'Mobile + WireGuard VPN', '1-tap scenes']
           }
         },
         {
@@ -1525,13 +1537,13 @@
           da: {
             tag: 'Tryghed',
             title: 'Fuld ro på skiferien og i sommerhuset',
-            body: 'Yale L3S giver midlertidige gæstekoder, lyset simulerer naturligt nærvær, frost- og lækagevagt passer på rørene, og Dreame vasker gulve før I kommer hjem.',
+            body: 'Fuld kontrol fra mobilen overalt i verden via krypteret WireGuard VPN — uden åbne porte mod internettet. Yale L3S giver midlertidige gæstekoder, lyset simulerer nærvær, lækagevagt passer på rørene, og Dreame vasker gulve før I kommer hjem.',
             outcome: 'Tryghed uanset hvor I er'
           },
           en: {
             tag: 'Security',
             title: 'Total peace on ski trips & at the summerhouse',
-            body: 'Yale L3S issues temporary guest codes, lighting simulates natural presence, frost and leak sensors protect pipes, and Dreame mops floors before you return.',
+            body: 'Full mobile access from anywhere over the internet via encrypted WireGuard VPN — with zero exposed ports. Yale L3S issues temporary guest codes, lighting simulates presence, leak sensors protect pipes, and Dreame mops floors before you return.',
             outcome: 'Peace of mind wherever you are'
           }
         },
@@ -1577,8 +1589,8 @@
           en: ['Ownership & lock-in', '100% yours · Homey Pro or Home Assistant', 'Locked to certified integrator', 'Split across 8–12 cloud apps']
         },
         {
-          da: ['Privatliv & data', 'Lokal kerne + OpenAI/Claude/Google el. 100% lokal LLM (Mac mini)', 'Lokal styring, ingen moderne privat AI', 'Data sendes til eksterne skyer'],
-          en: ['Privacy & data', 'Local core + OpenAI/Claude/Google or 100% local LLM (Mac mini)', 'Local control, rarely private AI', 'Data sent to external clouds']
+          da: ['Privatliv & data', 'Lokal kerne + WireGuard VPN · OpenAI/Claude/Google el. lokal Mac mini', 'Lokal styring, ingen moderne privat AI', 'Data sendes til eksterne skyer'],
+          en: ['Privacy & data', 'Local core + WireGuard VPN · OpenAI/Claude/Google or local Mac mini', 'Local control, rarely private AI', 'Data sent to external clouds']
         },
         {
           da: ['Dansk familieliv', 'Aula, Zenbi, Kystbanen & DK2 indbygget', 'Standardpaneler uden dansk integration', 'Ingen samlet familietavle'],
@@ -1631,7 +1643,7 @@
             price: 'Fra 42.000 kr.',
             unit: 'ekskl. moms & hardware',
             desc: 'Vores komplette Hellebæk-standard på Homey Pro eller Home Assistant: Familietavlen med Aula & Zenbi, energioptimering og Lorraine.',
-            pts: ['Homey Pro / Home Assistant, døgnrytmelys & scener', 'Familietavlen med Aula, Zenbi & Kystbanen', 'Automatisk DK2 varmepumpe & elbilsladning', 'Lorraine stemme-AI (frontier eller lokal Mac mini)', 'Rolig familieoverdragelse'],
+            pts: ['Homey Pro / Home Assistant, døgnrytmelys & scener', 'Familietavlen (væg & mobil via WireGuard VPN) med Aula, Zenbi & tog', 'Automatisk DK2 varmepumpe & elbilsladning', 'Lorraine stemme-AI (frontier eller lokal Mac mini)', 'Rolig familieoverdragelse'],
             cta: 'Start nøglefærdigt projekt'
           },
           en: {
@@ -1641,7 +1653,7 @@
             price: 'From 42,000 DKK',
             unit: 'excl. VAT & hardware',
             desc: 'Our complete Hellebæk standard on Homey Pro or Home Assistant: Family Display with school & parent platforms (e.g., Aula & Zenbi), energy optimization, and Lorraine.',
-            pts: ['Homey Pro / Home Assistant, circadian lighting & scenes', 'Family Display with school apps (Aula/Zenbi) & trains', 'Automatic DK2 heat pump & EV charging', 'Lorraine voice AI (frontier or local Mac mini)', 'Calm family handover'],
+            pts: ['Homey Pro / Home Assistant, circadian lighting & scenes', 'Family Display (wall & mobile via WireGuard VPN) with school apps & trains', 'Automatic DK2 heat pump & EV charging', 'Lorraine voice AI (frontier or local Mac mini)', 'Calm family handover'],
             cta: 'Start Turnkey Project'
           }
         },
@@ -1728,6 +1740,16 @@
           en: {
             q: 'How private is Lorraine compared to commercial smart speakers?',
             a: 'By default, Lorraine uses leading frontier models (OpenAI, Claude, or Google) via private APIs without training on household data or ad-driven eavesdropping. If you want 100% local privacy with zero cloud inference, we can also install full local LLM inference inside your home on e.g. a discreet Mac mini.'
+          }
+        },
+        {
+          da: {
+            q: 'Kan vi bruge dashboardet og Lorraine fra mobilen, når vi ikke er hjemme?',
+            a: 'Ja. Hele oplevelsen fungerer direkte på mobilen (iPhone, Android og iPad) med sikker, krypteret fjernadgang fra internettet via din egen WireGuard VPN — uden åbne porte i routeren eller tredjeparts cloud-mellemled.'
+          },
+          en: {
+            q: 'Can we access the dashboard and Lorraine on mobile devices while away?',
+            a: 'Yes. The entire dashboard and Lorraine are available on mobile devices (iPhone, Android, and iPad), securely accessible from anywhere over the internet via your own encrypted WireGuard VPN — with zero open firewall ports or third-party cloud relays.'
           }
         },
         {
