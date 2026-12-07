@@ -1922,6 +1922,62 @@
             title: 'Lorraine · Autonomous Home Audit',
             caption: 'Lorraine continuously audits Homey flows, energy usage, and habits to propose concrete improvements — including the approved 22:30 lock check and smart overnight EV charging.'
           }
+        },
+        {
+          id: 'vacuums',
+          src: 'assets/hellebaek-vacuums.png',
+          da: {
+            badge: 'Dreame X50 Master & L40 Ultra AE',
+            title: 'Dreame Fleet · Robotstøvsugere & Gulvvask',
+            caption: 'To integrerede robotstøvsugere med fast vand/afløb-dock i bryggers og køkken — direkte styring af støvsugning, gulvvask, vandniveau, forbrugsdele og m²-historik.'
+          },
+          en: {
+            badge: 'Dreame X50 Master & L40 Ultra AE',
+            title: 'Dreame Fleet · Robot Vacuums & Mopping',
+            caption: 'Two integrated robot vacuums with plumbed docks in the utility room and kitchen — live control of vacuum/mop modes, water levels, consumables, and m² history.'
+          }
+        },
+        {
+          id: 'electricity',
+          src: 'assets/hellebaek-electricity.png',
+          da: {
+            badge: 'Nord Pool DK2 · Auto-vinduer',
+            title: 'Elpriser · Live DK2-kurve & Smarte Vinduer',
+            caption: '24-timers elpris inkl. tariffer og afgifter — dashboardet beregner automatisk de billigste 3-timers vinduer til vask/opvask og 4-timers vinduer til elbilsladning.'
+          },
+          en: {
+            badge: 'Nord Pool DK2 · Smart windows',
+            title: 'Electricity Prices · Live DK2 Curve & Smart Windows',
+            caption: '24-hour all-in Danish electricity pricing — automatically highlighting the cheapest 3-hour window for laundry & dishwasher and 4-hour window for EV charging.'
+          }
+        },
+        {
+          id: 'appliances',
+          src: 'assets/hellebaek-appliances.png',
+          da: {
+            badge: 'Bosch Home Connect · 4 hvidevarer',
+            title: 'Hvidevarer · Vask, Tørretumbler, Opvask & Ovn',
+            caption: 'Samlet live-overblik over vaskemaskine, tørretumbler, opvaskemaskine og ovn med programstatus, resttid, lågeadvarsler og ovntemperatur direkte på vægtavlen.'
+          },
+          en: {
+            badge: 'Bosch Home Connect · 4 appliances',
+            title: 'Home Connect · Laundry & Kitchen Appliances',
+            caption: 'Unified live view of washer, dryer, dishwasher, and oven with program timers, door-open alerts, and oven temperature directly on the wall display.'
+          }
+        },
+        {
+          id: 'infrastructure',
+          src: 'assets/hellebaek-infrastructure.png',
+          da: {
+            badge: 'TP-Link Deco Mesh · Homey Pro',
+            title: 'Wi-Fi Access Points & Systemoverblik',
+            caption: 'Løbende sundhedstjek på TP-Link Deco Wi-Fi Mesh (2/2 noder · 23 forbundne enheder), Homey Pro Hub (43 enheder · 19 flows) og Bosch 5800i varmepumpe.'
+          },
+          en: {
+            badge: 'TP-Link Deco Mesh · Homey Pro',
+            title: 'Wi-Fi Access Points & System Health',
+            caption: 'Continuous health monitoring of TP-Link Deco Wi-Fi Mesh (2/2 nodes · 23 clients), Homey Pro Hub (43 devices · 19 flows), and Bosch 5800i heat pump.'
+          }
         }
       ];
 
@@ -1988,7 +2044,7 @@
           `;
         };
 
-        const [heatpump, rooms, ev, audit] = galleryData;
+        const [heatpump, rooms, ev, audit, vacuums, electricity, appliances, infrastructure] = galleryData;
         el.innerHTML = `
           ${cardHtml(heatpump, 'w-full')}
           <div class="grid lg:grid-cols-12 gap-5 items-stretch">
@@ -1999,6 +2055,14 @@
             <div class="lg:col-span-5 flex">
               ${cardHtml(audit, 'w-full h-full')}
             </div>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-5 items-stretch">
+            ${cardHtml(vacuums, 'w-full h-full')}
+            ${cardHtml(electricity, 'w-full h-full')}
+          </div>
+          <div class="grid lg:grid-cols-2 gap-5 items-stretch">
+            ${cardHtml(appliances, 'w-full h-full')}
+            ${cardHtml(infrastructure, 'w-full h-full')}
           </div>
         `;
 
