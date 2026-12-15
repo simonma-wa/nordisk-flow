@@ -56,15 +56,29 @@
   if (!estimator) return;
   const size = document.getElementById('home-size');
   const output = document.getElementById('est-price-output');
-  const money = new Intl.NumberFormat(danish ? 'da-DK' : 'en-GB', {
-    style: 'currency', currency: 'DKK', maximumFractionDigits: 0
+  const dkkReference = document.getElementById('est-price-dkk');
+  const numbers = new Intl.NumberFormat(danish ? 'da-DK' : 'en-GB');
+  const euros = new Intl.NumberFormat('en-IE', {
+    style: 'currency', currency: 'EUR', maximumFractionDigits: 0
   });
-  const price = subtotal => money.format(Math.round(subtotal / 500) * 500 * 1.25);
+  // Rounded EUR equivalents use Denmark’s central rate in DKK per euro.
+  const dkkPerEuro = 7.46038;
+  const euroPrice = dkk => euros.format(Math.round(dkk / dkkPerEuro / 100) * 100);
+  const roundDkk = amount => Math.round(amount / 1000) * 1000;
   const selected = () => Array.from(estimator.querySelectorAll('input:checked'));
+
   function updateEstimate() {
-    const sum = selected().reduce((total, input) => total + Number(input.value), 34000 + Number(size.value));
-    const total = Math.max(42000, sum);
-    output.value = price(total) + ' – ' + price(total * 1.15);
+    const subtotal = selected().reduce((total, input) => total + Number(input.value), 34000 + Number(size.value));
+    const includingVat = Math.max(54000, subtotal * 1.25);
+    const low = roundDkk(includingVat);
+    const high = roundDkk(includingVat * 1.15);
+    const dkkRange = numbers.format(low) + '–' + numbers.format(high);
+    if (danish) {
+      output.value = dkkRange + ' kr.';
+    } else {
+      output.value = euroPrice(low) + '–' + euroPrice(high);
+      dkkReference.textContent = 'DKK ' + dkkRange;
+    }
   }
   estimator.addEventListener('input', updateEstimate);
   estimator.addEventListener('submit', event => {
@@ -73,7 +87,9 @@
     const scope = [size.selectedOptions[0].textContent, ...selected().map(input => input.parentElement.textContent.trim())];
     const target = new URL('./', location.href);
     target.searchParams.set('service', 'turnkey');
-    target.searchParams.set('estimate', scope.join(', ') + '\n' + output.value + (danish ? ' inkl. moms' : ' incl. VAT'));
+    const priceText = danish ? output.value + ' inkl. moms'
+      : output.value + ' (' + dkkReference.textContent + ') incl. VAT';
+    target.searchParams.set('estimate', scope.join(', ') + '\n' + priceText);
     target.hash = 'kontakt';
     location.assign(target);
   });

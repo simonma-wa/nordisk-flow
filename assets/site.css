@@ -70,6 +70,8 @@ header{position:relative;z-index:3}
 .rates{border-top:1px solid var(--line);margin:0}
 .rate{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;border-bottom:1px solid var(--line);padding:1.05rem 0}
 .rate h3{font-size:1.75rem}.price{font-size:1.55rem;align-self:center;white-space:nowrap}
+.rate .price small{display:block;margin-top:.3rem;color:var(--muted);font:400 .82rem/1.35 var(--sans);letter-spacing:normal}
+.estimate-dkk{color:var(--muted);font-size:.9rem}
 .rate p{grid-column:1/-1;color:var(--muted);font-size:.94rem;max-width:55ch}
 .rate-note{margin-top:.85rem;font-size:.85rem;color:var(--muted)}
 .faq{padding-top:0}
