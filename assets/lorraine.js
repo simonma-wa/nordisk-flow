@@ -1,4 +1,34 @@
 (() => {
+  const jobs = document.querySelector('[data-jobs]');
+  if (jobs) {
+    const links = [...jobs.querySelectorAll('[data-job-link]')];
+    const examples = [...jobs.querySelectorAll('[data-job]')];
+
+    function showJob(hash) {
+      const current = links.find(link => link.hash === hash) || links[0];
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const example of examples) example.hidden = '#' + example.id !== current.hash;
+    }
+
+    function followJobLink() {
+      showJob(location.hash);
+      if (links.some(link => link.hash === location.hash)) jobs.scrollIntoView({ block: 'start' });
+    }
+
+    followJobLink();
+    window.addEventListener('hashchange', followJobLink);
+    jobs.querySelector('.job-nav').addEventListener('click', event => {
+      const link = event.target.closest('[data-job-link]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showJob(link.hash);
+    });
+  }
+
   for (const chat of document.querySelectorAll('[data-chat]')) {
     const ask = chat.querySelector('[data-ask]');
     const act = chat.querySelector('[data-act]');

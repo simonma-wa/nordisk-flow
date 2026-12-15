@@ -45,7 +45,7 @@
     <div class="topnav">
       <a class="wordmark" href="./" aria-label="Nordisk Flow, forside"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
       <nav aria-label="Hovedmenu">
-        <a href="./#systemet">Systemet</a><a href="./#lorraine">Lorraine</a><a href="./#muligheder">Muligheder</a><a href="teknik.html" aria-current="page">Teknik</a><a href="./#priser">Priser</a>
+        <a href="./#lorraine">Lorraine</a><a href="./#systemet">Systemet</a><a href="./#muligheder">Muligheder</a><a href="teknik.html" aria-current="page">Teknik</a><a href="./#priser">Priser</a>
       </nav>
       <div class="language" aria-label="Sprog">
         <a href="teknik.html" lang="da" hreflang="da" aria-label="Dansk" aria-current="page">DA</a><span aria-hidden="true">/</span><a href="en/technology.html" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -54,7 +54,7 @@
       <details class="mobile-menu">
         <summary aria-label="Åbn eller luk menuen">Menu <span aria-hidden="true">☰</span></summary>
         <nav aria-label="Mobilmenu">
-          <a href="./#systemet">Systemet</a><a href="./#lorraine">Lorraine</a><a href="./#muligheder">Muligheder</a><a href="teknik.html" aria-current="page">Teknik</a><a href="./#priser">Priser</a>
+          <a href="./#lorraine">Lorraine</a><a href="./#systemet">Systemet</a><a href="./#muligheder">Muligheder</a><a href="teknik.html" aria-current="page">Teknik</a><a href="./#priser">Priser</a>
           <a href="./#kontakt">Tal med Simon</a>
         </nav>
       </details>
@@ -178,6 +178,19 @@
       </div>
       <details class="tour-detail"><summary>Hvad kører lokalt, og hvad bruger nettet?</summary><p>Dashboardets React-brugerflade og Node.js-app leveres direkte fra Homey Pro på jeres netværk (eller krypteret udefra via jeres eget domæne eller WireGuard VPN). Flows med lokalt parrede enheder fortsætter i huset, selv hvis internettet falder ud. Eksterne feeds som Aula, Zenbi, nemlig.com, DK2-elpriser, Rejseplanen og skibsdata henter friske data over nettet efter behov. Lorraine kan køre på frontier-modeller (Google Gemini, OpenAI, Claude) eller lokalt på husets egen computer via Ollama.</p></details>
     </div></section>
+    <section class="wrap agent-engine" id="agent" aria-labelledby="agent-title">
+      <div>
+        <p class="kicker">Bag Lorraines svar</p>
+        <h2 id="agent-title">Hvordan løser hun en ny opgave?</h2>
+        <p>Spørger I, hvad I mangler til aftensmaden, kan et tal fra en sensor ikke give svaret. Lorraine skal kende jeres ønsker, se hvad der ligger i kurven og finde det, der mangler.</p>
+        <a class="text-link" href="./#lorraine-dinner">Prøv middagsopgaven <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="tour-steps">
+        <li><h3>Hun vælger værktøjer til opgaven</h3><p>Sprogmodellen kan bede om en gemt madpræference og hente familiens indkøbskurv. Appen på Homey Pro udfører opslagene. Lorraine bruger svarene til at vælge sit næste skridt.</p></li>
+        <li><h3>Hun følger handlingen til dørs</h3><p>Når I beder om linser, kan hun søge efter en vare på nemlig.com, lægge den i kurven og bruge svaret fra tjenesten til at fortælle, om det lykkedes. En reservation af levering kræver særskilt godkendelse.</p></li>
+        <li><h3>Hun kan bruge erfaringen næste gang</h3><p>I kan bede Lorraine huske eller glemme en præference. Hendes gennemgang af gentagne ønsker og manuelle justeringer kan også føre til et forslag til en ny rutine. Familien kan gennemse forslaget i dashboardet.</p></li>
+      </ol>
+    </section>
     <section class="wrap section tour-command" id="request" aria-labelledby="request-title">
       <div><p class="kicker">Fra besked til handling</p>
         <h2 id="request-title">“Lorraine, sæt køkkenlyset på 40 %.”</h2>

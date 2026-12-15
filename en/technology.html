@@ -45,7 +45,7 @@
     <div class="topnav">
       <a class="wordmark" href="./" aria-label="Nordisk Flow, home"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
       <nav aria-label="Main navigation">
-        <a href="./#systemet">How it works</a><a href="./#lorraine">Lorraine</a><a href="./#muligheder">Features</a><a href="technology.html" aria-current="page">Technology</a><a href="./#priser">Pricing</a>
+        <a href="./#lorraine">Lorraine</a><a href="./#systemet">How it works</a><a href="./#muligheder">Features</a><a href="technology.html" aria-current="page">Technology</a><a href="./#priser">Pricing</a>
       </nav>
       <div class="language" aria-label="Language">
         <a href="../teknik.html" lang="da" hreflang="da" aria-label="Dansk">DA</a><span aria-hidden="true">/</span><a href="technology.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
@@ -54,7 +54,7 @@
       <details class="mobile-menu">
         <summary aria-label="Open or close menu">Menu <span aria-hidden="true">☰</span></summary>
         <nav aria-label="Mobile navigation">
-          <a href="./#systemet">How it works</a><a href="./#lorraine">Lorraine</a><a href="./#muligheder">Features</a><a href="technology.html" aria-current="page">Technology</a><a href="./#priser">Pricing</a>
+          <a href="./#lorraine">Lorraine</a><a href="./#systemet">How it works</a><a href="./#muligheder">Features</a><a href="technology.html" aria-current="page">Technology</a><a href="./#priser">Pricing</a>
           <a href="./#kontakt">Talk to Simon</a>
         </nav>
       </details>
@@ -178,6 +178,19 @@
       </div>
       <details class="tour-detail"><summary>What runs locally and what needs the internet?</summary><p>The React interface and Node.js backend are served directly from Homey Pro on your home network (or encrypted remotely over your own domain or WireGuard VPN). Flows with locally paired devices keep running even if your internet drops. External feeds such as Aula, Zenbi, nemlig.com, DK2 prices, Rejseplanen and ship radar fetch live data on demand. Lorraine supports frontier cloud models (Google Gemini, OpenAI, Claude) or 100% local inference on your own computer via Ollama.</p></details>
     </div></section>
+    <section class="wrap agent-engine" id="agent" aria-labelledby="agent-title">
+      <div>
+        <p class="kicker">Behind Lorraine’s answer</p>
+        <h2 id="agent-title">How does she handle a new request?</h2>
+        <p>A sensor reading can’t tell you what’s missing for dinner. Lorraine needs to know what you like, see what’s in the basket and find the missing ingredients.</p>
+        <a class="text-link" href="./#lorraine-dinner">Try the dinner request <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="tour-steps">
+        <li><h3>She picks tools for the job</h3><p>The language model can request a saved food preference and retrieve the family’s shopping basket. The app on Homey Pro runs those lookups. Lorraine uses the results to decide her next step.</p></li>
+        <li><h3>She follows the action through</h3><p>When you ask for lentils, she can search nemlig.com, add the product and use the result from the service to tell you whether it worked. Reserving a delivery slot requires separate approval.</p></li>
+        <li><h3>She can carry a preference forward</h3><p>You can ask Lorraine to remember or forget a preference. Her audit of repeated requests and manual adjustments can also turn a pattern into a proposed routine. The family can review it in the dashboard.</p></li>
+      </ol>
+    </section>
     <section class="wrap section tour-command" id="request" aria-labelledby="request-title">
       <div><p class="kicker">From request to action</p>
         <h2 id="request-title">“Lorraine, set the kitchen lights to 40%.”</h2>
