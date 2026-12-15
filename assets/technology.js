@@ -28,9 +28,12 @@
   });
 
   // Reveal the destination before a link further down the page scrolls to it.
-  document.querySelector('[data-open-view]').addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    document.getElementById(event.currentTarget.dataset.openView).hidden = false;
+  document.querySelectorAll('[data-open-view]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(event.currentTarget.dataset.openView);
+      if (target) target.hidden = false;
+    });
   });
 
   const menu = document.querySelector('.mobile-menu');

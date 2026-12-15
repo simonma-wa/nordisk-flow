@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
   <title>How the dashboard, Homey Pro and Lorraine work | Nordisk Flow</title>
-  <meta name="description" content="Explore the wall tablet, rooms, electricity prices and Bosch heat pump. Follow a lighting request through Lorraine and Homey Pro, and see how Aula and recycling fit in.">
+  <meta name="description" content="Explore the adaptive overview, wall tablet, rooms, electricity prices, Bosch heat pump, EV, Dreame vacuums, appliances, Øresund ships, Wi-Fi and Lorraine AI on Homey Pro.">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
@@ -15,9 +15,9 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
   <meta property="og:title" content="How the dashboard, Homey Pro and Lorraine work | Nordisk Flow">
-  <meta property="og:description" content="Explore the wall tablet, rooms, electricity prices and Bosch heat pump. Follow a lighting request through Lorraine and Homey Pro, and see how Aula and recycling fit in.">
-  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-tablet-en.webp">
-  <meta property="og:image:alt" content="Wall tablet showing lighting scenes, electricity prices and room controls">
+  <meta property="og:description" content="Explore the adaptive overview, wall tablet, rooms, electricity prices, Bosch heat pump, EV, Dreame vacuums, appliances, Øresund ships, Wi-Fi and Lorraine AI on Homey Pro.">
+  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp">
+  <meta property="og:image:alt" content="Adaptive home overview showing morning priorities, power price, train departure and scenes">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -27,10 +27,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "How the dashboard, Homey Pro and Lorraine work",
-  "description": "Explore the wall tablet, rooms, electricity prices and Bosch heat pump. Follow a lighting request through Lorraine and Homey Pro, and see how Aula and recycling fit in.",
+  "description": "Explore the adaptive overview, wall tablet, rooms, electricity prices, Bosch heat pump, EV, Dreame vacuums, appliances, Øresund ships, Wi-Fi and Lorraine AI on Homey Pro.",
   "inLanguage": "en",
   "url": "https://simonma-wa.github.io/nordisk-flow/en/technology.html",
-  "image": "https://simonma-wa.github.io/nordisk-flow/assets/dashboard-tablet-en.webp",
+  "image": "https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp",
   "author": {
     "@type": "Organization",
     "name": "Nordisk Flow",
@@ -64,77 +64,151 @@
     <section class="wrap tour-heading">
       <p class="kicker">Hellebæk · A closer look</p>
       <h1>Inside the Hellebæk home<em>.</em></h1>
-      <p>What happens between a tap on the wall tablet and the lights coming on in the kitchen? Explore the family’s dashboard and follow a request from Lorraine all the way to the lamps.</p>
+      <p>The dashboard runs as a private app directly on Homey Pro with zero extra server boxes. Explore 11 screens across the adaptive home hub, wall tablet, robot vacuums, Øresund ship radar and Lorraine.</p>
     </section>
     <section class="wrap tour-gallery" aria-labelledby="gallery-title">
       <div class="tour-tools">
         <h2 id="gallery-title">Explore the screens</h2>
-        <nav class="tour-choices" aria-label="Dashboard screens"><a href="#tablet" data-view="tablet">Wall tablet</a><a href="#rooms" data-view="rooms">Rooms &amp; devices</a><a href="#energy" data-view="energy">Electricity prices</a><a href="#heat" data-view="heat">Heat pump</a></nav>
+        <nav class="tour-choices" aria-label="Dashboard screens">
+          <a href="#overview" data-view="overview">Overview &amp; Right now</a>
+          <a href="#tablet" data-view="tablet">Wall tablet</a>
+          <a href="#rooms" data-view="rooms">Rooms &amp; devices</a>
+          <a href="#energy" data-view="energy">Electricity prices</a>
+          <a href="#heat" data-view="heat">Heat pump</a>
+          <a href="#ev" data-view="ev">EV &amp; charger</a>
+          <a href="#vacuums" data-view="vacuums">Robot vacuums</a>
+          <a href="#appliances" data-view="appliances">Appliances</a>
+          <a href="#outdoors" data-view="outdoors">Coast &amp; Øresund ships</a>
+          <a href="#network" data-view="network">Wi-Fi &amp; system</a>
+          <a href="#lorraine" data-view="lorraine">Lorraine AI</a>
+        </nav>
       </div>
-      <figure class="tour-screen" data-screen id="tablet">
-        <a class="tour-shot" href="../assets/dashboard-tablet-en.webp" aria-label="Open full-size image · Wall tablet"><img src="../assets/dashboard-tablet-en.webp" width="1280" height="895" alt="Wall tablet showing lighting scenes, electricity prices and room controls" fetchpriority="high" decoding="async"></a>
+      <figure class="tour-screen" data-screen id="overview">
+        <a class="tour-shot" href="../assets/dashboard-overview-en.webp" aria-label="Open full-size image · Overview and Right now"><img src="../assets/dashboard-overview-en.webp" width="1280" height="773" alt="Adaptive home overview showing Right Now strip, washing machine, train departure, Taycan, Aula and quick scenes" fetchpriority="high" decoding="async"></a>
         <figcaption>
-          <div><h3>The house on one screen</h3><p>At the wall tablet, the family can choose a lighting scene, check the house and adjust individual rooms. Here the kitchen lights are on at 40%.</p></div>
+          <div><h3>What matters right now</h3><p>The main view adapts automatically to the time of day — morning rush, daytime, evening and night. Live alerts (unlocked front door, washing machine with 24m left), the next coastal train, cabin pre-heat and quick scenes sit at the top.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-overview-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="tablet">
+        <a class="tour-shot" href="../assets/dashboard-tablet-en.webp" aria-label="Open full-size image · Wall tablet"><img src="../assets/dashboard-tablet-en.webp" width="1280" height="895" alt="Wall tablet showing lighting scenes, electricity prices and room controls" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>The kitchen wall tablet</h3><p>PIN-locked kiosk mode gathers clock, coastal weather, scenes, room dimmers and thermostats in three clean columns without clutter — with Keep Awake enabled so the display stays ready in the kitchen.</p></div>
           <a class="tour-expand" href="../assets/dashboard-tablet-en.webp">Open full size <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="rooms">
         <a class="tour-shot" href="../assets/dashboard-rooms-en.webp" aria-label="Open full-size image · Rooms &amp; devices"><img src="../assets/dashboard-rooms-en.webp" width="980" height="587" alt="Three rooms with pendant lights, radiators and a radio" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>What’s on in the kitchen?</h3><p>The rooms bring devices from different makers together. In the kitchen you can see the pendant brightness, whether the radio is playing and how close the room is to its target temperature.</p></div>
+          <div><h3>What’s on in the kitchen?</h3><p>The rooms bring devices from different makers together across floors. Check pendant brightness, whether a B&amp;O speaker is playing, and 3-day or 7-day temperature and humidity trend sparklines.</p></div>
           <a class="tour-expand" href="../assets/dashboard-rooms-en.webp">Open full size <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="energy">
         <a class="tour-shot" href="../assets/dashboard-energy-en.webp" aria-label="Open full-size image · Electricity prices"><img src="../assets/dashboard-energy-en.webp" width="1000" height="528" alt="DK2 hourly prices with three-hour appliance and four-hour charging windows" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>When should we put the wash on?</h3><p>The bars show hourly prices for eastern Denmark (DK2). The dashboard can show the spot price or an estimated all-in price. In this example, 05:00–08:00 is the cheapest three-hour window for laundry.</p></div>
+          <div><h3>When should we put the wash on?</h3><p>The bars show hourly prices for eastern Denmark (DK2). Switch between raw spot and estimated all-in cost including grid tariffs, levy and VAT. The dashboard highlights the cheapest consecutive windows for laundry and EV charging.</p></div>
           <a class="tour-expand" href="../assets/dashboard-energy-en.webp">Open full size <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="heat">
         <a class="tour-shot" href="../assets/dashboard-heat-en.webp" aria-label="Open full-size image · Heat pump"><img src="../assets/dashboard-heat-en.webp" width="1050" height="773" alt="Bosch heat pump circuit with flow and return temperatures, hot water and COP" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>How much heat do we get from the electricity?</h3><p>Follow heat from the Bosch unit to the floors and taps. In this example, 4 kWh of electricity delivered 14 kWh of heat, giving a coefficient of performance (COP) of 3.5 over the period shown.</p></div>
+          <div><h3>How much heat do we get from the electricity?</h3><p>Follow heat from the Bosch unit to the floors and taps in real time: supply, return, compressor load and hot water. Here, 4 kWh of electricity delivered 14 kWh of heat, giving a COP of 3.5.</p></div>
           <a class="tour-expand" href="../assets/dashboard-heat-en.webp">Open full size <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
-      <p class="tour-note">Screenshots from the current dashboard, taken with sample devices and fictional readings.</p>
+      <figure class="tour-screen" data-screen id="ev">
+        <a class="tour-shot" href="../assets/dashboard-ev-en.webp" aria-label="Open full-size image · EV &amp; charger"><img src="../assets/dashboard-ev-en.webp" width="1150" height="577" alt="EV panel with Porsche Taycan, go-eCharger wallbox, charge level, cabin pre-heat and map" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Car, wallbox and cabin pre-heat</h3><p>Track battery percentage, range, lock state, target charge limit and live power price in one view. Schedule charging for the cheapest DK2 hours via Monta or go-eCharger and warm the cabin before you head out.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-ev-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="vacuums">
+        <a class="tour-shot" href="../assets/dashboard-vacuums-en.webp" aria-label="Open full-size image · Robot vacuums"><img src="../assets/dashboard-vacuums-en.webp" width="1150" height="577" alt="Two Dreame robot vacuums with interactive floor plans for basement and ground floor" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>One robot per floor with room selection</h3><p>A Dreame L40 Ultra AE downstairs and an X50 Master on the ground floor each show an interactive floor plan. Tap just the hallway and kitchen for a quick clean, or switch between vacuum, mop and CleanGenius.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-vacuums-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="appliances">
+        <a class="tour-shot" href="../assets/dashboard-appliances-en.webp" aria-label="Open full-size image · Appliances"><img src="../assets/dashboard-appliances-en.webp" width="1150" height="302" alt="Home Connect panel with washing machine at 75 percent, dryer, dishwasher and oven" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Appliances and live Homey banners</h3><p>See Bosch Home Connect washing machine, dryer, dishwasher and oven progress on the board. When a cycle finishes, a Homey Flow can pop a live banner across both the wall tablet and family phones.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-appliances-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="outdoors">
+        <a class="tour-shot" href="../assets/dashboard-outdoors-en.webp" aria-label="Open full-size image · Coast &amp; Øresund ships"><img src="../assets/dashboard-outdoors-en.webp" width="1280" height="773" alt="Øresund ship watch with live vessel photo, heading and distance off Hellebæk plus coastal weather and soil sensors" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Coastline, garden and Øresund ships</h3><p>One tap on the ship icon — or asking Lorraine — identifies vessels passing Hellebæk with name, flag, speed, heading and photo strictly on demand. Underneath sit coastal weather, water temperature and garden soil moisture sensors.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-outdoors-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="network">
+        <a class="tour-shot" href="../assets/dashboard-network-en.webp" aria-label="Open full-size image · Wi-Fi &amp; system"><img src="../assets/dashboard-network-en.webp" width="1150" height="630" alt="TP-Link Deco BE68 mesh Wi-Fi topology showing throughput and connected clients" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Wi-Fi mesh and Homey health</h3><p>The system tab maps TP-Link Deco mesh nodes on the ground floor and basement, live upload and download throughput, connected clients, and Homey Pro CPU, memory and active Flows.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-network-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="lorraine">
+        <a class="tour-shot tour-shot--portrait" href="../assets/dashboard-lorraine-en.webp" aria-label="Open full-size image · Lorraine AI"><img src="../assets/dashboard-lorraine-en.webp" width="1050" height="1258" alt="Lorraine AI modal with voice lens, quick family prompts and chat input" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Voice and chat with 47 tools</h3><p>Lorraine speaks and types in both English and Danish via Gemini Live or text. She queries Aula, Zenbi, calendar, nemlig.com, trains, ships and Homey — and always asks for confirmation before external actions.</p></div>
+          <a class="tour-expand" href="../assets/dashboard-lorraine-en.webp">Open full size <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <p class="tour-note">Screenshots from the current Hellebæk dashboard, rendered in anonymized preview mode with sample devices and test data.</p>
     </section>
     <section class="tour-band" id="architecture" aria-labelledby="architecture-title"><div class="wrap">
-      <p class="kicker">Homey Pro</p>
-      <h2 id="architecture-title">One hub runs the house.</h2>
-      <ol class="tour-layers">        <li><h3>Devices and accounts</h3><p>Lights and thermostats are paired with Homey or connected through a manufacturer’s integration. Aula, the calendar and the charger each have their own connection.</p></li>
-        <li><h3>Homey Pro</h3><p>The hub knows which devices belong to each room. It runs the family’s Homey Flows and hosts the app that serves the dashboard.</p></li>
-        <li><h3>Wall tablet and Lorraine</h3><p>The tablet and phone open the dashboard in a browser. Lorraine can read the home’s state and ask Homey to act on those same devices.</p></li>
+      <p class="kicker">Homey Pro · SDK v3</p>
+      <h2 id="architecture-title">One hub runs the house — no extra server box.</h2>
+      <ol class="tour-layers">
+        <li><h3>Devices and accounts</h3><p>Lights, locks, thermostats, heat pump and vacuums live in Homey. Aula, Zenbi, calendar, nemlig.com, Monta and ship lookups connect server-side so credentials never leave the home.</p></li>
+        <li><h3>Homey Pro &amp; trusted HTTPS</h3><p>The entire dashboard runs as a private Homey Pro app with automated TLS certificates via DuckDNS or Cloudflare. Devices, Flows and live state stay running 24/7 on the hub.</p></li>
+        <li><h3>Device profiles and Lorraine</h3><p>Each phone and wall tablet pairs with a single-use code or QR invite and gets its own role (Admin, Family, Kids or Kiosk). Lorraine acts through the exact same controls and permissions.</p></li>
       </ol>
-      <details class="tour-detail"><summary>What runs locally and what needs the internet?</summary><p>Homey Pro serves the React interface and runs the Node.js app. A Flow using locally paired devices can run in the house. School messages, new electricity prices and vehicle or charger cloud services need internet access. Lorraine can use a cloud AI service or a supported model on the household’s own computer via Ollama.</p></details>
+      <div class="tour-pillars">
+        <div><h3>Single-use QR pairing &amp; roles</h3><p>There is no shared household password. An admin issues single-use QR invites per device, letting a kids profile check school schedules and lights without touching groceries or heat pump controls.</p></div>
+        <div><h3>Real-time SSE &amp; Flow banners</h3><p>Every open screen updates within fractions of a second via Server-Sent Events (SSE). Homey Flows can also push live banners across wall tablets and phones when laundry finishes or a door stays unlocked.</p></div>
+        <div><h3>Time-of-day adaptive layout</h3><p>In the morning, Aula, coat advice, coastal train departures and EV pre-heat surface automatically. In the evening, dinner scenes, door locks and tonight’s cheapest charging window move to the front.</p></div>
+        <div><h3>Safe AI with confirmation cards</h3><p>Lorraine can adjust lights or search groceries straight away, but never sends an Aula/Zenbi message, registers school absence, books a nemlig.com slot or unlocks the front door without your explicit tap.</p></div>
+      </div>
+      <details class="tour-detail"><summary>What runs locally and what needs the internet?</summary><p>The React interface and Node.js backend are served directly from Homey Pro on your home network (or encrypted remotely over your own domain or WireGuard VPN). Flows with locally paired devices keep running even if your internet drops. External feeds such as Aula, Zenbi, nemlig.com, DK2 prices, Rejseplanen and ship radar fetch live data on demand. Lorraine supports frontier cloud models (Google Gemini, OpenAI, Claude) or 100% local inference on your own computer via Ollama.</p></details>
     </div></section>
     <section class="wrap section tour-command" id="request" aria-labelledby="request-title">
       <div><p class="kicker">From request to action</p>
         <h2 id="request-title">“Lorraine, set the kitchen lights to 40%.”</h2>
         <p>Want the same light every evening? A Homey Flow can set the brightness at a chosen time. The routine runs even when nobody asks Lorraine.</p>
         <a class="text-link" href="#rooms" data-open-view="rooms">See the kitchen reading on screen <span aria-hidden="true">↑</span></a>
-        <figure class="tour-agent"><a href="../assets/lorraine-audit.webp"><img src="../assets/lorraine-audit.webp" width="1175" height="394" loading="lazy" decoding="async" alt="Lorraine’s Ideas &amp; Audit panel alongside Skills &amp; Rules, Memory &amp; Lists and Schedules"></a><figcaption>Lorraine also has an Ideas &amp; Audit panel. Here the family can ask her to review its Flows and suggest changes to routines.</figcaption></figure>
+        <figure class="tour-agent"><a href="../assets/lorraine-audit.webp"><img src="../assets/lorraine-audit.webp" width="1175" height="394" loading="lazy" decoding="async" alt="Lorraine’s Ideas &amp; Audit panel alongside Skills &amp; Rules, Memory &amp; Lists and Schedules"></a><figcaption>Lorraine also includes panels for Ideas &amp; Audit, Skills &amp; Rules, Memory &amp; Lists and Schedules — letting the family ask her to review Homey Flows and propose smarter routines.</figcaption></figure>
       </div>
-      <ol class="tour-steps">        <li><h3>Lorraine identifies the room</h3><p>She selects the <code>set_room_lights</code> tool with the kitchen, power on and 40% brightness. The app looks up the lights assigned to that room in Homey.</p></li>
+      <ol class="tour-steps">
+        <li><h3>Lorraine identifies the room</h3><p>She selects the <code>set_room_lights</code> tool with the kitchen, power on and 40% brightness. The app looks up the lights assigned to that room in Homey.</p></li>
         <li><h3>Homey sets the brightness</h3><p>The app uses each lamp’s capabilities. It switches on with <code>onoff</code> and sets <code>dim</code> to <code>0.4</code> for a dimmable lamp. Lorraine receives a result for each light.</p></li>
-        <li><h3>The screens catch up</h3><p>The dashboard receives the updated state from Homey through Server-Sent Events (SSE). The phone and wall tablet can now show the new kitchen brightness.</p></li>
+        <li><h3>The screens catch up</h3><p>The dashboard receives the updated state from Homey through Server-Sent Events (SSE). The phone and wall tablet immediately show the new kitchen brightness.</p></li>
       </ol>
     </section>
     <section class="wrap tour-connections" id="integrations" aria-labelledby="integrations-title">
       <p class="kicker">Hellebæk integrations</p>
       <h2 id="integrations-title">What can the home read and control?</h2>
-      <dl class="tour-rows">        <div><dt>Plan a charge<small>DK2 · ElOverblik · Monta</small></dt><dd>DK2 prices show when electricity is expected to be cheap. ElOverblik supplies past meter readings. With a compatible charger linked through Monta, Lorraine can also request a charging start or stop.</dd></div>
-        <div><dt>Understand the heating<small>Bosch · room thermostats</small></dt><dd>The heat pump provides heat, electricity and temperature readings. Room thermostats show whether each room is reaching its target. The family can adjust the target of a connected, controllable thermostat from the wall tablet.</dd></div>
-        <div><dt>Put the school day together<small>Aula · Google Calendar</small></dt><dd>Lorraine can match an Aula message about a school outing with that day’s Google Calendar appointments. She can draft a reply in Aula and asks for your approval before sending it.</dd></div>
-        <div><dt>Keep track of bin day<small>Binable</small></dt><dd>Binable supplies the collection date and bin type. Once the bin is at the kerb, Lorraine can mark it as out on the family display. The collection schedule still comes from the provider.</dd></div>
+      <dl class="tour-rows">
+        <div><dt>Electricity, usage &amp; EV<small>DK2 · ElOverblik · Monta · go-eCharger · Porsche</small></dt><dd>DK2 prices highlight the cheapest consecutive hours while ElOverblik pulls meter history. Lorraine and the dashboard can start or stop charging with a battery target via Monta or go-eCharger and pre-heat the car cabin before departure.</dd></div>
+        <div><dt>Heat pump &amp; indoor climate<small>Bosch Compress · room thermostats · 3d/7d trends</small></dt><dd>The heat pump provides supply, return, hot water, power usage and COP. Room thermostats show measured and target temperatures with multi-day sparklines and can be adjusted straight from the wall tablet.</dd></div>
+        <div><dt>School, boarding school &amp; transit<small>Aula · Zenbi · Google Calendar · Rejseplanen</small></dt><dd>School and efterskole messages sit beside today’s calendar and coastal train departures. Lorraine can draft Aula/Zenbi replies and Zenbi absence notes — always presenting a confirmation card before sending.</dd></div>
+        <div><dt>Groceries &amp; appliances<small>nemlig.com · shared lists · Bosch Home Connect</small></dt><dd>Lorraine reads the family shopping list, searches items and staples on nemlig.com, builds the basket and proposes delivery slots for approval. Meanwhile, washing machine, dryer, dishwasher and oven report remaining time and completion banners.</dd></div>
+        <div><dt>Lights, scenes &amp; B&amp;O audio<small>Circadian lighting · Homey scenes · Bang &amp; Olufsen</small></dt><dd>One-tap scenes such as <em>Kitchen</em>, <em>Dinner</em>, <em>Cozy</em> and <em>Good Night</em> coordinate lamps, dimming and warmth alongside Bang &amp; Olufsen speakers and radio playback over DLNA/Homey.</dd></div>
+        <div><dt>Multi-floor robot vacuums<small>Dreame X50 Master · L40 Ultra AE</small></dt><dd>Each floor displays its own interactive room map in the dashboard. Both the family on the wall tablet and Lorraine via voice can dispatch a vacuum to specific rooms such as the entrance and kitchen or trigger CleanGenius.</dd></div>
+        <div><dt>Coastline, garden &amp; Øresund ships<small>Coastal weather · water temp · soil sensors · VesselAPI</small></dt><dd>Check wind gusts, sea temperature and garden soil moisture sensors (<em>Hyld</em>, <em>Blå kristtorn</em>). With one tap or a voice question, identify ships passing Hellebæk strictly on demand under a monthly API budget.</dd></div>
+        <div><dt>Security, bins &amp; Wi-Fi mesh<small>Door lock · window sensors · Binable · Deco Wi-Fi</small></dt><dd>Spot an unlocked front door or open window at a glance, tick off Binable kerbside bin collection on the family board, and monitor TP-Link Deco mesh nodes and client bandwidth in the system view.</dd></div>
       </dl>
-      <a class="text-link" href="showroom.html#lorraine-console">Try a conversation with Lorraine <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="showroom.html#fredag">Try the multi-system Friday scenario with Lorraine <span aria-hidden="true">→</span></a>
     </section>
     <section class="wrap tour-contact" aria-labelledby="contact-title">
       <div><h2 id="contact-title">What could your devices do together?</h2>
-      <p>Tell Simon which lights, thermostats or charger you have. Together you can work out what connects and which routine would make the biggest difference at home.</p></div>
+      <p>Tell Simon which lights, thermostats, vacuums or charger you have. Together you can work out what connects and which routine would make the biggest difference at home.</p></div>
       <a class="btn" href="./?service=system#kontakt">Talk to Simon <span aria-hidden="true">→</span></a>
     </section>
   </main>

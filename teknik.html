@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
   <title>Sådan virker dashboardet, Homey Pro og Lorraine | Nordisk Flow</title>
-  <meta name="description" content="Se familietavlen, rummene, elpriserne og Bosch-varmepumpen. Følg en besked fra Lorraine til køkkenlyset, og se hvordan Aula og affald indgår i samme system.">
+  <meta name="description" content="Se overblik, familietavle, rum, elpriser, varmepumpe, elbil, Dreame-robotter, hvidevarer, Øresund-skibe, Wi-Fi og Lorraine AI i ét samlet system på Homey Pro.">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/teknik.html">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
@@ -15,9 +15,9 @@
   <meta property="og:locale" content="da_DK">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/teknik.html">
   <meta property="og:title" content="Sådan virker dashboardet, Homey Pro og Lorraine | Nordisk Flow">
-  <meta property="og:description" content="Se familietavlen, rummene, elpriserne og Bosch-varmepumpen. Følg en besked fra Lorraine til køkkenlyset, og se hvordan Aula og affald indgår i samme system.">
-  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-tablet-da.webp">
-  <meta property="og:image:alt" content="Dashboardets familietavle med lysscener, elpris og styring af rum">
+  <meta property="og:description" content="Se overblik, familietavle, rum, elpriser, varmepumpe, elbil, Dreame-robotter, hvidevarer, Øresund-skibe, Wi-Fi og Lorraine AI i ét samlet system på Homey Pro.">
+  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-da.webp">
+  <meta property="og:image:alt" content="Hjemmets adaptive overblik med morgenens vigtigste status, elpris, togafgang og scener">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
@@ -27,10 +27,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Sådan virker dashboardet, Homey Pro og Lorraine",
-  "description": "Se familietavlen, rummene, elpriserne og Bosch-varmepumpen. Følg en besked fra Lorraine til køkkenlyset, og se hvordan Aula og affald indgår i samme system.",
+  "description": "Se overblik, familietavle, rum, elpriser, varmepumpe, elbil, Dreame-robotter, hvidevarer, Øresund-skibe, Wi-Fi og Lorraine AI i ét samlet system på Homey Pro.",
   "inLanguage": "da-DK",
   "url": "https://simonma-wa.github.io/nordisk-flow/teknik.html",
-  "image": "https://simonma-wa.github.io/nordisk-flow/assets/dashboard-tablet-da.webp",
+  "image": "https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-da.webp",
   "author": {
     "@type": "Organization",
     "name": "Nordisk Flow",
@@ -64,77 +64,151 @@
     <section class="wrap tour-heading">
       <p class="kicker">Hellebæk · Et kig på teknikken</p>
       <h1>Inde i huset i Hellebæk<em>.</em></h1>
-      <p>Hvad sker der mellem et tryk på familietavlen og lyset i køkkenet? Gå på opdagelse i familiens dashboard, og følg en besked fra Lorraine helt ud til lamperne.</p>
+      <p>Dashboardet kører som en privat app direkte på Homey Pro uden ekstra serverbokse. Gå på opdagelse i 11 skærmbilleder fra hjemmets overblik, vægtablet, robotstøvsugere, Øresund-skibsradar og Lorraine.</p>
     </section>
     <section class="wrap tour-gallery" aria-labelledby="gallery-title">
       <div class="tour-tools">
         <h2 id="gallery-title">Vælg en visning</h2>
-        <nav class="tour-choices" aria-label="Dashboardets visninger"><a href="#tablet" data-view="tablet">Familietavlen</a><a href="#rooms" data-view="rooms">Rum og udstyr</a><a href="#energy" data-view="energy">Elpriser</a><a href="#heat" data-view="heat">Varmepumpe</a></nav>
+        <nav class="tour-choices" aria-label="Dashboardets visninger">
+          <a href="#overview" data-view="overview">Overblik &amp; Lige nu</a>
+          <a href="#tablet" data-view="tablet">Familietavlen</a>
+          <a href="#rooms" data-view="rooms">Rum og udstyr</a>
+          <a href="#energy" data-view="energy">Elpriser</a>
+          <a href="#heat" data-view="heat">Varmepumpe</a>
+          <a href="#ev" data-view="ev">Elbil &amp; ladeboks</a>
+          <a href="#vacuums" data-view="vacuums">Robotstøvsugere</a>
+          <a href="#appliances" data-view="appliances">Hvidevarer</a>
+          <a href="#outdoors" data-view="outdoors">Kyst &amp; Øresund-skibe</a>
+          <a href="#network" data-view="network">Wi-Fi &amp; system</a>
+          <a href="#lorraine" data-view="lorraine">Lorraine AI</a>
+        </nav>
       </div>
-      <figure class="tour-screen" data-screen id="tablet">
-        <a class="tour-shot" href="assets/dashboard-tablet-da.webp" aria-label="Åbn billedet i fuld størrelse · Familietavlen"><img src="assets/dashboard-tablet-da.webp" width="1280" height="895" alt="Dashboardets familietavle med lysscener, elpris og styring af rum" fetchpriority="high" decoding="async"></a>
+      <figure class="tour-screen" data-screen id="overview">
+        <a class="tour-shot" href="assets/dashboard-overview-da.webp" aria-label="Åbn billedet i fuld størrelse · Overblik og Lige nu"><img src="assets/dashboard-overview-da.webp" width="1280" height="773" alt="Hjemmets adaptive overblik med Lige nu-stribe, vaskemaskine, togafgang, Taycan, Aula og hurtigscener" fetchpriority="high" decoding="async"></a>
         <figcaption>
-          <div><h3>Huset på én skærm</h3><p>På familietavlen kan familien vælge en lysscene, se husets tilstand og justere rum for rum. Her er køkkenlyset tændt på 40 %.</p></div>
+          <div><h3>Det, der betyder noget lige nu</h3><p>Hovedvisningen tilpasser sig automatisk døgnrytmen — morgen, dag, aften og nat. Øverst vises aktive alarmer (f.eks. ulåst hoveddør eller vaskemaskine med 24 minutter tilbage), næste Kystbane-afgang, kabinevarme og hurtige scener.</p></div>
+          <a class="tour-expand" href="assets/dashboard-overview-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="tablet">
+        <a class="tour-shot" href="assets/dashboard-tablet-da.webp" aria-label="Åbn billedet i fuld størrelse · Familietavlen"><img src="assets/dashboard-tablet-da.webp" width="1280" height="895" alt="Dashboardets familietavle med lysscener, elpris og styring af rum" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Vægtabletten i køkkenet</h3><p>Den PIN-låste kiosktilstand samler ur, vejr, hurtige scener, lysdæmpere og rumtermostater i tre faste kolonner uden distraktioner — med Keep Awake, så skærmen altid er klar i køkkenet.</p></div>
           <a class="tour-expand" href="assets/dashboard-tablet-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="rooms">
         <a class="tour-shot" href="assets/dashboard-rooms-da.webp" aria-label="Åbn billedet i fuld størrelse · Rum og udstyr"><img src="assets/dashboard-rooms-da.webp" width="980" height="587" alt="Rumliste med pendler, radiatorer og en radio fordelt på tre rum" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>Hvad er tændt i køkkenet?</h3><p>Rummene samler udstyr fra forskellige producenter. Her kan du se pendlernes lysstyrke, om radioen spiller, og forskellen mellem den målte temperatur og termostatens mål.</p></div>
+          <div><h3>Hvad er tændt i køkkenet?</h3><p>Rummene samler udstyr fra forskellige producenter på tværs af etagerne. Her kan du se pendlernes lysstyrke, om B&amp;O-højttaleren spiller, og følge temperatur- og fugtkurver over 3 eller 7 dage.</p></div>
           <a class="tour-expand" href="assets/dashboard-rooms-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="energy">
         <a class="tour-shot" href="assets/dashboard-energy-da.webp" aria-label="Åbn billedet i fuld størrelse · Elpriser"><img src="assets/dashboard-energy-da.webp" width="1000" height="528" alt="DK2-timepriser med de billigste tre timer til vask og fire timer til opladning" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>Hvornår skal vi sætte vasken over?</h3><p>Søjlerne viser timepriser for Østdanmark (DK2). Skift mellem spotpris og en beregnet samlet pris. I eksemplet er kl. 05–08 de billigste tre sammenhængende timer til vasken.</p></div>
+          <div><h3>Hvornår skal vi sætte vasken over?</h3><p>Søjlerne viser timepriser for Østdanmark (DK2). Skift mellem spotpris og samlet pris med tariffer, afgift og moms. Systemet udpeger automatisk de billigste sammenhængende vinduer til opvask, vask og bil.</p></div>
           <a class="tour-expand" href="assets/dashboard-energy-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
       <figure class="tour-screen" data-screen id="heat">
         <a class="tour-shot" href="assets/dashboard-heat-da.webp" aria-label="Åbn billedet i fuld størrelse · Varmepumpe"><img src="assets/dashboard-heat-da.webp" width="1050" height="773" alt="Bosch-varmepumpens kredsløb med fremløb, retur, varmt vand og varmefaktor" loading="lazy" decoding="async"></a>
         <figcaption>
-          <div><h3>Hvor meget varme får vi ud af strømmen?</h3><p>Følg varmen fra Bosch-varmepumpen til gulve og vandhaner. Her giver 4 kWh strøm 14 kWh varme. Det svarer til en varmefaktor (COP) på 3,5 for den viste periode.</p></div>
+          <div><h3>Hvor meget varme får vi ud af strømmen?</h3><p>Følg varmen fra Bosch-varmepumpen til gulve og vandhaner i realtid: fremløb, retur, kompressorbelastning og varmt brugsvand. Her giver 4 kWh strøm 14 kWh varme — en varmefaktor (COP) på 3,5.</p></div>
           <a class="tour-expand" href="assets/dashboard-heat-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
-      <p class="tour-note">Skærmbilleder fra det nuværende dashboard med eksempeludstyr og fiktive målinger.</p>
+      <figure class="tour-screen" data-screen id="ev">
+        <a class="tour-shot" href="assets/dashboard-ev-da.webp" aria-label="Åbn billedet i fuld størrelse · Elbil og ladeboks"><img src="assets/dashboard-ev-da.webp" width="1150" height="577" alt="Elbilspanel med Porsche Taycan, go-eCharger ladeboks, batteriniveau, kabinevarme og kort" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Elbil, ladeboks og kabinevarme</h3><p>Se batteriniveau, rækkevidde, låsestatus, lademål og strømpris i én visning. Start eller planlæg opladning efter DK2-elprisen via Monta eller go-eCharger, og tænd kabinevarmen, når det fryser udenfor.</p></div>
+          <a class="tour-expand" href="assets/dashboard-ev-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="vacuums">
+        <a class="tour-shot" href="assets/dashboard-vacuums-da.webp" aria-label="Åbn billedet i fuld størrelse · Robotstøvsugere"><img src="assets/dashboard-vacuums-da.webp" width="1150" height="577" alt="To Dreame-robotstøvsugere med interaktive plantegninger for kælder og stueetage" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Én robot pr. etage med rumvalg</h3><p>Dreame L40 Ultra AE i kælderen og X50 Master i stueetagen har hver sin interaktive plantegning. Tryk på præcis de rum, der trænger — f.eks. entré og køkken — og vælg støvsugning, moppe eller CleanGenius.</p></div>
+          <a class="tour-expand" href="assets/dashboard-vacuums-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="appliances">
+        <a class="tour-shot" href="assets/dashboard-appliances-da.webp" aria-label="Åbn billedet i fuld størrelse · Hvidevarer"><img src="assets/dashboard-appliances-da.webp" width="1150" height="302" alt="Home Connect-panel med vaskemaskine på 75 procent, tørretumbler, opvaskemaskine og ovn" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Maskiner og Homey-notifikationer</h3><p>Følg Bosch Home Connect-vaskemaskine, tørretumbler, opvaskemaskine og ovn direkte på tavlen. Når vasken er færdig, kan et Homey Flow sende et live-banner til både køkkentablet og telefoner.</p></div>
+          <a class="tour-expand" href="assets/dashboard-appliances-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="outdoors">
+        <a class="tour-shot" href="assets/dashboard-outdoors-da.webp" aria-label="Åbn billedet i fuld størrelse · Kyst og Øresund-skibe"><img src="assets/dashboard-outdoors-da.webp" width="1280" height="773" alt="Øresund-skibsradar med aktivt skibsfoto, kurs og afstand ud for Hellebæk samt kystvejr og jordsensorer" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Kystliv, have og skibe på Øresund</h3><p>Ét klik på skibsknappen — eller et spørgsmål til Lorraine — henter skibene ud for Hellebæk med navn, flag, fart, kurs og foto, kun når I spørger. Lige nedenunder vises kystvejr, badevand og havens jordsensorer.</p></div>
+          <a class="tour-expand" href="assets/dashboard-outdoors-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="network">
+        <a class="tour-shot" href="assets/dashboard-network-da.webp" aria-label="Åbn billedet i fuld størrelse · Wi-Fi og system"><img src="assets/dashboard-network-da.webp" width="1150" height="630" alt="Netværkstopologi for TP-Link Deco BE68 mesh-Wi-Fi med båndbredde og forbundne enheder" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Netværkstopologi og Homey-helbred</h3><p>Systemvisningen kortlægger TP-Link Deco mesh-noder i stueplan og kælder, live op- og nedhastighed, forbundne klienter samt Homey Pros egen hukommelse, Flows og parrede enheder.</p></div>
+          <a class="tour-expand" href="assets/dashboard-network-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="tour-screen" data-screen id="lorraine">
+        <a class="tour-shot tour-shot--portrait" href="assets/dashboard-lorraine-da.webp" aria-label="Åbn billedet i fuld størrelse · Lorraine AI"><img src="assets/dashboard-lorraine-da.webp" width="1050" height="1258" alt="Lorraine AI-assistentens dialogvindue med stemmeknap, hurtige familie-spørgsmål og tekstfelt" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <div><h3>Stemme og chat med 47 værktøjer</h3><p>Lorraine forstår både tale (Gemini Live) og tekst på dansk og engelsk. Hun kan slå op i Aula, Zenbi, kalender, nemlig.com, tog, skibstrafik og Homey — og beder altid om godkendelse før eksterne handlinger.</p></div>
+          <a class="tour-expand" href="assets/dashboard-lorraine-da.webp">Åbn i fuld størrelse <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <p class="tour-note">Skærmbilleder fra det nuværende dashboard i Hellebæk, vist i anonymiseret demo-tilstand med eksempeludstyr og testdata.</p>
     </section>
     <section class="tour-band" id="architecture" aria-labelledby="architecture-title"><div class="wrap">
-      <p class="kicker">Homey Pro</p>
-      <h2 id="architecture-title">Ét sted styrer huset.</h2>
-      <ol class="tour-layers">        <li><h3>Udstyr og konti</h3><p>Lamper og termostater er parret med Homey eller tilsluttet via producentens integration. Aula, kalenderen og ladestanderen har hver sin forbindelse.</p></li>
-        <li><h3>Homey Pro</h3><p>Hjemmets centrale hub kender rummene og det udstyr, der hører til dem. Den kører familiens Homey Flows og den app, der leverer dashboardet.</p></li>
-        <li><h3>Familietavlen og Lorraine</h3><p>Tablet og telefon åbner dashboardet i en browser. Lorraine kan læse husets tilstand og bede Homey om at udføre en handling på det samme udstyr.</p></li>
+      <p class="kicker">Homey Pro · SDK v3</p>
+      <h2 id="architecture-title">Ét sted styrer huset — uden ekstra servere.</h2>
+      <ol class="tour-layers">
+        <li><h3>Udstyr og konti</h3><p>Lamper, låse, termostater, varmepumpe og robotter forbindes i Homey. Aula, Zenbi, kalender, nemlig.com, Monta og skibsdata kobles sikkert på server-siden, så nøgler aldrig forlader huset.</p></li>
+        <li><h3>Homey Pro &amp; krypteret HTTPS</h3><p>Hele dashboardet kører som en privat Homey Pro-app med automatiske TLS-certifikater via DuckDNS eller Cloudflare. Hjemmets enheder, Flows og live-opdateringer afvikles 24/7 direkte på hubben.</p></li>
+        <li><h3>Enhedsprofiler og Lorraine</h3><p>Hver telefon og vægtablet parres med en engangskode eller QR-kode og får sin egen rolle (Admin, Familie, Børn eller Kiosk). Lorraine arbejder på præcis de samme enheder og rettigheder.</p></li>
       </ol>
-      <details class="tour-detail"><summary>Hvad kører lokalt, og hvad bruger nettet?</summary><p>Dashboardets React-brugerflade og Node.js-app leveres af Homey Pro. En Flow med lokalt parrede enheder kan køre i huset. Skolebeskeder, nye elpriser og tjenester fra bil- og ladeproducenter kræver internet. Lorraine kan bruge en AI-tjeneste eller en understøttet model på familiens egen computer via Ollama.</p></details>
+      <div class="tour-pillars">
+        <div><h3>Engangsparring og roller (QR)</h3><p>Familien logger aldrig ind med et fælles password. Admin udsteder engangs-QR-koder pr. enhed, hvor børneprofiler f.eks. kan se skema og tænde lys uden at ændre indkøbskurv eller varmepumpe.</p></div>
+        <div><h3>Realtids-SSE og Flow-bannere</h3><p>Alle åbne skærme modtager ændringer på brøkdele af et sekund via Server-Sent Events (SSE). Homey Flows kan også sende live-bannere til vægtabletten, når vasken er færdig eller døren står ulåst.</p></div>
+        <div><h3>Døgnrytme-adaptivt layout</h3><p>Om morgenen fremhæves Aula, vejr på vej ud, Kystbanen og forvarmning af bilen. Om aftenen rykker aftensmad, hyggelys, låsestatus og nattens billige el-vindue frem i <em>Lige nu</em>-striben.</p></div>
+        <div><h3>Sikker AI med godkendelseskort</h3><p>Lorraine kan styre lys eller finde varer med det samme, men sender aldrig en Aula/Zenbi-besked, opretter fravær, reserverer en nemlig.com-levering eller låser hoveddøren op uden dit eksplicitte ja.</p></div>
+      </div>
+      <details class="tour-detail"><summary>Hvad kører lokalt, og hvad bruger nettet?</summary><p>Dashboardets React-brugerflade og Node.js-app leveres direkte fra Homey Pro på jeres netværk (eller krypteret udefra via jeres eget domæne eller WireGuard VPN). Flows med lokalt parrede enheder fortsætter i huset, selv hvis internettet falder ud. Eksterne feeds som Aula, Zenbi, nemlig.com, DK2-elpriser, Rejseplanen og skibsdata henter friske data over nettet efter behov. Lorraine kan køre på frontier-modeller (Google Gemini, OpenAI, Claude) eller lokalt på husets egen computer via Ollama.</p></details>
     </div></section>
     <section class="wrap section tour-command" id="request" aria-labelledby="request-title">
       <div><p class="kicker">Fra besked til handling</p>
         <h2 id="request-title">“Lorraine, sæt køkkenlyset på 40 %.”</h2>
         <p>Vil I have det samme lys hver aften? En Homey Flow kan sætte lysstyrken på et fast tidspunkt. Så kører rutinen også, når ingen spørger Lorraine.</p>
         <a class="text-link" href="#rooms" data-open-view="rooms">Se køkkenets lysstyrke på skærmen <span aria-hidden="true">↑</span></a>
-        <figure class="tour-agent"><a href="assets/lorraine-audit.webp"><img src="assets/lorraine-audit.webp" width="1175" height="394" loading="lazy" decoding="async" alt="Lorraines engelske betjeningspanel med forslag, regler, hukommelse og tidsplaner"></a><figcaption>Lorraine har også et panel til forslag. Her kan familien bede hende gennemgå husets Flows og foreslå ændringer i rutinerne. Panelet ses her på engelsk.</figcaption></figure>
+        <figure class="tour-agent"><a href="assets/lorraine-audit.webp"><img src="assets/lorraine-audit.webp" width="1175" height="394" loading="lazy" decoding="async" alt="Lorraines engelske betjeningspanel med forslag, regler, hukommelse og tidsplaner"></a><figcaption>Lorraine har også et panel til forslag, regler, hukommelse og tidsplaner. Her kan familien bede hende gennemgå husets Flows og foreslå forbedringer i rutinerne.</figcaption></figure>
       </div>
-      <ol class="tour-steps">        <li><h3>Lorraine finder rummet</h3><p>Hun vælger værktøjet <code>set_room_lights</code> og angiver køkkenet, tændt og 40 %. Appen finder de lyskilder, som Homey har registreret i rummet.</p></li>
-        <li><h3>Homey sætter lysstyrken</h3><p>Appen tænder lampen med <code>onoff</code>. Kan lampen dæmpes, sætter Homey også <code>dim</code> til <code>0.4</code>. Lorraine får resultatet for hver lampe.</p></li>
-        <li><h3>Skærmene følger med</h3><p>Dashboardet modtager den opdaterede tilstand fra Homey via Server-Sent Events (SSE). På telefonen og familietavlen kan I nu se køkkenets nye lysstyrke.</p></li>
+      <ol class="tour-steps">
+        <li><h3>Lorraine finder rummet</h3><p>Hun vælger værktøjet <code>set_room_lights</code> og angiver køkkenet, tændt og 40 %. Appen finder de lyskilder, som Homey har registreret i rummet.</p></li>
+        <li><h3>Homey sætter lysstyrken</h3><p>Appen tænder lampen med <code>onoff</code>. Kan lampen dæmpes, sætter Homey også <code>dim</code> til <code>0.4</code> (og evt. farvetemperatur). Lorraine får resultatet tilbage for hver lampe.</p></li>
+        <li><h3>Skærmene følger med</h3><p>Dashboardet modtager den opdaterede tilstand fra Homey via Server-Sent Events (SSE). På telefonen og familietavlen kan I straks se køkkenets nye lysstyrke.</p></li>
       </ol>
     </section>
     <section class="wrap tour-connections" id="integrations" aria-labelledby="integrations-title">
       <p class="kicker">Integrationerne i Hellebæk</p>
       <h2 id="integrations-title">Hvad kan huset aflæse og gøre?</h2>
-      <dl class="tour-rows">        <div><dt>Planlæg opladning<small>DK2 · ElOverblik · Monta</small></dt><dd>DK2-priser viser, hvornår strømmen forventes at være billig. ElOverblik viser det historiske forbrug på elmåleren. Med en kompatibel, tilsluttet Monta-lader kan Lorraine også bede laderen om at starte eller stoppe.</dd></div>
-        <div><dt>Forstå varmen<small>Bosch · rumtermostater</small></dt><dd>Varmepumpen leverer målinger af varme, strøm og temperatur. Rumtermostaterne viser, om de enkelte rum når den ønskede temperatur. En tilsluttet termostat med måltemperatur kan justeres fra familietavlen.</dd></div>
-        <div><dt>Saml skoledagen<small>Aula · Google Calendar</small></dt><dd>Lorraine kan sammenholde en besked om en udflugt med dagens aftaler i Google Kalender. Hun kan også skrive et udkast til svar i Aula. Det bliver først sendt, når I godkender det.</dd></div>
-        <div><dt>Hold styr på affaldet<small>Binable</small></dt><dd>Tømningsdato og affaldstype kommer fra Binable. Når I har sat beholderen ud, kan Lorraine markere det på familiens tavle. Den kommunale tømningsplan følger fortsat sin egen kalender.</dd></div>
+      <dl class="tour-rows">
+        <div><dt>Elpriser, forbrug &amp; elbil<small>DK2 · ElOverblik · Monta · go-eCharger · Porsche</small></dt><dd>DK2-priser udpeger de billigste sammenhængende timer, mens ElOverblik viser historisk forbrug på elmåleren. Lorraine og dashboardet kan starte/stoppe opladning med målprocent via Monta eller go-eCharger og tænde bilens kabinevarme før afgang.</dd></div>
+        <div><dt>Varmepumpe &amp; indeklima<small>Bosch Compress · rumtermostater · 3d/7d kurver</small></dt><dd>Bosch-varmepumpen leverer fremløb, retur, varmt brugsvand, strømforbrug og COP. Rumtermostater viser ønsket og målt temperatur med fler-dages trendgrafer og kan justeres direkte fra familietavlen.</dd></div>
+        <div><dt>Skole, institution &amp; transport<small>Aula · Zenbi · Google Calendar · Rejseplanen</small></dt><dd>Skole- og efterskolebeskeder samles med dagens kalender og Kystbanens afgange. Lorraine kan skrive svarudkast i Aula/Zenbi og oprette fravær i Zenbi — altid med godkendelseskort før afsendelse.</dd></div>
+        <div><dt>Indkøb &amp; hvidevarer<small>nemlig.com · fælles lister · Bosch Home Connect</small></dt><dd>Lorraine læser familiens indkøbsliste, søger varer og basisvarer hos nemlig.com, lægger dem i kurven og foreslår leveringstider til godkendelse. Samtidig overvåges vaskemaskine, tørretumbler, opvaskemaskine og ovn med resttid og notifikationer.</dd></div>
+        <div><dt>Lys, scener &amp; B&amp;O-lyd<small>Døgnrytmelys · Homey-scener · Bang &amp; Olufsen</small></dt><dd>Forudindstillede scener som <em>Kitchen</em>, <em>Dinner</em>, <em>Hygge</em> og <em>Godnat</em> styrer lamper, dæmpning og farvetemperatur sammen med Beoplay-højttalere og radio over DLNA/Homey.</dd></div>
+        <div><dt>Robotstøvsugere på flere etager<small>Dreame X50 Master · L40 Ultra AE</small></dt><dd>Hver etage har sin egen interaktive plantegning i dashboardet. Både familien på tavlen og Lorraine via stemme kan sende robotten ud i enkelte rum som f.eks. entré og køkken eller sætte CleanGenius i gang.</dd></div>
+        <div><dt>Kystliv, have &amp; Øresund-skibe<small>Kystvejr · badevand · jordsensorer · VesselAPI</small></dt><dd>Følg vind, vindstød, badevandstemperatur og havens fugtighedssensorer (<em>Hyld</em>, <em>Blå kristtorn</em>). Med ét klik eller via Lorraine identificeres skibe på Øresund uden for Hellebæk — strengt on-demand med månedlig kvote.</dd></div>
+        <div><dt>Sikkerhed, affald &amp; netværk<small>Dørlås · vinduessensorer · Binable · Deco Wi-Fi</small></dt><dd>Se låst hoveddør og åbne vinduer med det samme, markér på tavlen når Binable-beholderen er sat ud, og følg TP-Link Deco mesh-noder og forbundne klienter direkte i systemvisningen.</dd></div>
       </dl>
-      <a class="text-link" href="showroom.html#lorraine-console">Prøv en af Lorraines samtaler <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="showroom.html#fredag">Prøv det store fredags-eksempel med Lorraine <span aria-hidden="true">→</span></a>
     </section>
     <section class="wrap tour-contact" aria-labelledby="contact-title">
       <div><h2 id="contact-title">Hvad kan jeres udstyr sammen?</h2>
-      <p>Fortæl Simon, hvilke lamper, termostater eller ladere I har. Så kan I tale om, hvad der kan kobles på, og hvilken rutine der vil gøre størst forskel hjemme hos jer.</p></div>
+      <p>Fortæl Simon, hvilke lamper, termostater, robotter eller ladere I har. Så kan I tale om, hvad der kan kobles på, og hvilken rutine der vil gøre størst forskel hjemme hos jer.</p></div>
       <a class="btn" href="./?service=system#kontakt">Tal med Simon <span aria-hidden="true">→</span></a>
     </section>
   </main>
