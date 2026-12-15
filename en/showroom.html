@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Try the family display and price estimator | Nordisk Flow</title>
+  <meta name="description" content="Explore lighting, heating and EV charging on a family display with fictional data. Estimate what a setup for your own home could cost.">
+  <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/showroom.html">
+  <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/showroom.html">
+  <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/showroom.html">
+  <link rel="alternate" hreflang="x-default" href="https://simonma-wa.github.io/nordisk-flow/showroom.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nordisk Flow">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/en/showroom.html">
+  <meta property="og:title" content="Try the family display and price estimator | Nordisk Flow">
+  <meta property="og:description" content="Explore lighting, heating and EV charging on a family display with fictional data. Estimate what a setup for your own home could cost.">
+  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/nordisk-flow-social.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A living room overlooking a coastal garden">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="preload" href="../assets/fonts/CormorantGaramond_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../assets/showroom.css">
+  <script src="../assets/demo.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="topnav">
+      <a class="wordmark" href="./" aria-label="Nordisk Flow, home"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
+      <nav aria-label="Main navigation">
+        <a href="./#hverdagen">Everyday life</a><a href="#familietavlen">Family display</a><a href="#beregner">Pricing</a>
+      </nav>
+      <div class="language" aria-label="Language">
+        <a href="../showroom.html" lang="da" hreflang="da" aria-label="Dansk">DA</a><span aria-hidden="true">/</span><a href="showroom.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+      </div>
+      <a href="./#kontakt" class="btn header-contact">Talk to Simon</a>
+      <details class="mobile-menu">
+        <summary aria-label="Open or close menu">Menu <span aria-hidden="true">☰</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./#hverdagen">Everyday life</a><a href="#familietavlen">Family display</a><a href="#beregner">Pricing</a>
+          <a href="./#kontakt">Talk to Simon</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main" class="tour">
+    <section class="section wrap reference-layout" id="familietavlen">
+      <div class="section-copy"><p class="kicker">Family display · interactive demo</p>
+        <h1>Try a home that lends a hand.</h1>
+        <p>Explore energy prices, dim the lights or choose how much to charge the car. All the examples are fictional and run in your browser.</p>
+        <a class="text-link" href="#beregner">What would it cost for our home? →</a>
+      </div>
+      <div class="dashboard sample-board">
+          <div class="board-heading"><strong>Family display</strong><span>Demo · fictional data</span></div>
+          <div class="screen-choices" role="group" aria-label="Choose a display" hidden><button type="button" aria-pressed="true" aria-controls="sample-energy" data-screen="energy">Energy</button><button type="button" aria-pressed="false" aria-controls="sample-heat" data-screen="heat">Heating</button><button type="button" aria-pressed="false" aria-controls="sample-car" data-screen="car">EV charging</button><button type="button" aria-pressed="false" aria-controls="sample-light" data-screen="light">Lighting</button><button type="button" aria-pressed="false" aria-controls="sample-family" data-screen="family">Family</button></div>
+          <section class="sample-panel" id="sample-energy" data-panel="energy" ><h3>Spot the cheaper hours</h3><div class="price-bars" aria-hidden="true"><i style="height:65%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:81%"></i><i style="height:91%"></i><i style="height:77%"></i><i style="height:64%"></i></div><div class="axis"><span>Earlier</span><span>Later</span></div><p class="sample-explain">The lower bars show when it would cost less to charge the car.</p></section>
+<section class="sample-panel" id="sample-heat" data-panel="heat" hidden><h3>A comfortable temperature</h3><p class="sample-number" id="heat-value">20 °C</p><label>Choose a temperature <input type="range" min="17" max="24" step="0.5" value="20" data-range="heat-value" data-unit=" °C"></label><p class="sample-explain">Choose the temperature you like and let the house maintain it.</p></section>
+<section class="sample-panel" id="sample-car" data-panel="car" hidden><h3>Ready for the next trip</h3><p class="sample-number" id="car-value">70%</p><label>Choose a charge target <input type="range" min="40" max="100" step="5" value="70" data-range="car-value" data-unit="%"></label><p class="sample-explain">A charge target tells the house how much energy the car needs.</p></section>
+<section class="sample-panel" id="sample-light" data-panel="light" hidden><h3>Light for a quiet read</h3><p class="sample-number" id="light-value">60%</p><label>Dim the light <input type="range" min="0" max="100" value="60" data-range="light-value" data-unit="%"></label><p class="sample-explain">Try the slider to find a brightness level for a quiet evening.</p></section>
+<section class="sample-panel" id="sample-family" data-panel="family" hidden><h3>A shared reminder</h3><label><input type="checkbox"> Water the plants</label><p class="sample-explain">Put small reminders in one place and tick them off when they’re done.</p></section>
+        </div>
+    </section>
+    <section class="section reference" id="beregner"><div class="wrap long-grid">
+      <div class="section-copy"><p class="kicker">Pricing · VAT included</p><h2>Estimate your setup.</h2><p>Choose your home size and the things you would like to bring together. The estimate covers design and setup. Hardware is priced separately.</p></div>
+      <form class="form-card" id="estimator" hidden><label for="home-size">Home size</label>
+        <select id="home-size"><option value="0" >Up to 180 m²</option>
+<option value="6000" selected>180–300 m²</option>
+<option value="14000" >Over 300 m²</option></select>
+        <fieldset><legend>What would you like to connect?</legend><label><input type="checkbox" name="module" value="6000" checked> <span>Heating and energy prices</span></label>
+<label><input type="checkbox" name="module" value="7500" checked> <span>Family display</span></label>
+<label><input type="checkbox" name="module" value="6500" checked> <span>Voice assistant</span></label>
+<label><input type="checkbox" name="module" value="5500" > <span>Lighting, audio and blinds</span></label>
+<label><input type="checkbox" name="module" value="3500" checked> <span>EV charging</span></label>
+<label><input type="checkbox" name="module" value="6000" > <span>Holiday home</span></label></fieldset>
+        <p class="rate-note">Indicative range including VAT</p>
+        <output id="est-price-output" aria-live="polite"></output><button type="submit" class="btn">Ask Simon about this estimate →</button>
+      </form>
+      <noscript><p>Turnkey setup from DKK 52,500 including VAT, plus hardware. <a href="./#kontakt">Talk to Simon</a></p></noscript>
+    </div></section>
+    <section id="lorraine-console" class="section wrap long-grid faq tour-faq">
+      <div class="section-copy"><p class="kicker">Everyday possibilities</p><h2>How can the house help?</h2></div><div><details><summary>What if I already have a heat pump?</summary><p>We look at the existing controls and how the pump could respond to electricity prices while maintaining a comfortable temperature.</p></details>
+<details><summary>Can we share a shopping list?</summary><p>Yes. The family can keep a shared list on the display. A voice assistant can help add items.</p></details>
+<details><summary>What is a good-night scene?</summary><p>Choose which lights and blinds respond to a single touch. The scene can be adjusted later.</p></details></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-in">
+    <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
+    <p>Smart home design · Hellebæk, Denmark</p>
+    <a href="./#kontakt">Talk to Simon</a>
+  </div></footer>
+</body>
+</html>
