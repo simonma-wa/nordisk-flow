@@ -136,3 +136,66 @@
 @media (max-width: 750px) { .case-integrations { grid-template-columns: minmax(0, 1fr); } }
 .sample-panel .text-link { font-size: .88rem; margin-top: .8rem; }
 .sample-panel input[type="checkbox"] { accent-color: var(--ink); }
+
+.hero .hero-image { object-position: 55% 61%; }
+.hero h1 em { color: #f2e1c4; }
+.home-system {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.system-story h2 { max-width: 13ch; }
+.system-story > p:not(.kicker) { margin-top: 1.1rem; color: var(--muted); max-width: 48ch; }
+.system-story > a { margin-top: 1.1rem; }
+.routine-card {
+  padding: clamp(1.15rem, 2.8vw, 2.4rem);
+  border: 1px solid #cbd4c8;
+  border-radius: 1.15rem;
+  background: #e7ece2;
+}
+.routine-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.routine-head h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.routine-head > span { flex-shrink: 0; font-size: .73rem; color: #4a5b4a; }
+.routine-controls { padding: 0; margin: 1.2rem 0 0; border: 0; }
+.routine-controls legend, .routine-label { font-size: .9rem; margin-bottom: .48rem; }
+.routine-controls > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.routine-controls label { cursor: pointer; position: relative; }
+.routine-controls input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.routine-controls span {
+  display: inline-block; border: 1px solid #9fae9a; border-radius: 2rem;
+  padding: .48rem 1.05rem; background: #fbfaf4; font-weight: 700; font-size: .95rem;
+}
+.routine-controls input:checked + span { background: #2d483b; border-color: #2d483b; color: #fffaf0; }
+.routine-controls input:focus-visible + span { outline: 3px solid #95571c; outline-offset: 3px; }
+.routine-results { list-style: none; padding: 0; margin: 1.2rem 0; border-bottom: 1px solid #c3cdbf; }
+.routine-results li { display: grid; grid-template-columns: 7rem 1fr; gap: .6rem; padding: .7rem 0; border-top: 1px solid #c3cdbf; align-items: baseline; }
+.routine-time { font-variant-numeric: tabular-nums; font-size: 1rem; font-weight: 700; color: #294c3a; }
+.routine-results strong { font-size: 1rem; }
+.routine-results p, .routine-status { font-size: .86rem; color: #48594b; }
+.routine-ask { display: flex; align-items: center; gap: .6rem; border: 1px solid #aeb9a7; padding: .55rem .85rem .55rem .55rem; background: #faf8f0; border-radius: 1.4rem; font-size: .88rem; font-weight: 700; text-align: left; }
+.routine-ask:hover { background: #fffdf6; }
+.routine-ask .initial { width: 1.55rem; height: 1.55rem; font-size: 1.25rem; }
+.routine-status:not(:empty) { margin-top: .55rem; }
+.home-system + #lorraine { border-top: 1px solid var(--line); }
+.energy-window { padding: clamp(1.2rem, 3.2vw, 3rem); background: #34493e; color: #f9f5e9; border-radius: 1rem; }
+.energy-window h2 { font-size: clamp(2.4rem, 4vw, 4rem); }
+.energy-window dl { display: grid; gap: .8rem; margin: 1.5rem 0 .8rem; }
+.energy-window dl div { border-top: 1px solid #77867a; padding-top: .5rem; }
+.energy-window dt, .energy-window > p:last-child { color: #e0e5d7; font-size: .85rem; }
+.energy-window dd { margin: .2rem 0; font: 400 2.1rem/1.1 var(--serif); }
+@media (max-width: 800px) { .home-system { grid-template-columns: 1fr; } }
+@media (max-width: 630px) {
+  .routine-head { align-items: flex-start; flex-wrap: wrap; }
+  .routine-results li { grid-template-columns: 6.1rem 1fr; }
+  .routine-time { font-size: .9rem; }
+}
+.routine-board-link { display: inline-block; font-size: .85rem; margin-top: .75rem; }
+.home-overview dl { margin: .8rem 0 0; }
+.home-overview dl > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: .55rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.home-overview dt { font-weight: 700; font-size: .9rem; }
+.home-overview dd { margin: 0; font-size: .92rem; }
+.home-overview dd small { display: block; color: var(--muted); font-size: .78rem; }
+@media (max-width: 430px) {
+  .home-overview dl > div { grid-template-columns: minmax(0, 1fr); gap: .12rem; }
+}

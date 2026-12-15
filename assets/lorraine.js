@@ -20,7 +20,11 @@
     ask.addEventListener('click', () => reveal(next, ask, act));
     act.addEventListener('click', () => {
       reveal(finish, act, reset);
-      if (chat.closest('#genbrug')) document.querySelector('#sample-recycle input').checked = true;
+      if (chat.closest('#genbrug')) {
+        const bin = document.querySelector('#sample-recycle input');
+        bin.checked = true;
+        bin.dispatchEvent(new Event('change', { bubbles: true }));
+      }
     });
     reset.addEventListener('click', () => {
       next.hidden = finish.hidden = act.hidden = reset.hidden = true;

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
-  <title>Lorraine AI smart home design in North Zealand and Copenhagen | Nordisk Flow</title>
-  <meta name="description" content="Meet Lorraine from the Hellebæk smart home. Try seven conversations about school, groceries, energy and daily routines. Explore pricing or arrange a free call.">
+  <title>Central home automation with Homey Pro and Lorraine | Nordisk Flow</title>
+  <meta name="description" content="Bring lighting, heating, EV charging and family schedules into one smart home. Try a connected routine from Hellebæk. Serving North Zealand and Copenhagen.">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/">
@@ -14,11 +14,11 @@
   <meta property="og:site_name" content="Nordisk Flow">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/en/">
-  <meta property="og:title" content="Lorraine AI smart home design in North Zealand and Copenhagen | Nordisk Flow">
-  <meta property="og:description" content="Meet Lorraine from the Hellebæk smart home. Try seven conversations about school, groceries, energy and daily routines. Explore pricing or arrange a free call.">
-  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/nordisk-flow-social.jpg">
+  <meta property="og:title" content="Central home automation with Homey Pro and Lorraine | Nordisk Flow">
+  <meta property="og:description" content="Bring lighting, heating, EV charging and family schedules into one smart home. Try a connected routine from Hellebæk. Serving North Zealand and Copenhagen.">
+  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A living room overlooking a coastal garden">
+  <meta property="og:image:alt" content="Morning light on the Øresund at Hellebæk">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -39,21 +39,21 @@
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Hellebæk",
-        "postalCode": "3150",
+
         "addressCountry": "DK"
       },
       "areaServed": [
         "Nordsjælland",
         "Storkøbenhavn"
       ],
-      "image": "https://simonma-wa.github.io/nordisk-flow/assets/nordisk-flow-social.jpg"
+      "image": "https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg"
     },
     {
       "@type": "WebPage",
       "@id": "https://simonma-wa.github.io/nordisk-flow/en/#page",
       "url": "https://simonma-wa.github.io/nordisk-flow/en/",
-      "name": "Lorraine AI smart home design in North Zealand and Copenhagen | Nordisk Flow",
-      "description": "Meet Lorraine from the Hellebæk smart home. Try seven conversations about school, groceries, energy and daily routines. Explore pricing or arrange a free call.",
+      "name": "Central home automation with Homey Pro and Lorraine | Nordisk Flow",
+      "description": "Bring lighting, heating, EV charging and family schedules into one smart home. Try a connected routine from Hellebæk. Serving North Zealand and Copenhagen.",
       "inLanguage": "en-DK",
       "about": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
@@ -61,8 +61,8 @@
     },
     {
       "@type": "Service",
-      "name": "Smart home design and installation · Lorraine",
-      "description": "Meet Lorraine from the Hellebæk smart home. Try seven conversations about school, groceries, energy and daily routines. Explore pricing or arrange a free call.",
+      "name": "Central smart home design and installation",
+      "description": "Bring lighting, heating, EV charging and family schedules into one smart home. Try a connected routine from Hellebæk. Serving North Zealand and Copenhagen.",
       "provider": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
       },
@@ -75,6 +75,7 @@
 }</script>
   <link rel="stylesheet" href="../assets/showroom.css">
   <link rel="stylesheet" href="../assets/lorraine.css">
+  <script src="../assets/routine.js" defer></script>
   <script src="../assets/lorraine.js" defer></script>
   <script src="../assets/demo.js" defer></script>
   <script src="../assets/site.js" defer></script>
@@ -85,7 +86,7 @@
     <div class="topnav">
       <a class="wordmark" href="./" aria-label="Nordisk Flow, home"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
       <nav aria-label="Main navigation">
-        <a href="#lorraine">Lorraine</a><a href="#hellebaek">The Hellebæk home</a><a href="#muligheder">Features</a><a href="#priser">Pricing</a>
+        <a href="#systemet">How it works</a><a href="#lorraine">Lorraine</a><a href="#muligheder">Features</a><a href="#priser">Pricing</a>
       </nav>
       <div class="language" aria-label="Language">
         <a href="../" lang="da" hreflang="da" aria-label="Dansk">DA</a><span aria-hidden="true">/</span><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
@@ -94,7 +95,7 @@
       <details class="mobile-menu">
         <summary aria-label="Open or close menu">Menu <span aria-hidden="true">☰</span></summary>
         <nav aria-label="Mobile navigation">
-          <a href="#lorraine">Lorraine</a><a href="#hellebaek">The Hellebæk home</a><a href="#muligheder">Features</a><a href="#priser">Pricing</a>
+          <a href="#systemet">How it works</a><a href="#lorraine">Lorraine</a><a href="#muligheder">Features</a><a href="#priser">Pricing</a>
           <a href="#kontakt">Talk to Simon</a>
         </nav>
       </details>
@@ -102,21 +103,44 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <img class="hero-image" src="../assets/coastal-living-1536.webp" srcset="../assets/coastal-living-768.webp 768w, ../assets/coastal-living-1536.webp 1536w" sizes="96vw" width="1536" height="1024" fetchpriority="high" alt="">
+      <img class="hero-image" src="../assets/oresund.webp" srcset="../assets/oresund-small.webp 750w, ../assets/oresund.webp 1500w" sizes="96vw" width="1500" height="844" fetchpriority="high" alt="">
       <div class="hero-inner">
         <p class="kicker">Smart homes · North Zealand and Copenhagen</p>
-        <h1 id="headline">At home with <em>Lorraine.</em></h1>
-        <p class="lede">Meet your home’s AI assistant. Ask Lorraine what school has sent, when to charge the car, or whether there’s time for a walk by the sea before dinner.</p>
+        <h1 id="headline">One system for <em>your whole home.</em></h1>
+        <p class="lede">We connect your lights, heating, car and family calendar. The house runs the routines you choose. See the plan on one shared display, or ask Lorraine, your AI assistant, to change it.</p>
         <div class="hero-actions">
-          <a class="btn light" href="#lorraine">Try a conversation <span aria-hidden="true">↓</span></a>
+          <a class="btn light" href="#systemet">Try a connected routine <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#kontakt">Arrange a free call <span aria-hidden="true">→</span></a>
         </div>
+      </div>
+    </section>
+    <section class="section wrap home-system" id="systemet" aria-labelledby="system-title">
+      <div class="system-story">
+        <p class="kicker">How central home automation works</p>
+        <h2 id="system-title">What if you need to leave earlier?</h2>
+        <p>In the Hellebæk setup, Homey Pro connects the equipment and runs the family’s routines. The family display shows what’s planned. Lorraine uses that same system when you ask her to change something.</p>
+        <p>Try a morning routine we could set up in your home. Choose when you want to leave. The house finds a charging window and adjusts the kitchen lights and cabin heating to the same departure.</p>
+        <a class="text-link" href="./?service=system#kontakt">Could our equipment work together? <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="routine-card" data-routine>
+        <div class="routine-head"><h3>Tomorrow’s departure</h3><span>Demo · sample data</span></div>
+        <p class="routine-label" data-static-departure>Leaving at 07:00</p>
+        <fieldset class="routine-controls" hidden><legend>Choose a departure on the family display</legend><div><label><input type="radio" name="departure" value="06"><span>06:00</span></label><label><input type="radio" name="departure" value="07" checked><span>07:00</span></label><label><input type="radio" name="departure" value="09"><span>09:00</span></label></div></fieldset>
+        <ol class="routine-results" aria-live="polite" aria-atomic="true">
+              <li><span class="routine-time" data-time="charge">05:00–07:00</span><div><strong>Car charging</strong><p>The two cheapest consecutive hours before departure.</p></div></li>
+              <li><span class="routine-time" data-time="light">06:15</span><div><strong>Kitchen lights come on</strong><p>The morning scene starts 45 minutes before you leave.</p></div></li>
+              <li><span class="routine-time" data-time="warm">06:45</span><div><strong>Cabin heating starts</strong><p>The car has a quarter of an hour to warm up.</p></div></li>
+        </ol>
+        <button type="button" class="routine-ask" hidden data-agent-time="06"><span class="initial" aria-hidden="true">L</span><span>Ask Lorraine to move departure to 06:00</span><span aria-hidden="true">↗</span></button>
+        <p class="routine-status" role="status"></p>
+        <a class="routine-board-link" href="#hjemmets-status">See the plan on the family display <span aria-hidden="true">↓</span></a>
+        <details class="context"><summary>What does this routine connect?</summary><p>This example uses one departure time, DK2 electricity prices, a charger, kitchen lights and a car with remote cabin heating. We agree the rules with you and check your equipment. Once set up, the routine can run automatically.</p></details>
       </div>
     </section>
     <section class="section wrap" id="lorraine" aria-labelledby="lorraine-title">
       <div class="section-intro"><div><p class="kicker">Meet your home’s AI assistant</p><h2 id="lorraine-title">Time for a walk by the sea?</h2></div>
       <p>One question on your way out. Lorraine can read the family calendar, check the weather and help with the things you might forget. Try it here with sample data.</p></div>
-      <div class="shore-story"><figure><img class="scene-photo" src="../assets/beach-house.webp" width="1120" height="880" loading="lazy" decoding="async" alt="A path from a timber house through the dunes to the beach"><figcaption>An afternoon by the Øresund</figcaption></figure><div class="conversation" data-chat>
+      <div class="shore-story"><figure><img class="scene-photo" src="../assets/oresund.webp" width="1500" height="844" loading="lazy" decoding="async" alt="The pebble shore at Hellebæk in the morning light"><figcaption>The Hellebæk coast</figcaption></figure><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Guided demo · 14.30</small></div>
     <div class="dialogue"><p class="turn question"><b>You</b>Do we have time for the beach before dinner?</p>
     <p class="turn answer"><b>Lorraine</b>Yes. Your guests arrive at five and the wind picks up after four. Leave the beach at 3.30 and you’ll be home by four, with an hour to cook.</p>
@@ -138,9 +162,9 @@
         <p>Explore what Lorraine can do at three moments in the day.</p>
       </div>
       <div class="story-grid">
-        <article><img class="scene-photo" src="../assets/morning.webp" width="680" height="500" loading="lazy" decoding="async" alt="Coffee at the breakfast table"><h3>As the day begins</h3><p>Between the first coffee and the front door, Lorraine can bring school messages, the weather and the next train into one answer.</p><a class="text-link" href="showroom.html#skolemorgen">Ask Lorraine about Aula <span aria-hidden="true">→</span></a></article>
-        <article><img class="scene-photo" src="../assets/coastal-kitchen.webp" width="680" height="500" loading="lazy" decoding="async" alt="Vegetables on the kitchen counter overlooking the sea"><h3>What’s for dinner?</h3><p>Tell Lorraine how many are coming for dinner. She can suggest a meal and find the missing ingredients for your basket.</p><a class="text-link" href="showroom.html#indkoeb">Try a grocery shop <span aria-hidden="true">→</span></a></article>
-        <article><img class="scene-photo" src="../assets/charging.webp" width="680" height="500" loading="lazy" decoding="async" alt="Plugging in the car at home"><h3>Ready for the next trip</h3><p>Ask when to charge the car. If your departure changes, Lorraine can work out whether the cheapest window still fits.</p><a class="text-link" href="showroom.html#energi">Find a charging window <span aria-hidden="true">→</span></a></article>
+        <article><img class="scene-photo" src="../assets/coffee-table.webp" width="720" height="520" loading="lazy" decoding="async" alt="Croissants and coffee at the breakfast table"><h3>As the day begins</h3><p>Between the first coffee and the front door, Lorraine can bring school messages, the weather and the next train into one answer.</p><a class="text-link" href="showroom.html#skolemorgen">Ask Lorraine about Aula <span aria-hidden="true">→</span></a></article>
+        <article><img class="scene-photo" src="../assets/supper.webp" width="720" height="520" loading="lazy" decoding="async" alt="A hot dish ready to serve"><h3>What’s for dinner?</h3><p>Tell Lorraine how many are coming for dinner. She can suggest a meal and find the missing ingredients for your basket.</p><a class="text-link" href="showroom.html#indkoeb">Try a grocery shop <span aria-hidden="true">→</span></a></article>
+        <article><img class="scene-photo" src="../assets/living-room.webp" width="920" height="535" loading="lazy" decoding="async" alt="A sunlit living room with a sofa and a low wooden table"><h3>When guests arrive</h3><p>Ask Lorraine to get the house ready for dinner. One scene can set the table lights and the music in the kitchen.</p><a class="text-link" href="showroom.html#gaester">Get ready for guests <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
     <section class="reference section" id="hellebaek" aria-labelledby="case-title">
@@ -148,14 +172,23 @@
         <div class="reference-copy">
           <p class="kicker">At home in Hellebæk</p>
           <h2 id="case-title">Inside the Hellebæk home.</h2>
-          <p>It started in our home in Hellebæk. A tablet in the kitchen shows the next train, school messages and the price of electricity. From a phone we can ask Lorraine to act on what we see.</p>
-          <p>Here the display runs on Homey Pro. It brings together Aula, the calendar, DK2 energy prices, Monta and the lighting. The display shown here uses sample values.</p>
+          <p>In our setup, Homey Pro is the central hub. It connects the sensors, lights, heating and scenes with services such as Aula, our calendar and Monta.</p>
+          <p>The kitchen tablet and our phones show the same state. Lorraine can check what’s happening and use those same controls. Try the display here with sample data.</p>
           <a class="text-link" href="showroom.html#hellebaek-case">Explore the Hellebæk setup <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <div class="dashboard sample-board">
+        <div class="dashboard sample-board" id="hjemmets-status">
           <div class="board-heading"><strong>Family display</strong><span>Demo · fictional data</span></div>
-          <div class="screen-choices" role="group" aria-label="Choose a display" hidden><button type="button" aria-pressed="true" aria-controls="sample-energy" data-screen="energy">Energy</button><button type="button" aria-pressed="false" aria-controls="sample-heat" data-screen="heat">Heating</button><button type="button" aria-pressed="false" aria-controls="sample-car" data-screen="car">EV charging</button><button type="button" aria-pressed="false" aria-controls="sample-school" data-screen="school">Aula</button><button type="button" aria-pressed="false" aria-controls="sample-recycle" data-screen="recycle">Recycling</button></div>
-          <section class="sample-panel" id="sample-energy" data-panel="energy" ><h3>Spot the cheaper hours</h3><div class="price-bars" aria-hidden="true"><i style="height:65%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:81%"></i><i style="height:91%"></i><i style="height:77%"></i><i style="height:64%"></i></div><div class="axis"><span>Earlier</span><span>Later</span></div><p class="sample-explain">The lower bars show when it would cost less to charge the car.</p></section>
+          <div class="screen-choices" role="group" aria-label="Choose a display" hidden><button type="button" aria-pressed="true" aria-controls="sample-overview" data-screen="overview">Overview</button><button type="button" aria-pressed="false" aria-controls="sample-energy" data-screen="energy">Energy</button><button type="button" aria-pressed="false" aria-controls="sample-heat" data-screen="heat">Heating</button><button type="button" aria-pressed="false" aria-controls="sample-car" data-screen="car">EV charging</button><button type="button" aria-pressed="false" aria-controls="sample-school" data-screen="school">Aula</button><button type="button" aria-pressed="false" aria-controls="sample-recycle" data-screen="recycle">Recycling</button></div>
+          <section class="sample-panel home-overview" id="sample-overview" data-panel="overview">
+            <h3>The whole home</h3>
+            <dl>
+              <div><dt>Morning routine</dt><dd>Departure <span data-plan-departure>07:00</span><small>Kitchen lights <span data-time="light">06:15</span> · Cabin heat <span data-time="warm">06:45</span></small></dd></div>
+              <div><dt>Charger</dt><dd><span data-time="charge">05:00–07:00</span><small>Scheduled using energy prices</small></dd></div>
+              <div><dt>Aula</dt><dd>School outing today<small>Pack a lunch and a raincoat</small></dd></div>
+              <div><dt>Bins and recycling</dt><dd>Paper and cardboard tomorrow<small data-bin-status>Bin to put out</small></dd></div>
+            </dl>
+          </section>
+          <section class="sample-panel" id="sample-energy" data-panel="energy" hidden><h3>Spot the cheaper hours</h3><div class="price-bars" aria-hidden="true"><i style="height:65%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:81%"></i><i style="height:91%"></i><i style="height:77%"></i><i style="height:64%"></i></div><div class="axis"><span>Earlier</span><span>Later</span></div><p class="sample-explain">The lower bars show when it would cost less to charge the car.</p></section>
 <section class="sample-panel" id="sample-heat" data-panel="heat" hidden><h3>A comfortable temperature</h3><p class="sample-number" id="heat-value">20 °C</p><p class="sample-explain">Choose the temperature you like and let the house maintain it.</p></section>
 <section class="sample-panel" id="sample-car" data-panel="car" hidden><h3>Ready for the next trip</h3><p class="sample-number" id="car-value">70%</p><p class="sample-explain">A charge target tells the house how much energy the car needs.</p></section>
 <section class="sample-panel" id="sample-school" data-panel="school" hidden><h3>Aula · school outing today</h3><p class="sample-explain">The weekly plan asks for a packed lunch and a raincoat. Lorraine can read the message alongside the forecast and family calendar.</p><a class="text-link" href="showroom.html#skolemorgen">Ask Lorraine about school <span aria-hidden="true">→</span></a></section>
@@ -204,7 +237,7 @@
           <form id="enquiry" hidden>
             <div class="fields">
               <div><label for="first-name">First name <small>(optional)</small></label><input id="first-name" autocomplete="given-name" maxlength="60"></div>
-              <div><label for="interest">I’m interested in</label><select id="interest"><option value="free">Free call · 15 minutes</option><option value="lorraine">Lorraine in our home</option><option value="visit">Visit the Hellebæk home</option><option value="blueprint">A design for our home</option><option value="turnkey">A turnkey setup</option><option value="support">Ongoing support</option></select></div>
+              <div><label for="interest">I’m interested in</label><select id="interest"><option value="free">Free call · 15 minutes</option><option value="system">One system for our home</option><option value="lorraine">Lorraine in our home</option><option value="visit">Visit the Hellebæk home</option><option value="blueprint">A design for our home</option><option value="turnkey">A turnkey setup</option><option value="support">Ongoing support</option></select></div>
             </div>
             <label for="note">A little about your home <small>(optional)</small></label>
             <textarea id="note" rows="3" maxlength="750" placeholder="For example, we have a heat pump and an EV. Can they work together?"></textarea>

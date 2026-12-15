@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
-  <title>Prøv Lorraine og udforsk hjemmet i Hellebæk | Nordisk Flow</title>
-  <meta name="description" content="Prøv syv eksempler på samtaler med AI-assistenten Lorraine. Se hvordan hjemmet i Hellebæk forbinder skole, indkøb, elbil og lys, og beregn en pris for jeres hjem.">
+  <title>Hjemmet i Hellebæk · prøv familietavlen og Lorraine | Nordisk Flow</title>
+  <meta name="description" content="Se, hvordan Homey Pro, familietavlen og Lorraine forbinder lys, elbil, skole og affald. Prøv syv samtaler, og beregn en løsning til jeres eget hjem.">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/showroom.html">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/showroom.html">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/showroom.html">
@@ -14,11 +14,11 @@
   <meta property="og:site_name" content="Nordisk Flow">
   <meta property="og:locale" content="da_DK">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/showroom.html">
-  <meta property="og:title" content="Prøv Lorraine og udforsk hjemmet i Hellebæk | Nordisk Flow">
-  <meta property="og:description" content="Prøv syv eksempler på samtaler med AI-assistenten Lorraine. Se hvordan hjemmet i Hellebæk forbinder skole, indkøb, elbil og lys, og beregn en pris for jeres hjem.">
-  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/nordisk-flow-social.jpg">
+  <meta property="og:title" content="Hjemmet i Hellebæk · prøv familietavlen og Lorraine | Nordisk Flow">
+  <meta property="og:description" content="Se, hvordan Homey Pro, familietavlen og Lorraine forbinder lys, elbil, skole og affald. Prøv syv samtaler, og beregn en løsning til jeres eget hjem.">
+  <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stue med udsigt til en kysthave">
+  <meta property="og:image:alt" content="Morgenlys over Øresund ved Hellebæk">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
@@ -26,6 +26,7 @@
 
   <link rel="stylesheet" href="assets/showroom.css">
   <link rel="stylesheet" href="assets/lorraine.css">
+  <script src="assets/routine.js" defer></script>
   <script src="assets/lorraine.js" defer></script>
   <script src="assets/demo.js" defer></script>
 
@@ -53,11 +54,11 @@
   </header>
   <main id="main" class="tour">
     <section class="section wrap studio" id="lorraine-console" aria-labelledby="studio-title">
-      <div class="section-intro"><div><p class="kicker">Hjemme i Hellebæk · interaktiv demo</p><h1 id="studio-title">Spørg <em>Lorraine.</em></h1></div>
-      <p>Vælg et øjeblik fra hverdagen. Følg op med et spørgsmål, se hvad Lorraine har kigget på, og prøv at give hende en opgave. Alle syv samtaler bruger fiktive data.</p></div>
+      <div class="section-intro"><div><p class="kicker">Hjemme i Hellebæk · interaktiv demo</p><h1 id="studio-title">Styr hjemmet med <em>Lorraine.</em></h1></div>
+      <p>Lorraine bruger det samme system som familietavlen. Prøv syv samtaler om hverdagen, og se, hvilke tjenester og enheder hun bruger til at svare og handle. Demoen bruger fiktive data. <a class="text-link" href="./#systemet">Se, hvordan systemet hænger sammen <span aria-hidden="true">→</span></a></p></div>
       <nav class="chapter-nav" aria-label="Vælg samtale"><a href="#skolemorgen" data-choice>Skolemorgen</a><a href="#indkoeb" data-choice>Indkøb</a><a href="#energi" data-choice>El og bil</a><a href="#gaester" data-choice>Middagsgæster</a><a href="#rutiner" data-choice>Bedre rutiner</a><a href="#genbrug" data-choice>Affald og genbrug</a><a href="#strandtur" data-choice>En tur til vandet</a></nav>
       <article id="skolemorgen" class="chapter" data-chapter aria-labelledby="skolemorgen-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/morning.webp" width="680" height="500" loading="lazy" decoding="async" alt="Kaffe ved morgenbordet"><h2 id="skolemorgen-title">Skolemorgen</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/coffee-table.webp" width="720" height="520" loading="lazy" decoding="async" alt="Croissanter og kaffe på morgenbordet"><h2 id="skolemorgen-title">Skolemorgen</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 07.10</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Hvad skal vi huske, inden vi går?</p>
     <p class="turn answer"><b>Lorraine</b>Der er turdag i skolen, og der kommer regn ved frokosttid. Pak en madpakke og en regnjakke. Til dit møde i København kl. 9 passer toget kl. 7.48.</p>
@@ -71,7 +72,7 @@
     <details class="context"><summary>Hvad bygger svaret på?</summary><p>Beskeden om turdagen kommer fra Aula. Lorraine sammenholder den med vejrudsigten og tjekker togafgangen mod mødet i kalenderen.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Hvornår skal vi ud ad døren?</strong></p><p>Gå kl. 7.32. Så har I ti minutter til stationen og seks minutter til at finde perronen. Skal jeg sætte regnjakken på familiens huskeliste?</p><p><strong>Ja, skriv regnjakken på</strong></p><p>Regnjakke til turdagen står nu på familiens huskeliste.</p></details></noscript>
   </div></article><article id="indkoeb" class="chapter" data-chapter aria-labelledby="indkoeb-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/coastal-kitchen.webp" width="680" height="500" loading="lazy" decoding="async" alt="Grøntsager på køkkenbordet med havet udenfor"><h2 id="indkoeb-title">Indkøb</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/supper.webp" width="720" height="520" loading="lazy" decoding="async" alt="Et varmt måltid på bordet"><h2 id="indkoeb-title">Indkøb</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 15.20</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Vi bliver fire til aftensmad. Hvad kan vi lave?</p>
     <p class="turn answer"><b>Lorraine</b>I har skrevet pasta og tomater på indkøbslisten. Hvad med pasta med tomater, citron og hvide bønner? Jeg kan finde det, der mangler, hos nemlig.com.</p>
@@ -85,7 +86,7 @@
     <details class="context"><summary>Hvad bygger svaret på?</summary><p>Lorraine læser den fælles indkøbsliste, søger efter varer og kan se kurv og ledige leveringstider, når jeres nemlig.com-konto er tilsluttet.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Kan du finde økologiske varer?</strong></p><p>Ja. Jeg fandt økologiske hvide bønner og en økologisk citron. Vil du lægge dem i kurven? I vælger selv levering og betaler hos nemlig.com.</p><p><strong>Læg bønner og citron i kurven</strong></p><p>Kurven indeholder nu hvide bønner og en citron. Bestillingen er stadig åben.</p></details></noscript>
   </div></article><article id="energi" class="chapter" data-chapter aria-labelledby="energi-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/charging.webp" width="680" height="500" loading="lazy" decoding="async" alt="Et ladestik sættes i bilen ved huset"><h2 id="energi-title">El og bil</h2></div><div class="conversation" data-chat>
+      <div class="energy-window"><p class="kicker">Tavlens priseksempel</p><h2 id="energi-title">El og bil</h2><dl><div><dt>Billigste ladevindue</dt><dd>02:00–04:00</dd></div><div><dt>Energi til bilen</dt><dd>14 kWh</dd></div></dl><p>Baseret på eksemplets DK2-priser.</p></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 21.45</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Bilen skal bruge to timers strøm inden klokken syv. Hvornår er det billigst?</p>
     <p class="turn answer"><b>Lorraine</b>I nattens eksempel er kl. 2 til 4 de billigste to timer i træk. Ved 7 kW koster strømmen cirka 14 kr. mod 28 kr., hvis I starter nu.</p>
@@ -99,7 +100,7 @@
     <details class="context"><summary>Hvad bygger svaret på?</summary><p>Lorraine sammenligner sammenhængende timer på DK2-priskurven med jeres ønskede afgang. Regneeksemplet bruger 14 kWh og viser energiprisen uden tariffer.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Hvad hvis vi kører klokken seks?</strong></p><p>Kl. 2 til 4 passer stadig. Og jeg kan sætte kabinevarmen til at starte kl. 5.45, et kvarter før afgang. Vil du have det?</p><p><strong>Planlæg kabinevarmen</strong></p><p>Kabinevarmen er planlagt til kl. 5.45.</p></details></noscript>
   </div></article><article id="gaester" class="chapter" data-chapter aria-labelledby="gaester-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/evening.webp" width="680" height="500" loading="lazy" decoding="async" alt="En tændt lampe i stuen ved aftenstid"><h2 id="gaester-title">Middagsgæster</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/living-room.webp" width="920" height="535" loading="lazy" decoding="async" alt="En lys stue med sofa og lavt træbord"><h2 id="gaester-title">Middagsgæster</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 18.10</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Vores gæster kommer om tyve minutter. Kan du gøre hyggeligt?</p>
     <p class="turn answer"><b>Lorraine</b>Jeg kan tænde velkomstlyset i entréen, dæmpe lyset ved bordet og sætte radioen lavt i køkkenet. Skal jeg bruge jeres middagsscene?</p>
@@ -113,7 +114,7 @@
     <details class="context"><summary>Hvad bygger svaret på?</summary><p>En scene i Homey samler de valgte lamper, højttalere og eventuelle gardiner. Lorraine kan også sende en kompatibel robotstøvsuger til entréen.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Vi vil helst spise uden musik.</strong></p><p>Så lader jeg radioen være og bruger kun lyset. Skal jeg tænde entréen og dæmpe lamperne over bordet?</p><p><strong>Ja, gør lyset klar</strong></p><p>Entréen er oplyst, lamperne over bordet er dæmpet, og radioen er slukket.</p></details></noscript>
   </div></article><article id="rutiner" class="chapter" data-chapter aria-labelledby="rutiner-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/coastal-living-768.webp" width="768" height="512" loading="lazy" decoding="async" alt="Aftensol over sofaen i stuen"><h2 id="rutiner-title">Bedre rutiner</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/pendant-light.webp" width="720" height="470" loading="lazy" decoding="async" alt="En pendel med en tændt pære"><h2 id="rutiner-title">Bedre rutiner</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 22.35</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Hvorfor bliver læselyset ved med at slukke, mens jeg læser?</p>
     <p class="turn answer"><b>Lorraine</b>Godnatscenen dæmper læselampen kl. 22. I dette eksempel har du skruet den op igen tre aftener. Jeg kan foreslå en ændring kun for den lampe.</p>
@@ -127,7 +128,7 @@
     <details class="context"><summary>Hvad bygger svaret på?</summary><p>Lorraine kan gennemgå Homey-rutiner og manuelle justeringer, forklare et mønster og lægge et konkret forslag frem til godkendelse.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Hvad vil du ændre?</strong></p><p>Lad læselampen blive på læsestyrke til kl. 22.30. De andre lamper følger stadig godnatscenen kl. 22. Vil du godkende forslaget?</p><p><strong>Godkend den nye rutine</strong></p><p>Forslaget er godkendt. Læselampen får en ekstra halv time om aftenen.</p></details></noscript>
   </div></article><article id="genbrug" class="chapter" data-chapter aria-labelledby="genbrug-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/recycling.webp" width="680" height="500" loading="lazy" decoding="async" alt="Affaldsbeholdere ved en træbeklædt sideindgang"><h2 id="genbrug-title">Affald og genbrug</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/garden-gate.webp" width="850" height="570" loading="lazy" decoding="async" alt="Havegangen foran et hus med stakit"><h2 id="genbrug-title">Affald og genbrug</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 19.15</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Hvilken beholder skal ud i aften?</p>
     <p class="turn answer"><b>Lorraine</b>I eksemplets tømningskalender står der papir og pap i morgen. Beholderen til madaffald bliver først tømt på fredag.</p>
@@ -138,10 +139,10 @@
     <div class="chat-actions" hidden><button type="button" class="reply" data-ask>Jeg har sat papirbeholderen ud. Kan de andre se det? <span aria-hidden="true">↗</span></button>
     <button type="button" class="reply" data-act hidden>Markér beholderen som sat ud <span aria-hidden="true">↗</span></button>
     <button type="button" class="again" data-reset hidden>Prøv samtalen igen</button></div>
-    <details class="context"><summary>Hvad bygger svaret på?</summary><p>På Sveasvej henter familietavlen tømningsplanen fra Binable. Lorraine kan læse næste tømning for hver affaldstype og markere en beholder som sat ud. Vi tjekker dækningen for jeres adresse.</p></details>
+    <details class="context"><summary>Hvad bygger svaret på?</summary><p>I Hellebæk henter familietavlen tømningsplanen fra Binable. Lorraine kan læse næste tømning for hver affaldstype og markere en beholder som sat ud. Vi tjekker dækningen for jeres adresse.</p></details>
     <noscript><details class="context"><summary>Læs resten af samtalen</summary><p><strong>Jeg har sat papirbeholderen ud. Kan de andre se det?</strong></p><p>Ja. Jeg kan markere papir og pap som sat ud til morgendagens tømning på familietavlen. Skal jeg gøre det?</p><p><strong>Markér beholderen som sat ud</strong></p><p>Papir og pap er markeret som sat ud til i morgen. Madaffald står stadig til fredag.</p></details></noscript>
   </div></article><article id="strandtur" class="chapter" data-chapter aria-labelledby="strandtur-title">
-      <div class="scene-setting"><img class="scene-photo" src="assets/beach-house.webp" width="1120" height="880" loading="lazy" decoding="async" alt="En sti fra et træhus gennem klitterne til stranden"><h2 id="strandtur-title">En tur til vandet</h2></div><div class="conversation" data-chat>
+      <div class="scene-setting"><img class="scene-photo" src="assets/oresund.webp" width="1500" height="844" loading="lazy" decoding="async" alt="Stenstranden ved Hellebæk med Øresund i morgenlyset"><h2 id="strandtur-title">En tur til vandet</h2></div><div class="conversation" data-chat>
     <div class="conversation-head"><span class="initial" aria-hidden="true">L</span><strong>Lorraine</strong><small>Demodialog · 14.30</small></div>
     <div class="dialogue"><p class="turn question"><b>Dig</b>Kan vi nå en tur til stranden før middagen?</p>
     <p class="turn answer"><b>Lorraine</b>Ja. Gæsterne kommer kl. 17, og vinden tager til efter kl. 16. Går I fra stranden kl. 15.30, er I hjemme kl. 16 med en time til at lave mad.</p>
@@ -157,7 +158,7 @@
   </div></article>
       <div class="after-story"><a class="text-link" href="./?service=lorraine#kontakt">Tal med Simon om Lorraine i jeres hjem <span aria-hidden="true">→</span></a></div></section>
     <section id="hellebaek-case" class="section reference case-study"><div class="wrap"><div class="case-lead"><div class="section-copy"><p class="kicker">Referencehjem · Hellebæk</p><h2>Et kig indenfor i Hellebæk.</h2><p>I vores hjem på den nordsjællandske kyst kører familietavlen på en Homey Pro. Køkkenets vægtablet giver et fælles overblik. På en telefon kan vi gå tættere på et rum, en besked eller en opgave og tale eller skrive til Lorraine.</p></div>
-     <img src="assets/coastal-kitchen.webp" width="680" height="500" loading="lazy" decoding="async" alt="Køkken med lyst træ og udsigt mod vandet"></div>
+     <img class="case-coast" src="assets/oresund.webp" width="1500" height="844" loading="lazy" decoding="async" alt="Stenstranden ved Hellebæk med Øresund i morgenlyset"></div>
      <div class="case-notes"><article><h3>Ved køkkenbordet</h3><p>Tavlen samler Aula, Zenbi og Google Kalender med vejr og togafgange. I Binables tømningsplan kan vi se, hvornår papir, pap og madaffald skal ud. Bor I også tæt på vandet, kan den vise kystvejr og forbipasserende skibe.</p></article><article><h3>Inde i huset</h3><p>Rumvisningen samler lys, sensorer og temperatur. Andre visninger følger varmepumpen, elforbrug fra ElOverblik, DK2-priser, Monta-opladning, hvidevarer, robotstøvsugere og netværket.</p></article><article><h3>Når vi beder Lorraine om hjælp</h3><p>Hun henter oplysninger fra de tilsluttede tjenester og kan bruge flere af dem i samme svar. Hun kan styre en scene, huske en præference, reservere en leveringstid efter godkendelse eller foreslå en bedre rutine.</p></article></div>
      <div class="case-integrations"><article><h3>Aula ved morgenbordet</h3><p>Lorraine finder ugens planer og skolens beskeder. Er noget uklart, kan hun skrive et udkast til læreren. I læser det igennem og godkender afsendelsen.</p><a class="text-link" href="#skolemorgen">Prøv en skolemorgen <span aria-hidden="true">→</span></a></article>
      <article><h3>Hvilken beholder skal ud?</h3><p>Affald og genbrug har sin egen visning med tømningsdatoer fra Binable. Når en beholder er sat ud, kan Lorraine markere det, så resten af familien kan se det.</p><a class="text-link" href="#genbrug">Prøv en tømmedag <span aria-hidden="true">→</span></a></article></div>
@@ -172,10 +173,19 @@
         <p>Udforsk elpriserne, skru ned for lyset, eller vælg, hvor meget bilen skal lades op. Det hele foregår i din browser med fiktive eksempler.</p>
         <a class="text-link" href="#beregner">Hvad koster det i vores hjem? →</a>
       </div>
-      <div class="dashboard sample-board">
+      <div class="dashboard sample-board" id="hjemmets-status">
           <div class="board-heading"><strong>Familietavlen</strong><span>Demo · fiktive data</span></div>
-          <div class="screen-choices" role="group" aria-label="Vælg visning" hidden><button type="button" aria-pressed="true" aria-controls="sample-energy" data-screen="energy">Elpris</button><button type="button" aria-pressed="false" aria-controls="sample-heat" data-screen="heat">Varme</button><button type="button" aria-pressed="false" aria-controls="sample-car" data-screen="car">Elbil</button><button type="button" aria-pressed="false" aria-controls="sample-light" data-screen="light">Lys</button><button type="button" aria-pressed="false" aria-controls="sample-family" data-screen="family">Familien</button><button type="button" aria-pressed="false" aria-controls="sample-school" data-screen="school">Aula</button><button type="button" aria-pressed="false" aria-controls="sample-recycle" data-screen="recycle">Genbrug</button></div>
-          <section class="sample-panel" id="sample-energy" data-panel="energy" ><h3>Find de billigere timer</h3><div class="price-bars" aria-hidden="true"><i style="height:65%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:81%"></i><i style="height:91%"></i><i style="height:77%"></i><i style="height:64%"></i></div><div class="axis"><span>Tidligere</span><span>Senere</span></div><p class="sample-explain">De lave søjler viser, hvornår det bedst kan betale sig at lade bilen.</p></section>
+          <div class="screen-choices" role="group" aria-label="Vælg visning" hidden><button type="button" aria-pressed="true" aria-controls="sample-overview" data-screen="overview">Overblik</button><button type="button" aria-pressed="false" aria-controls="sample-energy" data-screen="energy">Elpris</button><button type="button" aria-pressed="false" aria-controls="sample-heat" data-screen="heat">Varme</button><button type="button" aria-pressed="false" aria-controls="sample-car" data-screen="car">Elbil</button><button type="button" aria-pressed="false" aria-controls="sample-light" data-screen="light">Lys</button><button type="button" aria-pressed="false" aria-controls="sample-family" data-screen="family">Familien</button><button type="button" aria-pressed="false" aria-controls="sample-school" data-screen="school">Aula</button><button type="button" aria-pressed="false" aria-controls="sample-recycle" data-screen="recycle">Genbrug</button></div>
+          <section class="sample-panel home-overview" id="sample-overview" data-panel="overview">
+            <h3>Hele hjemmet</h3>
+            <dl>
+              <div><dt>Morgenrutine</dt><dd>Afgang <span data-plan-departure>07:00</span><small>Køkkenlys <span data-time="light">06:15</span> · Kabinevarme <span data-time="warm">06:45</span></small></dd></div>
+              <div><dt>Ladeboks</dt><dd><span data-time="charge">05:00–07:00</span><small>Planlagt efter elprisen</small></dd></div>
+              <div><dt>Aula</dt><dd>Turdag i dag<small>Husk madpakke og regnjakke</small></dd></div>
+              <div><dt>Affald og genbrug</dt><dd>Papir og pap i morgen<small data-bin-status>Beholderen skal ud</small></dd></div>
+            </dl>
+          </section>
+          <section class="sample-panel" id="sample-energy" data-panel="energy" hidden><h3>Find de billigere timer</h3><div class="price-bars" aria-hidden="true"><i style="height:65%"></i><i style="height:53%"></i><i style="height:42%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:81%"></i><i style="height:91%"></i><i style="height:77%"></i><i style="height:64%"></i></div><div class="axis"><span>Tidligere</span><span>Senere</span></div><p class="sample-explain">De lave søjler viser, hvornår det bedst kan betale sig at lade bilen.</p></section>
 <section class="sample-panel" id="sample-heat" data-panel="heat" hidden><h3>En behagelig temperatur</h3><p class="sample-number" id="heat-value">20 °C</p><label>Vælg temperatur <input type="range" min="17" max="24" step="0.5" value="20" data-range="heat-value" data-unit=" °C"></label><p class="sample-explain">Vælg hvor varmt der skal være, og lad huset holde temperaturen.</p></section>
 <section class="sample-panel" id="sample-car" data-panel="car" hidden><h3>Klar til næste tur</h3><p class="sample-number" id="car-value">70%</p><label>Vælg lademål <input type="range" min="40" max="100" step="5" value="70" data-range="car-value" data-unit="%"></label><p class="sample-explain">Et lademål fortæller huset, hvor meget strøm bilen skal have.</p></section>
 <section class="sample-panel" id="sample-light" data-panel="light" hidden><h3>Lys til læsestunden</h3><p class="sample-number" id="light-value">60%</p><label>Dæmp lyset <input type="range" min="0" max="100" value="60" data-range="light-value" data-unit="%"></label><p class="sample-explain">Prøv skyderen, og find et lysniveau, der passer til en rolig aften.</p></section>
