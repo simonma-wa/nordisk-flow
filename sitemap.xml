@@ -14,4 +14,16 @@
   </url>
   <url><loc>https://simonma-wa.github.io/nordisk-flow/showroom.html</loc></url>
   <url><loc>https://simonma-wa.github.io/nordisk-flow/en/showroom.html</loc></url>
+  <url>
+    <loc>https://simonma-wa.github.io/nordisk-flow/teknik.html</loc>
+    <xhtml:link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simonma-wa.github.io/nordisk-flow/teknik.html"/>
+  </url>
+  <url>
+    <loc>https://simonma-wa.github.io/nordisk-flow/en/technology.html</loc>
+    <xhtml:link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simonma-wa.github.io/nordisk-flow/teknik.html"/>
+  </url>
 </urlset>
