@@ -221,3 +221,13 @@
 @media (max-width: 760px) {
   .agent-engine {grid-template-columns: 1fr}
 }
+
+.device-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(.45rem, 1.1vw, 1rem);
+}
+.device-pair a {display: block; border-radius: .7rem}
+.device-pair a:last-child img {border-width: .2rem}
+.dashboard-devices figcaption a {display: inline-block; font-weight: 700}
