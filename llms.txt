@@ -1,0 +1,52 @@
+# Nordisk Flow
+
+> Smart home design, Homey Pro automation, shared family dashboards (wall tablet and phone), and Lorraine — an AI butler for households in North Zealand and Greater Copenhagen, Denmark.
+
+Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. It helps families unify lighting, heating, heat pumps, EV charging, electricity prices, robot vacuums, appliances, school messages, grocery shopping, recycling schedules, and coastal weather into one locally anchored Homey Pro system with a shared wall tablet, mobile layout, and the Lorraine AI assistant.
+
+## Pages (Danish & English)
+
+- [Forside (DA)](https://simonma-wa.github.io/nordisk-flow/): Overview featuring Lorraine (the household AI butler) with four interactive tasks, a shared morning routine, Friday multi-system scenario, pricing, FAQ, and contact.
+- [Homepage (EN)](https://simonma-wa.github.io/nordisk-flow/en/): English overview featuring Lorraine with four interactive household tasks, a shared morning routine, Friday scenario, pricing, FAQ, and contact.
+- [Showroom & Lorraine (DA)](https://simonma-wa.github.io/nordisk-flow/showroom.html): Eight guided Lorraine AI conversations, the Hellebæk case study, interactive family display demo, and price estimator.
+- [Showroom & Lorraine (EN)](https://simonma-wa.github.io/nordisk-flow/en/showroom.html): English interactive showroom with eight guided Lorraine conversations, Hellebæk case study, family display demo, and price estimator.
+- [Teknik & Dashboard (DA)](https://simonma-wa.github.io/nordisk-flow/teknik.html): Technical walkthrough of 12 dashboard screens (including phone and wall tablet layouts), Homey Pro SDK v3 architecture, security model, SSE updates, and integrations.
+- [Technology & Dashboard (EN)](https://simonma-wa.github.io/nordisk-flow/en/technology.html): English technical walkthrough of 12 dashboard screens (including phone and wall tablet layouts), Homey Pro SDK v3 architecture, security model, SSE updates, and integrations.
+
+## Key Facts
+
+- **Founder:** Simon Munch-Andersen
+- **Location:** Hellebæk, Denmark
+- **Service Area:** North Zealand (Nordsjælland) and Greater Copenhagen (Storkøbenhavn), including Helsingør, Rungsted, Gentofte, and Copenhagen. Serves both year-round homes and holiday houses (sommerhuse).
+- **Contact:** hej@nordiskflow.dk (free 15-minute introductory call)
+- **Core Platform:** Private React + Node.js dashboard app running directly on Homey Pro (SDK v3) with zero extra server boxes, automated TLS certificates (DuckDNS/Cloudflare), WireGuard VPN remote access, and Server-Sent Events (SSE) for real-time updates across both kitchen wall tablets and phones. Existing Home Assistant setups are also evaluated during consultations.
+- **Security & Access Control:** Single-use QR code pairing (no shared household password), role-based device profiles (Admin, Family, Kids, PIN-locked Kiosk), and explicit user confirmation cards before external or sensitive AI actions.
+- **AI Butler (Lorraine):** Bilingual (Danish and English) voice (Gemini Live) and text assistant with 47 tools sharing the same state and permissions as the family display. Supports Google Gemini, OpenAI, Claude, or 100% local inference via Ollama. Can remember preferences, read connected services, audit Homey Flows, and propose routine improvements for approval.
+- **Ownership:** Clients own the hardware and configuration; no mandatory subscription.
+
+## Pricing (including Danish VAT)
+
+- **Home Plan / Design:** DKK 18,000 (approx. €2,400) — Home assessment, system design, and shopping list owned by the client. Fully credited toward a turnkey installation.
+- **Turnkey Setup:** From DKK 54,000 (approx. €7,200) — Full setup, tailored routines, and family onboarding. Hardware is priced separately.
+- **Ongoing Support (optional):** DKK 9,000/year (approx. €1,200/year) — Updates, maintenance, and seasonal heating adjustments.
+- **Introductory Call:** Free (15 minutes).
+
+*Note: Euro amounts are rounded equivalents of the published DKK prices.*
+
+## Integrations Demonstrated in the Hellebæk Reference Home
+
+- **Energy & EV:** Eastern Denmark (DK2) hourly electricity prices (spot and all-in with tariffs/VAT), ElOverblik meter history, Monta, go-eCharger, Porsche Taycan battery/range/lock/cabin pre-heating.
+- **Heating & Climate:** Bosch Compress heat pump (supply, return, hot water, power usage, live COP), room thermostats with 3-day/7-day trend sparklines.
+- **Family, School & Transit:** Aula, Zenbi (including draft replies and absence registration with confirmation cards), Google Calendar, Rejseplanen (Kystbanen train departures).
+- **Groceries & Appliances:** Shared shopping lists, nemlig.com (product search, organic swaps, basket building, delivery slot reservation with approval), Bosch Home Connect (washing machine, dryer, dishwasher, oven with live Flow banners).
+- **Lighting, Scenes & Audio:** Circadian lighting, Homey scenes (Kitchen, Dinner, Hygge/Cozy, Good Night), Bang & Olufsen (Beoplay A9 / DLNA radio), blinds.
+- **Cleaning & Network:** Multi-floor robot vacuums with interactive room maps (Dreame X50 Master and Dreame L40 Ultra AE), TP-Link Deco BE68 mesh Wi-Fi topology, Homey Pro health monitoring.
+- **Outdoors & Safety:** Coastal weather, sea temperature, soil moisture sensors, Øresund ship traffic lookup (VesselAPI, strictly on demand), door locks, window sensors, Binable local recycling collection schedules.
+
+## Frequently Asked Questions
+
+- **What can Lorraine remember and do?** Families choose which services to connect. Lorraine can remember or forget preferences on request and propose routine improvements. External actions such as reserving a delivery slot, sending Aula/Zenbi replies, registering school absence, or unlocking doors require explicit approval.
+- **Can existing equipment be used?** Yes. Assessments start with existing heating, lighting, EV chargers, and network equipment to determine what can connect and where new hardware adds value.
+- **Can prospective clients visit the Hellebæk home?** Yes, by private appointment after the initial 15-minute call.
+- **Is a subscription required?** No. Clients own the hardware and setup; ongoing support from Nordisk Flow is optional.
+- **What runs locally vs. online?** The React interface, Node.js backend, and locally paired Homey Flows continue running on the local network even if internet access drops. External feeds (Aula, Zenbi, nemlig.com, DK2 prices, Rejseplanen, VesselAPI) fetch live data online. Lorraine works with cloud models (Gemini, OpenAI, Claude) or locally via Ollama.

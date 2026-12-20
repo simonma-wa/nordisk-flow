@@ -5,21 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
   <title>Lorraine, an AI butler for your smart home | Nordisk Flow</title>
-  <meta name="description" content="Meet Lorraine, the AI assistant that connects school plans, groceries and home controls through Homey Pro. Try four household tasks. Serving North Zealand and Copenhagen.">
+  <meta name="description" content="Meet Lorraine, the AI assistant connecting school plans, groceries and home controls via Homey Pro. Try four tasks. North Zealand &amp; Copenhagen.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/">
   <link rel="alternate" hreflang="x-default" href="https://simonma-wa.github.io/nordisk-flow/">
+  <link rel="alternate" type="text/markdown" href="https://simonma-wa.github.io/nordisk-flow/llms.txt" title="Nordisk Flow summary for LLMs">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nordisk Flow">
   <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="da_DK">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/en/">
   <meta property="og:title" content="Lorraine, an AI butler for your smart home | Nordisk Flow">
-  <meta property="og:description" content="Meet Lorraine, the AI assistant that connects school plans, groceries and home controls through Homey Pro. Try four household tasks. Serving North Zealand and Copenhagen.">
+  <meta property="og:description" content="Meet Lorraine, the AI assistant connecting school plans, groceries and home controls via Homey Pro. Try four tasks. North Zealand &amp; Copenhagen.">
   <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Morning light on the Øresund at Hellebæk">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorraine, an AI butler for your smart home | Nordisk Flow">
+  <meta name="twitter:description" content="Meet Lorraine, the AI assistant connecting school plans, groceries and home controls via Homey Pro. Try four tasks. North Zealand &amp; Copenhagen.">
+  <meta name="twitter:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
+  <meta name="twitter:image:alt" content="Morning light on the Øresund at Hellebæk">
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="preload" href="../assets/fonts/CormorantGaramond_400Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,34 +35,124 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://simonma-wa.github.io/nordisk-flow/#website",
+      "url": "https://simonma-wa.github.io/nordisk-flow/",
+      "name": "Nordisk Flow",
+      "description": "Smart home design, Homey Pro automation, shared family displays and the Lorraine AI butler for households in North Zealand and Greater Copenhagen.",
+      "inLanguage": [
+        "da-DK",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
+      }
+    },
+    {
       "@type": "ProfessionalService",
       "@id": "https://simonma-wa.github.io/nordisk-flow/#business",
       "name": "Nordisk Flow",
       "url": "https://simonma-wa.github.io/nordisk-flow/",
       "email": "hej@nordiskflow.dk",
+      "description": "Design and installation of central smart home automation with Homey Pro, shared family dashboards (wall tablet and phone) and the Lorraine AI butler for year-round homes and holiday houses in North Zealand and Greater Copenhagen.",
+      "priceRange": "€2,400–€7,200+",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://simonma-wa.github.io/nordisk-flow/assets/mark.png",
+        "width": 96,
+        "height": 96
+      },
+      "image": "https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg",
       "founder": {
         "@type": "Person",
-        "name": "Simon Munch-Andersen"
+        "name": "Simon Munch-Andersen",
+        "jobTitle": "Founder"
       },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Hellebæk",
-
         "addressCountry": "DK"
       },
       "areaServed": [
-        "Nordsjælland",
-        "Storkøbenhavn"
+        { "@type": "AdministrativeArea", "name": "North Zealand" },
+        { "@type": "AdministrativeArea", "name": "Greater Copenhagen" },
+        { "@type": "City", "name": "Hellebæk" },
+        { "@type": "City", "name": "Helsingør" },
+        { "@type": "City", "name": "Rungsted" },
+        { "@type": "City", "name": "Gentofte" },
+        { "@type": "City", "name": "Copenhagen" }
       ],
-      "image": "https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg"
+      "knowsAbout": [
+        "Homey Pro",
+        "Home automation",
+        "Smart homes",
+        "Heat pump automation",
+        "EV charging on DK2 electricity prices",
+        "Lorraine AI butler",
+        "Aula and Zenbi integration",
+        "Dreame robot vacuums",
+        "Home Assistant"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Nordisk Flow services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "18000",
+            "priceCurrency": "DKK",
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "A plan for your home",
+              "description": "Home assessment, design and shopping list owned by the client (approx. €2,400 / DKK 18,000 incl. Danish VAT). Fully credited toward a turnkey installation."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "54000",
+              "priceCurrency": "DKK",
+              "valueAddedTaxIncluded": true
+            },
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Turnkey setup",
+              "description": "System setup, tailored routines and family onboarding (from approx. €7,200 / DKK 54,000 incl. Danish VAT; hardware priced separately)."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9000",
+              "priceCurrency": "DKK",
+              "unitText": "year",
+              "valueAddedTaxIncluded": true
+            },
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ongoing support",
+              "description": "Optional help with updates, maintenance and seasonal heating adjustments (approx. €1,200 / DKK 9,000 per year incl. Danish VAT)."
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://simonma-wa.github.io/nordisk-flow/en/#page",
       "url": "https://simonma-wa.github.io/nordisk-flow/en/",
       "name": "Lorraine, an AI butler for your smart home | Nordisk Flow",
-      "description": "Meet Lorraine, the AI assistant that connects school plans, groceries and home controls through Homey Pro. Try four household tasks. Serving North Zealand and Copenhagen.",
-      "inLanguage": "en-DK",
+      "description": "Meet Lorraine, the AI assistant connecting school plans, groceries and home controls via Homey Pro. Try four tasks. North Zealand & Copenhagen.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-20",
+      "isPartOf": {
+        "@id": "https://simonma-wa.github.io/nordisk-flow/#website"
+      },
       "about": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
       }
@@ -62,13 +160,61 @@
     {
       "@type": "Service",
       "name": "Central smart home design and installation",
-      "description": "Meet Lorraine, the AI assistant that connects school plans, groceries and home controls through Homey Pro. Try four household tasks. Serving North Zealand and Copenhagen.",
+      "serviceType": "Smart home design and Homey Pro automation",
+      "description": "Meet Lorraine, the AI assistant connecting school plans, groceries and home controls via Homey Pro. Try four tasks. North Zealand & Copenhagen.",
       "provider": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
       },
       "areaServed": [
-        "Nordsjælland",
-        "Storkøbenhavn"
+        "North Zealand",
+        "Greater Copenhagen"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simonma-wa.github.io/nordisk-flow/en/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can Lorraine remember and do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You choose which services to connect. Lorraine can remember a preference, forget it on request and propose changes to household routines. Tasks such as reserving a grocery delivery slot ask for your approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use the equipment we already have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We start with your heating, lights, charger and home network. You find out what can be connected and where a new device would make a difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we visit the home in Hellebæk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After our first call we can arrange a private visit so you can try the family display and controls in a home that uses them every day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a subscription required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You own the equipment and configuration. Ongoing support from Nordisk Flow is optional. We go through any costs attached to the services you choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which areas do you serve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are based in Hellebæk and work with families across North Zealand and Greater Copenhagen, including Helsingør, Rungsted, Gentofte and Copenhagen. We work with both year-round homes and holiday houses."
+          }
+        }
       ]
     }
   ]
@@ -374,7 +520,7 @@
   <footer><div class="wrap footer-in">
     <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
     <p>Smart home design · Hellebæk, Denmark</p>
-    <a href="#muligheder">Explore all features</a>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="showroom.html">Showroom</a><a href="technology.html">Technology</a><a href="#muligheder">Features</a><a href="#priser">Pricing</a><a href="#kontakt">Contact</a></nav>
   </div></footer>
 </body>
 </html>

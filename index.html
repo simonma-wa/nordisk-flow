@@ -5,21 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
   <title>Lorraine, jeres AI-butler til et smart hjem | Nordisk Flow</title>
-  <meta name="description" content="Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Vi hjælper i Nordsjælland og København.">
+  <meta name="description" content="Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Nordsjælland og København.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/">
   <link rel="alternate" hreflang="en" href="https://simonma-wa.github.io/nordisk-flow/en/">
   <link rel="alternate" hreflang="x-default" href="https://simonma-wa.github.io/nordisk-flow/">
+  <link rel="alternate" type="text/markdown" href="https://simonma-wa.github.io/nordisk-flow/llms.txt" title="Nordisk Flow summary for LLMs">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nordisk Flow">
   <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/">
   <meta property="og:title" content="Lorraine, jeres AI-butler til et smart hjem | Nordisk Flow">
-  <meta property="og:description" content="Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Vi hjælper i Nordsjælland og København.">
+  <meta property="og:description" content="Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Nordsjælland og København.">
   <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Morgenlys over Øresund ved Hellebæk">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorraine, jeres AI-butler til et smart hjem | Nordisk Flow">
+  <meta name="twitter:description" content="Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Nordsjælland og København.">
+  <meta name="twitter:image" content="https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg">
+  <meta name="twitter:image:alt" content="Morgenlys over Øresund ved Hellebæk">
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="preload" href="assets/fonts/CormorantGaramond_400Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,34 +35,124 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://simonma-wa.github.io/nordisk-flow/#website",
+      "url": "https://simonma-wa.github.io/nordisk-flow/",
+      "name": "Nordisk Flow",
+      "description": "Smart home-rådgivning, Homey Pro, familietavle og AI-butleren Lorraine til hjem i Nordsjælland og Storkøbenhavn.",
+      "inLanguage": [
+        "da-DK",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
+      }
+    },
+    {
       "@type": "ProfessionalService",
       "@id": "https://simonma-wa.github.io/nordisk-flow/#business",
       "name": "Nordisk Flow",
       "url": "https://simonma-wa.github.io/nordisk-flow/",
       "email": "hej@nordiskflow.dk",
+      "description": "Rådgivning og opsætning af central boligautomatik med Homey Pro, familietavle (vægtablet og mobil) og AI-butleren Lorraine til helårsboliger og sommerhuse i Nordsjælland og Storkøbenhavn.",
+      "priceRange": "18.000–54.000+ kr.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://simonma-wa.github.io/nordisk-flow/assets/mark.png",
+        "width": 96,
+        "height": 96
+      },
+      "image": "https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg",
       "founder": {
         "@type": "Person",
-        "name": "Simon Munch-Andersen"
+        "name": "Simon Munch-Andersen",
+        "jobTitle": "Grundlægger"
       },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Hellebæk",
-
         "addressCountry": "DK"
       },
       "areaServed": [
-        "Nordsjælland",
-        "Storkøbenhavn"
+        { "@type": "AdministrativeArea", "name": "Nordsjælland" },
+        { "@type": "AdministrativeArea", "name": "Storkøbenhavn" },
+        { "@type": "City", "name": "Hellebæk" },
+        { "@type": "City", "name": "Helsingør" },
+        { "@type": "City", "name": "Rungsted" },
+        { "@type": "City", "name": "Gentofte" },
+        { "@type": "City", "name": "København" }
       ],
-      "image": "https://simonma-wa.github.io/nordisk-flow/assets/oresund-social.jpg"
+      "knowsAbout": [
+        "Homey Pro",
+        "Boligautomatik",
+        "Smart home",
+        "Varmepumpestyring",
+        "Elbilopladning efter DK2-elpriser",
+        "AI-butleren Lorraine",
+        "Aula og Zenbi integration",
+        "Dreame robotstøvsugere",
+        "Home Assistant"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Nordisk Flow ydelser",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "18000",
+            "priceCurrency": "DKK",
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Plan for jeres hjem",
+              "description": "Gennemgang af boligen, tegning og indkøbsliste, som I ejer. Beløbet modregnes fuldt ud ved valg af nøglefærdig løsning. Inkl. moms."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "54000",
+              "priceCurrency": "DKK",
+              "valueAddedTaxIncluded": true
+            },
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Nøglefærdig løsning",
+              "description": "Opsætning af løsningen, tilpassede rutiner og gennemgang med hele familien. Inkl. moms, ekskl. udstyr."
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9000",
+              "priceCurrency": "DKK",
+              "unitText": "år",
+              "valueAddedTaxIncluded": true
+            },
+            "availability": "https://schema.org/InStock",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Løbende hjælp",
+              "description": "Valgfri hjælp til opdateringer, løbende drift og sæsonjustering af varmen. Inkl. moms."
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://simonma-wa.github.io/nordisk-flow/#page",
       "url": "https://simonma-wa.github.io/nordisk-flow/",
       "name": "Lorraine, jeres AI-butler til et smart hjem | Nordisk Flow",
-      "description": "Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Vi hjælper i Nordsjælland og København.",
+      "description": "Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Nordsjælland og København.",
       "inLanguage": "da-DK",
+      "dateModified": "2026-12-20",
+      "isPartOf": {
+        "@id": "https://simonma-wa.github.io/nordisk-flow/#website"
+      },
       "about": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
       }
@@ -62,13 +160,61 @@
     {
       "@type": "Service",
       "name": "Rådgivning og opsætning af central boligautomatik",
-      "description": "Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Vi hjælper i Nordsjælland og København.",
+      "serviceType": "Smart home design and Homey Pro automation",
+      "description": "Mød Lorraine, AI-assistenten der kan læse Aula, huske jeres vaner og styre hjemmet via Homey Pro. Prøv fire opgaver. Nordsjælland og København.",
       "provider": {
         "@id": "https://simonma-wa.github.io/nordisk-flow/#business"
       },
       "areaServed": [
         "Nordsjælland",
         "Storkøbenhavn"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://simonma-wa.github.io/nordisk-flow/#faq",
+      "inLanguage": "da-DK",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvad må Lorraine huske og gøre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I vælger de tjenester, hun kan bruge. Hun kan huske en præference, glemme den igen og foreslå ændringer i husets rutiner. Opgaver som at reservere en leveringstid kræver jeres godkendelse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan vi bruge det udstyr, vi allerede har?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vi begynder med jeres varmekilde, lyskilder, ladeboks og netværk. I får at vide, hvad der kan kobles på, og hvor nyt udstyr vil gøre en forskel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan vi besøge huset i Hellebæk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Efter den første samtale kan vi aftale en privat fremvisning, så I kan prøve familietavlen og betjeningen i et hjem, hvor det bliver brugt hver dag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal vi have et abonnement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I ejer udstyret og opsætningen. Løbende hjælp fra Nordisk Flow er tilvalg. Vi gennemgår eventuelle omkostninger til de tjenester, I selv vælger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor arbejder I?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vi har base i Hellebæk og hjælper familier i Nordsjælland og Storkøbenhavn, blandt andet i Helsingør, Rungsted, Gentofte og København. Vi arbejder med både helårsboliger og sommerhuse."
+          }
+        }
       ]
     }
   ]
@@ -374,7 +520,7 @@
   <footer><div class="wrap footer-in">
     <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span>Nordisk Flow</a>
     <p>Smart home-rådgivning · Hellebæk, Danmark</p>
-    <a href="#muligheder">Se alle funktioner</a>
+    <nav class="footer-links" aria-label="Sidenavigation"><a href="showroom.html">Showroom</a><a href="teknik.html">Teknik</a><a href="#muligheder">Funktioner</a><a href="#priser">Priser</a><a href="#kontakt">Kontakt</a></nav>
   </div></footer>
 </body>
 </html>

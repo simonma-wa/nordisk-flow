@@ -99,6 +99,7 @@ header{position:relative;z-index:3}
 footer{padding:2.35rem 0}
 .footer-in{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
 footer .wordmark{font-size:1.95rem}footer p,footer a:not(.wordmark){font-size:.85rem;color:var(--muted)}
+.footer-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 @media(max-width:850px){
  .topnav{min-height:68px;gap:1rem}.topnav nav{display:none}.topnav .language{margin-left:auto}
  .hero{min-height:455px}.hero h1{font-size:clamp(3.9rem,8vw,5rem)}
