@@ -15,10 +15,10 @@ All copy and structured data match the verified `homeypro` reference system:
 
 - **69 Lorraine AI tools** across **9 progressive-loading skills** (plus custom learned skills)
 - **5 AI modes:** `local`, `gemini` (with Gemini Live voice & 8 TTS voices), `openai`, `anthropic`, `ollama`
-- **6 UI surfaces:** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, mobile phone view, strict-ES5 LG webOS `/tv` app, Homey Pro SDK v3 dashboard app (113 REST `/api/` routes + SSE), and standalone Bosch HomeCom app (`v1.1.0`, 3 drivers, 23 capabilities, 7/3/10 Flow cards, pinned-TLS K 40 RF local LAN)
+- **6 UI surfaces:** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, mobile phone view, strict-ES5 smart TV `/tv` app, Homey Pro SDK v3 dashboard app (113 REST `/api/` routes + SSE), and standalone heat-pump app (`v1.1.0`, 3 drivers, 23 capabilities, 7/3/10 Flow cards, pinned-TLS local heat-pump LAN)
 - **10 "2+2=5" compound workflows** showcased on `showroom.html` / `en/showroom.html`
 - **18 anonymised dashboard screen pairs (36 DA/EN WebP files)** — incl. panoramic Around the House live diagram, 4-screen kiosk & live screensaver, Smart Price 30d controller, simplified bloom heat pump, weekly meal plan and Lorraine Øresund Answer Cards — with a grouped gallery and native `<dialog>` lightbox (keyboard `Escape` and arrow-key navigation)
-- **14 Danish supermarket chains** compared via eTilbudsavis, **15 mapped Dreame rooms** across 2 floors, **5 RBAC roles**, **8-second single-use conditional Undo (HTTP 409)**, and **46-entry Household vs. Admin separation**
+- **14 Danish supermarket chains** compared via eTilbudsavis, **15 mapped robot-vacuum rooms** across 2 floors, **5 RBAC roles**, **8-second single-use conditional Undo (HTTP 409)**, and **46-entry Household vs. Admin separation**
 
 ## Interactive Features
 

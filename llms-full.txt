@@ -35,7 +35,7 @@ All published prices include **25% Danish VAT**. Euro figures are rounded equiva
 - Multiplied by `1.25` (25% VAT), floored at `DKK 54,000`, presented as a `1.0× – 1.15×` range rounded to nearest `DKK 1,000` (EUR rounded to nearest `€100`).
 
 ### Value & Hardware Note
-Hardware varies widely depending on existing equipment (e.g., Homey Pro, wall tablet, smart locks, window/soil sensors, Bosch Connect-Key K 40 RF gateway). Real-world value comes from shifting EV charging, appliances and heat-pump boost away from expensive DK2 peaks, preventing winter heat loss from open windows, and eliminating daily app juggling. Nordisk Flow makes **no fabricated ROI guarantees** — realistic expectations are assessed per home.
+Hardware varies widely depending on existing equipment (e.g., Homey Pro, wall tablet, smart locks, window/soil sensors or a local heat-pump LAN gateway). Real-world value comes from shifting EV charging, appliances and heat-pump boost away from expensive DK2 peaks, preventing winter heat loss from open windows, and eliminating daily app juggling. Nordisk Flow makes **no fabricated ROI guarantees** — realistic expectations are assessed per home.
 
 ---
 
@@ -51,9 +51,9 @@ Hardware varies widely depending on existing equipment (e.g., Homey Pro, wall ta
 | Dashboard screenshots showcased publicly | **18** anonymised DA/EN screen pairs (**36** WebP captures) |
 | REST `/api/` paths (Homey Pro app) | **113** distinct routes + per-audience SSE stream |
 | Backend JS library modules | **64** (53 core + 11 Lorraine) |
-| Standalone Bosch HomeCom app | Version **1.1.0** · **3** drivers · **23** capabilities · **7** triggers / **3** conditions / **10** actions |
+| Standalone heat-pump app | Version **1.1.0** · **3** drivers · **23** capabilities · **7** triggers / **3** conditions / **10** actions |
 | Danish supermarket chains compared (eTilbudsavis) | **14** chains |
-| Dreame floor-plan room mappings | **15** DA/EN room names & aliases across 2 floors |
+| Robot-vacuum floor-plan room mappings | **15** DA/EN room names & aliases across 2 floors |
 | Household vs. Admin separation map | **46** entries (29 household, 17 admin) |
 | RBAC roles | **5** (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`) |
 | Conditional Undo token TTL / LRU cap | **8 seconds** single-use session-bound token / **2,000** revision entries |
@@ -67,13 +67,13 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 
 1. **Weather-Aware DK2 30d Smart Price Heating & EV Optimization**
    - *Problem:* Danish hourly electricity prices swing from negative to extreme winter peaks; blunt setback scripts freeze the home and fight smart EV chargers.
-   - *Stack:* Bosch Compress heat pump + Connect-Key K 40 RF local LAN + Danfoss room thermostats + Energi Data Service / Elprisen Ligenu 30-day rolling DK2 percentiles + ElOverblik meter history + Monta SmartCharge + Porsche Taycan + Lorraine (`energy-optimizer`).
-   - *Outcome:* Automatically boosts warmth during cheap hours only when outdoor temp keeps COP efficient (`guard_cold`), shaves peaks without dropping below the living-room comfort floor (`guard_room`), stamps plain-language reasons on the circuit row, and keeps Monta as single source of truth for overnight EV charging.
+   - *Stack:* Heat pump + local heat-pump LAN + room thermostats + Energi Data Service / Elprisen Ligenu 30-day rolling DK2 percentiles + ElOverblik meter history + smart EV charging + electric car + Lorraine (`energy-optimizer`).
+   - *Outcome:* Automatically boosts warmth during cheap hours only when outdoor temp keeps COP efficient (`guard_cold`), shaves peaks without dropping below the living-room comfort floor (`guard_room`), stamps plain-language reasons on the circuit row, and keeps the charging platform as single source of truth for overnight EV charging.
 
 2. **Zero-Nag Winter Window Monitor with TV Etiquette**
    - *Problem:* Windows left ajar in Danish winter waste heat-pump kWh — yet loud spoken alarms during a film or at 02:00 quickly get silenced forever.
-   - *Stack:* Window contact sensors + Danfoss thermostats + outdoor temp + LG webOS TV power state + Sonos ephemeral WAV TTS server (HTTP Range) + Copenhagen quiet hours (`22:00–07:00`).
-   - *Outcome:* Active Nov–Mar (or ≤ 10°C), pauses the zone thermostat, debounces for 2 minutes, respects quiet hours, and chooses a polite channel: quiet LG TV toast if watching, or spoken Sonos reminder otherwise.
+   - *Stack:* Window contact sensors + smart thermostats + outdoor temp + smart TV power state + local-speaker ephemeral WAV TTS server (HTTP Range) + Copenhagen quiet hours (`22:00–07:00`).
+   - *Outcome:* Active Nov–Mar (or ≤ 10°C), pauses the zone thermostat, debounces for 2 minutes, respects quiet hours, and chooses a polite channel: quiet TV toast if watching, or spoken speaker reminder otherwise.
 
 3. **School → Calendar → Meal Plan → Grocery Basket → Price Check**
    - *Problem:* Planning family dinners around boarding-school homecoming, activities, organic boxes, allergies and supermarket flyers requires 5–6 disconnected apps.
@@ -82,17 +82,17 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 
 4. **Recipe URL → Scaled Basket → Cooking Mode → Oven Preheat**
    - *Problem:* Cooking on a phone means cookie popups, fraction maths, screen timeouts and forgetting to preheat the oven.
-   - *Stack:* Schema.org JSON-LD recipe parser + serving scaler + nemlig.com draft + full-screen Cooking Mode (Screen Wake Lock, sleep-safe deadline timers) + Bosch Home Connect oven + tablet screensaver auto-pause.
+   - *Stack:* Schema.org JSON-LD recipe parser + serving scaler + nemlig.com draft + full-screen Cooking Mode (Screen Wake Lock, sleep-safe deadline timers) + smart oven + tablet screensaver auto-pause.
    - *Outcome:* Paste a Danish recipe link, scale portions accurately, add missing items to nemlig.com, cook distraction-free with persistent timers, and trigger a door-closed & Remote-Start-verified 1-tap oven preheat.
 
 5. **One-Glance Panoramic Live Home Across Six Surfaces**
    - *Problem:* Vendor apps fragment status, wall tablets scroll endlessly and TVs sit disconnected from lights and alerts.
-   - *Stack:* Homey Pro SSE hub (per-audience filtered) + panoramic live overview + 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver + mobile favourites-first home + LG webOS `/tv` app.
-   - *Outcome:* Sub-second role-filtered live sync across every screen in the house, including Magic Remote colour-button scene shortcuts on LG TVs.
+   - *Stack:* Homey Pro SSE hub (per-audience filtered) + panoramic live overview + 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver + mobile favourites-first home + smart TV `/tv` app.
+   - *Outcome:* Sub-second role-filtered live sync across every screen in the house, including TV remote color key scene shortcuts on smart TVs.
 
-6. **Home Theater Sonos Audio Format & EQ + Lighting Scenes**
+6. **Home Theater Audio Format & EQ + Lighting Scenes**
    - *Problem:* Verifying Dolby Atmos vs. Stereo requires buried menus, and late-night volume wakes bedrooms.
-   - *Stack:* Local Sonos UPnP port 1400 (`DeviceProperties#GetZoneInfo` `<HTAudioIn>` + `RenderingControl` EQ) + LG webOS TV + Homey lighting scenes.
+   - *Stack:* Local speakers (UPnP, port 1400; `DeviceProperties#GetZoneInfo` `<HTAudioIn>` + `RenderingControl` EQ) + smart TV + Homey lighting scenes.
    - *Outcome:* Displays live Dolby Atmos / DDP 5.1 / PCM / Stereo badges beside Night Mode, Speech Enhancement, Sub toggles and lighting scenes — zero cloud polling.
 
 7. **Coastal Living Intelligence: Bins, Weather, Moon, Sea & Øresund Ships**
@@ -107,7 +107,7 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 
 9. **Multi-Floor Presence, Guests & Appliance-Aware Orchestration**
    - *Problem:* Whole-house vacuuming wakes bedrooms before guests arrive; repeating "washer done" alerts create notification fatigue.
-   - *Stack:* 2× Dreame vacuums (15 mapped rooms) + Homey Flows + Bosch Home Connect + cycle-scoped notification deduplication & cross-surface snooze synced into Lorraine's briefing.
+   - *Stack:* 2× robot vacuums (15 mapped rooms) + Homey Flows + connected appliances + cycle-scoped notification deduplication & cross-surface snooze synced into Lorraine's briefing.
    - *Outcome:* Dispatch hallway + kitchen with one tap, and snooze today's washer cycle without hiding tomorrow's cycle.
 
 10. **Dual Self-Improving Home & AI Automation Auditor**
@@ -122,24 +122,24 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 1. **Desktop Family Browser:** Adaptive time-of-day overview, Room Grid (3-fact cap, offline never `0°C`, 500ms long-press light drawer), Meal Plan & Shopping tabs, full-screen Cooking Mode portal, DK2 + ElOverblik Energy Explainer, Admin System Hub, panoramic live + Copenhagen-day activity timeline.
 2. **4-Screen Zero-Scroll Wall Tablet Kiosk + Live Screensaver:** Four dense swipe screens — (1) Home, (2) Lights & Audio, (3) Climate & Chores, (4) Family / Energy & Mobility — resting in a 90s-idle panoramic screensaver (paused automatically during dialogs and Cooking Mode).
 3. **Mobile Phone View:** 4 pinned favourites + All Scenes above the fold, 3×2 Family sub-nav with action-only badges, 30s/`visibilitychange` freshness clock, Cooking Mode FAB clearance.
-4. **LG webOS TV App (`/tv`):** Strict-ES5 / Chromium 53 wrapper (`1920×1080`) for LG webOS 4.x+, Magic Remote colour-button shortcuts (Red=TV, Green=Auto Circadian, Yellow=Living Room, Blue=Good Night), zero-typing `pairCode` launch and TV toast etiquette.
+4. **Smart TV App (`/tv`):** Strict-ES5 / Chromium 53 wrapper (`1920×1080`) for compatible smart TVs, TV remote color key shortcuts (Red=TV, Green=Auto Circadian, Yellow=Living Room, Blue=Good Night), zero-typing `pairCode` launch and TV toast etiquette.
 5. **Homey Pro Private Dashboard App (SDK v3):** Hosts React UI, per-audience SSE hub, 113 REST `/api/` routes, TLS certificate automation, QR pairing/RBAC and all autonomous background controllers directly on Homey Pro.
-6. **Bosch HomeCom Heat Pump App (SDK v3, v1.1.0):** Standalone Homey Pro app bridging Bosch PointT cloud + pinned-TLS Connect-Key K 40 RF local LAN (3 drivers, 23 capabilities, 7 triggers / 3 conditions / 10 actions, write control opt-in off by default).
+6. **Dedicated Heat-Pump App (SDK v3, v1.1.0):** Standalone Homey Pro app bridging heat-pump cloud API + pinned-TLS local heat-pump LAN (3 drivers, 23 capabilities, 7 triggers / 3 conditions / 10 actions, write control opt-in off by default).
 
 ---
 
 ## 6. Verified Integrations by Domain
 
-- **Heat Pump & Hydronics:** Bosch Compress (5800i / 6800i / 7000i) & Buderus compatible, Connect-Key K 40 RF local LAN (pinned SHA-256 cert), Danfoss smart radiator thermostats, floor/humidity sensors.
+- **Heat Pump & Hydronics:** Modern air-to-water heat pumps, local heat-pump LAN (pinned SHA-256 cert), smart radiator thermostats, floor/humidity sensors.
 - **Energy & Metering:** Energi Data Service (`api.energidataservice.dk`), Elprisen Ligenu (`elprisenligenu.dk`), ElOverblik (`api.eloverblik.dk`).
-- **EV & Mapping:** Porsche Taycan, Monta (`public-api.monta.com`), go-eCharger wallbox, OpenStreetMap Nominatim reverse geocoding.
+- **EV & Mapping:** Electric car telemetry, smart EV charging platform, wallbox charger, OpenStreetMap Nominatim reverse geocoding.
 - **School, Calendar & Tasks:** Aula (`aula.dk`), Zenbi (`app.zenbi.dk`), Google Calendar (DST-safe Copenhagen parsing), Todoist (`api.todoist.com`).
 - **Meals, Groceries & Flyers:** nemlig.com (`nemlig.com`), Aarstiderne (`aarstiderne.com`), eTilbudsavis / Tjek (`etilbudsavis.dk`, **14 Danish chains**: Netto, REMA 1000, Føtex, Bilka, Meny, Lidl, Kvickly, Spar, 365discount, Coop 365, SuperBrugsen, Brugsen, Irma, etc.), Schema.org JSON-LD recipe parser.
-- **Appliances & Vacuums:** Bosch Home Connect (washing machine, dryer, dishwasher, oven), Dreame X50 Master (ground floor) & Dreame L40 Ultra AE (basement) across 15 mapped rooms.
-- **Audio, TV & Radio:** Sonos local UPnP port 1400 (codec detection, EQ, WAV TTS), Bang & Olufsen Beoplay A9 (DLNA), LG webOS 4.x+ smart TV, SomaFM radio streams.
+- **Appliances & Vacuums:** Smart appliances (washing machine, dryer, dishwasher, oven), robot vacuums on the Ground floor and Basement across 15 mapped rooms.
+- **Audio, TV & Radio:** Local speakers (UPnP, port 1400; codec detection, EQ, WAV TTS), wireless living-room speaker (DLNA), smart TV and streaming box, internet radio streams.
 - **Transit, Municipal, Weather & Coast:** Rejseplanen, Transitous, Binable kerbside recycling, Open-Meteo 5-day forecast, DMI OceanObs v2 Hornbæk (stations `30017` sea level & `30015` water temp), Jean Meeus local lunar phase, VesselAPI Øresund radar (on-demand, 150/mo cap), soil moisture sensors.
-- **Network & Security:** TP-Link Deco mesh Wi-Fi (pinned TLS, confirm-gated reboot), Let's Encrypt ACME v2 (DuckDNS / Cloudflare DNS-01), WireGuard VPN.
-- **Evaluated Per Home:** Home Assistant setups, Philips Hue, alternate heat pumps, solar inverters, KNX/Zigbee bridges and other EV brands are evaluated case by case during the free 15-minute call.
+- **Network & Security:** Mesh Wi-Fi (pinned TLS, confirm-gated reboot), Let's Encrypt ACME v2 (DuckDNS / Cloudflare DNS-01), WireGuard VPN.
+- **Evaluated Per Home:** Home Assistant setups, smart lighting, alternate heat pumps, solar inverters, KNX/Zigbee bridges and other EV brands are evaluated case by case during the free 15-minute call.
 
 ---
 
@@ -157,7 +157,7 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
   9. `automation-auditor`
 - **5 AI provider modes:** `local` (built-in logic, zero API key), `ollama` (100% local LLM), `gemini` (incl. Gemini Live real-time voice & 8 selectable TTS voices), `openai` and `anthropic` (Claude).
 - **Concrete Execution Trace (`set_room_lights`):** Resolves room & RBAC role → checks lamp capabilities → writes `onoff` and `dim` → reads back actual state (`confirmed` vs. `dispatched_unconfirmed`) → broadcasts via per-audience SSE across all surfaces → issues single-use 8s Undo token (`HTTP 409` on conflict).
-- **Fail-Closed Confirmation Gates:** Unlocking front door, preheating oven, sending Aula/Zenbi replies, reporting school sickness/absence, reserving nemlig.com slots, rebooting Deco nodes and modifying automation rules ALWAYS require explicit 1-tap approval.
+- **Fail-Closed Confirmation Gates:** Unlocking front door, preheating oven, sending Aula/Zenbi replies, reporting school sickness/absence, reserving nemlig.com slots, rebooting Wi-Fi nodes and modifying automation rules ALWAYS require explicit 1-tap approval.
 
 ---
 
@@ -166,9 +166,9 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 | Capability | Runs Offline on LAN? | Security Control |
 |---|---|---|
 | Dashboard UI & REST/SSE server | Yes (Homey Pro SDK v3) | Single-use QR pairing, 5 RBAC roles, Let's Encrypt TLS / WireGuard VPN |
-| Lights, scenes, Danfoss heating, Flows | Yes | Pre/post-write readback, 8s conditional Undo (`HTTP 409`) |
-| Sonos UPnP codec/EQ & WAV TTS | Yes (local port 1400) | In-memory ephemeral clips, quiet-hours gating |
-| Bosch K 40 RF heat-pump telemetry | Yes (local LAN HTTPS) | Pinned SHA-256 certificate, write mode opt-in (off by default) |
+| Lights, scenes, smart thermostats, Flows | Yes | Pre/post-write readback, 8s conditional Undo (`HTTP 409`) |
+| Local speakers (UPnP) codec/EQ & WAV TTS | Yes (local port 1400) | In-memory ephemeral clips, quiet-hours gating |
+| Local heat-pump LAN telemetry | Yes (local LAN HTTPS) | Pinned SHA-256 certificate, write mode opt-in (off by default) |
 | Lunar phase engine | Yes (Jean Meeus maths) | Zero external API calls |
 | Lorraine `local` / `ollama` modes | Yes | Zero external AI data transfer |
 | Lorraine `gemini` / `openai` / `anthropic` | Online | Explicit approval cards before sensitive/external actions |
@@ -185,8 +185,8 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 - **Can we visit the reference home in Hellebæk?** Yes. After our free 15-minute call we can arrange a private visit in Hellebæk so you can try the wall tablet, phone view, TV controls and Lorraine in a home that lives with them every day.
 - **Is a subscription required?** No. You own the hardware and the entire configuration outright. Ongoing support from Nordisk Flow (€1,200/year / DKK 9,000/year incl. VAT) is completely optional, and we walk through any third-party account or AI API costs before anything is connected.
 - **Which areas do you serve?** We are based in Hellebæk and work with households across North Zealand and Greater Copenhagen, including Helsingør, Rungsted, Gentofte and Copenhagen — covering both year-round homes and holiday houses.
-- **What runs locally vs. in the cloud?** The dashboard interface, backend, local lighting, heating, Sonos audio and Homey Flows run directly on your Homey Pro on your home network — even if the internet drops. External feeds such as Aula, Zenbi, nemlig.com, Aarstiderne, DK2 prices and transit fetch live data online. Lorraine supports five AI modes: built-in local logic, local Ollama, Google Gemini, OpenAI or Anthropic Claude.
-- **Does Nordisk Flow require a separate server box?** No. Both the compiled React UI and Node.js API (113 REST routes plus per-audience SSE) run directly inside a private Homey Pro SDK v3 app alongside the standalone Bosch HomeCom app (v1.1.0).
+- **What runs locally vs. in the cloud?** The dashboard interface, backend, local lighting, heating, local speaker audio and Homey Flows run directly on your Homey Pro on your home network — even if the internet drops. External feeds such as Aula, Zenbi, nemlig.com, Aarstiderne, DK2 prices and transit fetch live data online. Lorraine supports five AI modes: built-in local logic, local Ollama, Google Gemini, OpenAI or Anthropic Claude.
+- **Does Nordisk Flow require a separate server box?** No. Both the compiled React UI and Node.js API (113 REST routes plus per-audience SSE) run directly inside a private Homey Pro SDK v3 app alongside the standalone heat-pump app (v1.1.0).
 
 ### Dansk
 - **Hvad kan Lorraine huske og gøre?** I vælger selv, hvilke tjenester der kobles på. Lorraine kan huske eller glemme præferencer efter ønske og gennemgå Homey Flows for at foreslå forbedringer. Følsomme handlinger som at låse hoveddøren op, forvarme ovnen, sende Aula-/Zenbi-beskeder, melde fravær eller reservere nemlig.com-levering stopper altid ved et godkendelseskort.
@@ -195,7 +195,7 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 - **Er et abonnement påkrævet?** Nej. I ejer både udstyr og opsætning. Løbende hjælp (9.000 kr./år inkl. moms) er helt valgfri.
 - **Hvor i landet dækker I?** Hellebæk, Nordsjælland og Storkøbenhavn (bl.a. Helsingør, Rungsted, Gentofte og København) — både helårshuse og sommerhuse.
 - **Hvad koster det?** Gratis indledende samtale (15 min.), plan for jeres hjem 18.000 kr. inkl. moms (modregnes 100%), nøglefærdig løsning fra 54.000 kr. inkl. moms (ekskl. hardware), valgfri løbende hjælp 9.000 kr./år inkl. moms.
-- **Hvad kører lokalt vs. i skyen?** Brugerflade, backend, lokalt lys, varme, Sonos UPnP, Bosch K 40 RF lokal LAN-telemetri og Homey Flows kører direkte på Homey Pro. Eksterne feeds (Aula, Zenbi, nemlig.com, Aarstiderne, DK2-priser m.fl.) hentes online, og Lorraine kan køre lokalt via Ollama eller indbygget lokal logik.
+- **Hvad kører lokalt vs. i skyen?** Brugerflade, backend, lokalt lys, varme, lokale højttalere (UPnP), lokal varmepumpe-LAN-telemetri og Homey Flows kører direkte på Homey Pro. Eksterne feeds (Aula, Zenbi, nemlig.com, Aarstiderne, DK2-priser m.fl.) hentes online, og Lorraine kan køre lokalt via Ollama eller indbygget lokal logik.
 
 ---
 

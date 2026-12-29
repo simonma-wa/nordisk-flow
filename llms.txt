@@ -2,7 +2,7 @@
 
 > Local-first smart home design on Homey Pro (SDK v3), shared family dashboards across six UI surfaces, and Lorraine AI (69 tools, 9 skills) for households in North Zealand and Greater Copenhagen, Denmark.
 
-Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. It replaces fragmented vendor apps with one locally anchored Homey Pro system uniting lighting, heat pump control, DK2 electricity pricing, EV charging, school portals, meal planning, groceries, Sonos/B&O audio, LG webOS TV, Dreame vacuums, recycling and coastal data — owned outright by the household with no mandatory subscription.
+Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. It replaces fragmented vendor apps with one locally anchored Homey Pro system uniting lighting, heat pump control, DK2 electricity pricing, EV charging, school portals, meal planning, groceries, multi-room audio, smart TV, robot vacuums, recycling and coastal data — owned outright by the household with no mandatory subscription.
 
 For the full citation-ready reference (all 10 compound workflows, 6 surfaces, integrations matrix, security architecture and complete DA/EN FAQs), see [llms-full.txt](https://simonma-wa.github.io/nordisk-flow/llms-full.txt).
 
@@ -22,7 +22,7 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 - **Service Area:** North Zealand (Nordsjælland) & Greater Copenhagen (Storkøbenhavn), including Helsingør, Rungsted, Gentofte and Copenhagen; year-round homes and holiday houses (sommerhuse).
 - **Platform:** Private React + Node.js app on Homey Pro SDK v3 (zero extra server box), 113 REST `/api/` routes, per-audience SSE, automated Let's Encrypt DNS-01 HTTPS (DuckDNS/Cloudflare) and WireGuard VPN.
 - **Lorraine AI:** Bilingual (DA/EN) voice & text assistant with **69 registered tools**, **9 progressive-loading skills** (plus custom learned skills), **5 AI modes** (`local`, `gemini`, `openai`, `anthropic`, `ollama`) and 8 selectable Gemini TTS voices.
-- **UI Surfaces (6):** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, favourites-first mobile view, strict-ES5 LG webOS `/tv` app, Homey Pro dashboard app, and standalone Bosch HomeCom app (v1.1.0).
+- **UI Surfaces (6):** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, favourites-first mobile view, strict-ES5 smart TV `/tv` app, Homey Pro dashboard app, and standalone heat-pump app (v1.1.0).
 - **Security & Reliability:** Single-use QR pairing, **5 RBAC roles** (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`), 46-entry Household vs. Admin separation, pre/post-write state readback, **8s single-use conditional Undo (HTTP 409)** and revision-bound approval cards.
 - **Ownership:** Clients own all hardware and configuration; no forced subscription.
 
@@ -37,17 +37,17 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 
 ## Top "2+2=5" Outcomes
 
-- **Weather-aware DK2 30d Smart Price heating & EV:** Bosch Compress + K 40 RF local LAN + DK2 30-day rolling percentiles + cold-weather COP guard + living-room comfort floor guard + Monta SmartCharge.
-- **Zero-nag winter window monitor:** Nov–Mar / ≤ 10°C window detection pauses Danfoss thermostats, respects quiet hours (22:00–07:00) and chooses a quiet LG TV toast while watching or spoken Sonos WAV TTS otherwise.
+- **Weather-aware DK2 30d Smart Price heating & EV:** Heat pump + local heat-pump LAN + DK2 30-day rolling percentiles + cold-weather COP guard + living-room comfort floor guard + smart EV charging.
+- **Zero-nag winter window monitor:** Nov–Mar / ≤ 10°C window detection pauses smart thermostats, respects quiet hours (22:00–07:00) and chooses a quiet TV toast while watching or spoken local-speaker WAV TTS otherwise.
 - **School → meal plan → grocery → price check:** Aula + Zenbi + Google Calendar + Todoist (`Nemlig`/`Aarstiderne`/`Butik`) + Aarstiderne duplicate prevention + allergen screening + eTilbudsavis unit-price check across **14 Danish chains**.
-- **Recipe URL → Cooking Mode → oven preheat:** Schema.org parser, fraction scaling, distraction-free Wake Lock kitchen view with timers and door-checked 1-tap Bosch oven preheat.
-- **One live home across 6 surfaces & coastal watch:** Panoramic SSE overview, 4-screen kiosk, LG webOS Magic Remote shortcuts, Sonos Dolby Atmos/EQ detection, DMI Hornbæk sea/water data, local lunar maths, Binable bins and on-demand VesselAPI ship radar (150/mo cap).
+- **Recipe URL → Cooking Mode → oven preheat:** Schema.org parser, fraction scaling, distraction-free Wake Lock kitchen view with timers and door-checked 1-tap smart oven preheat.
+- **One live home across 6 surfaces & coastal watch:** Panoramic SSE overview, 4-screen kiosk, TV remote color key shortcuts, soundbar Dolby Atmos/EQ detection, DMI Hornbæk sea/water data, local lunar maths, Binable bins and on-demand VesselAPI ship radar (150/mo cap).
 
 ## Core Integrations (Verified in Hellebæk)
 
-- **Energy & EV:** DK2/DK1 (Energi Data Service / Elprisen Ligenu), ElOverblik, Bosch Compress + Connect-Key K 40 RF (v1.1.0), Danfoss, Monta, go-eCharger, Porsche Taycan.
+- **Energy & EV:** DK2/DK1 (Energi Data Service / Elprisen Ligenu), ElOverblik, heat pump + local heat-pump integration (v1.1.0), smart thermostats, smart EV charging, wallbox charger, electric car.
 - **Family, Meals & Transit:** Aula, Zenbi, Google Calendar, Todoist, nemlig.com, Aarstiderne, eTilbudsavis (14 chains), Rejseplanen, Transitous, Binable.
-- **Home, Audio, TV & Outdoors:** Bosch Home Connect (washer, dryer, dishwasher, oven), Dreame X50 Master & L40 Ultra AE (15 mapped rooms), Sonos UPnP (port 1400), Bang & Olufsen Beoplay A9, LG webOS 4.x+ TV, TP-Link Deco mesh, Open-Meteo 5-day, DMI OceanObs v2 Hornbæk, VesselAPI.
+- **Home, Audio, TV & Outdoors:** Smart appliances (washer, dryer, dishwasher, oven), robot vacuums — Ground floor & Basement (15 mapped rooms), local speakers (UPnP, port 1400), wireless living-room speaker (DLNA), smart TV, mesh Wi-Fi, Open-Meteo 5-day, DMI OceanObs v2 Hornbæk, VesselAPI.
 
 ## Top 5 FAQs
 
@@ -55,4 +55,4 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 - **Can existing equipment be used?** Yes — assessments start with existing heating, lights, EV charger, speakers, TV, network and Home Assistant setups.
 - **Can we visit the Hellebæk home?** Yes, by private appointment after the free 15-minute call.
 - **Is a subscription required?** No. You own hardware and configuration outright; annual support is optional.
-- **What runs locally vs. online?** UI, backend, local lights, heating, Flows, Sonos UPnP, K 40 RF LAN telemetry and lunar maths run offline on LAN; cloud feeds refresh online; Lorraine supports local Ollama and built-in local mode alongside Gemini, OpenAI and Claude.
+- **What runs locally vs. online?** UI, backend, local lights, heating, Flows, local speakers (UPnP), local heat-pump LAN telemetry and lunar maths run offline on LAN; cloud feeds refresh online; Lorraine supports local Ollama and built-in local mode alongside Gemini, OpenAI and Claude.
