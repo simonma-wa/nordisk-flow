@@ -124,9 +124,10 @@ a { color: inherit; text-underline-offset: 0.25em; }
   .conversation.is-glass,
   .job-card.is-glass,
   .layer-engine,
-  .compare-card.is-engine
+  .compare-card.is-engine,
+  .matrix-col.is-optin
 ) :is(a, button, summary, input, textarea, select, [tabindex]):focus-visible,
-:is(.layer-engine, .compare-card.is-engine):focus-visible,
+:is(.layer-engine, .compare-card.is-engine, .matrix-col.is-optin):focus-visible,
 dialog.lightbox :is(a, button):focus-visible {
   outline-color: var(--focus-dark);
 }
@@ -2877,3 +2878,163 @@ footer p, footer a:not(.wordmark) { font-size: 0.86rem; color: var(--muted); }
   0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.26); }
   50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.10); }
 }
+
+/* ---------- Privacy band (#privatliv) & matrix truth table ---------- */
+.privacy-band .section-intro h2 em { color: var(--sand); font-style: italic; font-weight: 400; }
+.privacy-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.privacy-zone {
+  --zone: #34d399;
+  --zone-soft: rgba(52, 211, 153, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.4vw, 1.65rem);
+  background-color: rgba(16, 25, 40, 0.58);
+  background-image:
+    linear-gradient(180deg, var(--zone-soft) 0%, transparent 38%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 2px solid var(--zone);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 24px 56px -16px rgba(0, 0, 0, 0.60);
+}
+@supports (backdrop-filter: blur(16px)) {
+  .privacy-zone { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+}
+.privacy-zone.is-local { --zone: #34d399; --zone-soft: rgba(52, 211, 153, 0.10); border-top-color: rgba(52, 211, 153, 0.75); }
+.privacy-zone.is-zero  { --zone: #fbbf24; --zone-soft: rgba(251, 191, 36, 0.10); border-top-color: rgba(251, 191, 36, 0.75); }
+.privacy-zone.is-optin { --zone: #38bdf8; --zone-soft: rgba(56, 189, 248, 0.10); border-top-color: rgba(56, 189, 248, 0.75); }
+.privacy-zone h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); line-height: 1.15; color: var(--glass-ink); overflow-wrap: anywhere; }
+.privacy-zone p { font-size: 0.95rem; color: var(--glass-muted); overflow-wrap: anywhere; }
+
+.privacy-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.privacy-badge.is-local { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.40); color: #6ee7b7; }
+.privacy-badge.is-zero  { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
+.privacy-badge.is-optin { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.40); color: #7dd3fc; }
+
+.privacy-points {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--glass-muted);
+}
+.privacy-points li {
+  position: relative;
+  padding-left: 1.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.privacy-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--zone, #fbbf24);
+  opacity: 0.85;
+}
+
+.privacy-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.privacy-pillar.glass-card,
+.privacy-pillar {
+  min-width: 0;
+  padding: 1.15rem 1.25rem;
+}
+.privacy-pillar h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--glass-ink);
+}
+.privacy-pillar p { font-size: 0.89rem; color: var(--glass-muted); }
+.privacy-cta-line { margin-top: clamp(1.35rem, 2.5vw, 1.9rem); }
+.privacy-cta-line .text-link { color: var(--sand); }
+
+.privacy-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.4vw, 1.6rem);
+  margin-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+.matrix-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.8rem);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+.matrix-col h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); line-height: 1.15; }
+.matrix-col p { font-size: 0.95rem; }
+.matrix-col.is-local {
+  --zone: #059669;
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid #059669;
+  color: var(--ink);
+}
+.matrix-col.is-local h3 { color: var(--ink); }
+.matrix-col.is-local p,
+.matrix-col.is-local .privacy-points { color: var(--muted); }
+.matrix-col.is-local .privacy-points li::before { background: #059669; }
+.matrix-col.is-local .privacy-badge.is-local { color: #065f46; background: rgba(5, 150, 105, 0.10); border-color: rgba(5, 150, 105, 0.30); }
+.matrix-col.is-local .privacy-badge.is-zero  { color: #92400e; background: rgba(180, 83, 9, 0.10); border-color: rgba(180, 83, 9, 0.32); }
+.matrix-col.is-local .privacy-badge.is-optin { color: #075985; background: rgba(2, 132, 199, 0.10); border-color: rgba(2, 132, 199, 0.32); }
+.matrix-col.is-optin {
+  --zone: #38bdf8;
+  background: linear-gradient(160deg, rgba(16, 25, 40, 0.92), rgba(11, 17, 26, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid rgba(56, 189, 248, 0.75);
+  color: var(--glass-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 56px -16px rgba(0, 0, 0, 0.45);
+}
+.matrix-col.is-optin h3 { color: var(--glass-ink); }
+.matrix-col.is-optin p,
+.matrix-col.is-optin .privacy-points { color: var(--glass-muted); }
+.matrix-col.is-optin a:not(.btn) { color: var(--sand); }
+
+@media (max-width: 1020px) {
+  .privacy-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .privacy-flow { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .privacy-matrix { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .privacy-pillars { grid-template-columns: 1fr; }
+}
+
+.privacy-badge { max-width: 100%; text-align: left; }
+.privacy-matrix-note { max-width: 70ch; margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); font-size: 0.95rem; }
+.privacy-matrix-note strong { font-weight: 700; }

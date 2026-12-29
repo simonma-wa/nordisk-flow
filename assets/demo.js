@@ -281,7 +281,7 @@
         lbl.setAttribute('text-anchor', 'end');
         lbl.setAttribute('font-size', '9');
         lbl.setAttribute('font-family', 'DM Sans, system-ui, sans-serif');
-        lbl.setAttribute('fill', isDark ? '#c8d2c6' : '#546156');
+        lbl.setAttribute('fill', isDark ? '#c8d2c6' : '#4b5565');
         lbl.textContent = label;
         svg.appendChild(lbl);
       };
@@ -310,7 +310,7 @@
         rect.setAttribute('fill', fill);
         rect.setAttribute('fill-opacity', inWin ? '1' : '0.78');
         if (inWin) {
-          rect.setAttribute('stroke', isDark ? '#f2e1c4' : '#283c30');
+          rect.setAttribute('stroke', isDark ? '#f2e1c4' : '#111824');
           rect.setAttribute('stroke-width', '1.4');
         }
         svg.appendChild(rect);
@@ -322,7 +322,7 @@
           tick.setAttribute('text-anchor', 'middle');
           tick.setAttribute('font-size', '9.5');
           tick.setAttribute('font-family', 'DM Sans, system-ui, sans-serif');
-          tick.setAttribute('fill', isDark ? 'rgba(200,210,198,0.85)' : '#546156');
+          tick.setAttribute('fill', isDark ? 'rgba(200,210,198,0.85)' : '#4b5565');
           tick.textContent = String(hour).padStart(2, '0');
           svg.appendChild(tick);
         }

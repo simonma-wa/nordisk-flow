@@ -1,6 +1,8 @@
 # Nordisk Flow
 
-> Local-first smart home design built around effortless everyday simplicity — hiding complex multi-system engineering on Homey Pro (SDK v3), six calm UI surfaces, and plain-language Lorraine AI (69 tools, 9 skills) for households in North Zealand and Greater Copenhagen, Denmark.
+> Local-only, zero-vendor-cloud smart home design: the whole home runs strictly inside your own walls on your own Homey Pro (SDK v3) — Nordisk Flow operates no servers, no user accounts and no telemetry — with effortless everyday simplicity, six calm UI surfaces and plain-language Lorraine AI (69 tools, 9 skills) for households in North Zealand and Greater Copenhagen, Denmark.
+
+**Privacy architecture in one line:** everything runs locally on the customer's own Homey Pro on the home LAN and keeps working offline; Nordisk Flow has no cloud, no central accounts, no telemetry and no tracking, and never sits between a home and any online service. Optional feeds (electricity prices, weather, school, calendars, groceries, cloud AI) connect directly from the customer's Homey Pro to that service only when the household opts in — turn them off and 100% stays inside the house.
 
 Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. Its core UX principle is simple: **great technology should disappear for the family.** Adults, kids and guests get four mobile favourites, a scroll-free 4-screen wall tablet, plain-language Lorraine help with one-tap Undo and tailored views (29 everyday household controls cleanly separated from 17 hidden admin tools) — while Homey Pro quietly coordinates lighting, dual simple/technical heat-pump views, DK2 electricity pricing, EV charging, school portals, meal planning, groceries, multi-room audio, smart TV, robot vacuums, recycling and coastal data underneath, owned outright with no mandatory subscription.
 
@@ -8,24 +10,33 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 
 ## Pages (Danish & English)
 
-- [Forside (DA)](https://simonma-wa.github.io/nordisk-flow/): Split coastal hero with live dashboard previews, ecosystem strip, 4 flagship "2+2=5" workflows, `#enkelthed` simple-outside/advanced-inside philosophy (dual heat-pump views), Surface Switcher, shared departure routine, Lorraine 4-task switcher, founder & 3-step process, pricing + inline estimator, FAQ and enquiry.
-- [Homepage (EN)](https://simonma-wa.github.io/nordisk-flow/en/): English equivalent of the homepage highlighting family-first simplicity hiding advanced engineering (`#enkelthed`), dual EUR/DKK pricing, inline estimator and full structured data.
+- [Forside (DA)](https://simonma-wa.github.io/nordisk-flow/): Split coastal hero with live dashboard previews, ecosystem strip, 4 flagship "2+2=5" workflows, `#enkelthed` simple-outside/advanced-inside philosophy (dual heat-pump views), Surface Switcher, shared departure routine, Lorraine 4-task switcher, local-only privacy band (`#privatliv`), founder & 3-step process, pricing + inline estimator, FAQ and enquiry.
+- [Homepage (EN)](https://simonma-wa.github.io/nordisk-flow/en/): English equivalent of the homepage highlighting 100% local privacy (`#privatliv`, zero vendor cloud), family-first simplicity hiding advanced engineering (`#enkelthed`), dual EUR/DKK pricing, inline estimator and full structured data.
 - [Showroom (DA)](https://simonma-wa.github.io/nordisk-flow/showroom.html): Filterable gallery of all 10 "2+2=5" compound workflows, 8 guided Lorraine AI conversations, interactive DK2 30-day Smart Price SVG simulator, synced Hellebæk routine and full price estimator.
 - [Showroom (EN)](https://simonma-wa.github.io/nordisk-flow/en/showroom.html): English interactive showroom with all 10 workflows, 8 Lorraine conversations, DK2 30-day Smart Price simulator and estimator.
-- [Teknik & Dashboard (DA)](https://simonma-wa.github.io/nordisk-flow/teknik.html): Technical walkthrough of 18 dashboard screen pairs (36 DA/EN WebP captures) with native lightbox, Homey Pro SDK v3 architecture, security/Undo model, Lorraine agent loop (`set_room_lights` trace) and searchable integrations directory.
-- [Technology & Dashboard (EN)](https://simonma-wa.github.io/nordisk-flow/en/technology.html): English technical architecture guide, 18 dashboard screen pairs, security/Undo model, Lorraine agent loop and integrations directory.
+- [Teknik & Dashboard (DA)](https://simonma-wa.github.io/nordisk-flow/teknik.html): Technical walkthrough of 18 dashboard screen pairs (36 DA/EN WebP captures) with native lightbox, Homey Pro SDK v3 architecture, local-only privacy matrix (`#privatliv`), security/Undo model, Lorraine agent loop (`set_room_lights` trace) and searchable integrations directory.
+- [Technology & Dashboard (EN)](https://simonma-wa.github.io/nordisk-flow/en/technology.html): English technical architecture guide, 18 dashboard screen pairs, local-vs-opt-in privacy matrix (`#security`), security/Undo model, Lorraine agent loop and integrations directory.
 - [Full Reference (Markdown)](https://simonma-wa.github.io/nordisk-flow/llms-full.txt): Comprehensive structured knowledge base for AI search and RAG systems.
 
 ## Key Verified Facts
 
 - **Founder & Contact:** Simon Munch-Andersen · Hellebæk, Denmark · hej@nordiskflow.dk (free 15-minute introductory call)
 - **Service Area:** North Zealand (Nordsjælland) & Greater Copenhagen (Storkøbenhavn), including Helsingør, Rungsted, Gentofte and Copenhagen; year-round homes and holiday houses (sommerhuse).
-- **Platform:** Private React + Node.js app on Homey Pro SDK v3 (zero extra server box), 113 REST `/api/` routes, per-audience SSE, automated Let's Encrypt DNS-01 HTTPS (DuckDNS/Cloudflare) and WireGuard VPN.
+- **Privacy (central):** **100% local, zero vendor cloud.** No Nordisk Flow servers, no user accounts, no telemetry, no tracking, no remote access without explicit consent; the household owns all configuration and data. The dashboard, backend, lights, heating, locks, sensors, history, memory and the built-in Lorraine brain run on the home LAN and work offline.
+- **Platform:** Private React + Node.js app on Homey Pro SDK v3 (zero extra server box, zero vendor cloud), 113 REST `/api/` routes, per-audience SSE, automated Let's Encrypt DNS-01 HTTPS (DuckDNS/Cloudflare) and WireGuard VPN.
 - **Core UX Principle:** Effortless everyday simplicity hiding complex multi-system engineering — **29 everyday household controls** separated from **17 hidden admin tools** (46-entry map), dual simple/technical heat-pump views (calm family bloom screen vs. detailed schematic), kids/guest views with admin hidden, scroll-free 4-screen wall tablet + 4 mobile favourites, and plain-language Lorraine AI + 1-tap Undo.
-- **Lorraine AI:** Bilingual (DA/EN) voice & text assistant with **69 registered tools**, **9 progressive-loading skills** (plus custom learned skills), **5 AI modes** (`local`, `gemini`, `openai`, `anthropic`, `ollama`) and 8 selectable Gemini TTS voices.
+- **Lorraine AI:** Bilingual (DA/EN) voice & text assistant that runs 100% locally by default (built-in local brain or local Ollama, no cloud AI; Gemini, OpenAI and Claude are strictly opt-in) with **69 registered tools**, **9 progressive-loading skills** (plus custom learned skills), **5 AI modes** (`local`, `gemini`, `openai`, `anthropic`, `ollama`) and 8 selectable Gemini TTS voices.
 - **UI Surfaces (6):** Desktop panoramic overview, 4-screen scroll-free wall tablet kiosk + 90s-idle live screensaver, favourites-first mobile view, strict-ES5 smart TV `/tv` app, Homey Pro dashboard app, and standalone heat-pump app (v1.1.0).
 - **Security & Reliability:** Single-use QR pairing, **5 RBAC roles** (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`), 46-entry Household vs. Admin separation (29 everyday / 17 admin), pre/post-write state readback, **8s single-use conditional Undo (HTTP 409)** and revision-bound approval cards.
 - **Ownership:** Clients own all hardware and configuration; no forced subscription.
+
+## Local vs. Direct Opt-In (Privacy Matrix)
+
+| Runs 100% locally on your Homey Pro — works offline | Direct opt-in only — zero Nordisk Flow middleman |
+|---|---|
+| Dashboard UI, REST/SSE hub, lights, heating, locks, sensors, Homey Flows, local heat-pump LAN, local speakers (UPnP), moon phase, built-in AI brain + local Ollama, memory, encrypted household history, single-use QR pairing + 5 RBAC roles | DK2 electricity prices, weather & DMI, Aula/Zenbi/Google Calendar, nemlig.com/Aarstiderne/Todoist/eTilbudsavis, EV charging control, on-demand ship radar, optional cloud AI (Gemini, OpenAI, Anthropic Claude) |
+
+Nordisk Flow runs no vendor servers, no telemetry and no central accounts. Optional services are fetched directly by the customer's own Homey Pro — never routed through, logged by or visible to Nordisk Flow.
 
 ## Pricing (incl. 25% Danish VAT)
 
@@ -52,9 +63,10 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 
 ## Top FAQs
 
+- **Does everything really run locally — and can Nordisk Flow see our data?** Yes, everything runs locally, and no, Nordisk Flow cannot see your data. The dashboard, backend, lighting, heating, locks, sensors, household history and the built-in Lorraine brain run on your own Homey Pro inside your home network and keep working if the internet drops. Nordisk Flow operates no servers, no user accounts and no telemetry. Optional services such as electricity prices, weather, school, calendars, groceries or cloud AI connect directly from your Homey Pro to that service, only when you opt in — never through us. Turn them off and everything stays inside the house.
 - **Can kids, guests and less technical family members use it effortlessly?** Yes — phones open straight to 4 favourites, the kitchen wall tablet uses 4 calm scroll-free screens, and one QR code sets up tailored views for adults, kids and guests. All 17 admin tools stay hidden while the family sees just the 29 everyday controls, plain-language Lorraine help and one-tap Undo.
 - **What can Lorraine remember and do?** Remembers or forgets preferences on request and audits Flows. External/sensitive actions (door unlock, oven preheat, Aula/Zenbi replies, school absence, nemlig slot booking) always pause behind a 1-tap confirmation card.
 - **Can existing equipment be used?** Yes — assessments start with existing heating, lights, EV charger, speakers, TV, network and Home Assistant setups.
 - **Can we visit the Hellebæk home?** Yes, by private appointment after the free 15-minute call.
 - **Is a subscription required?** No. You own hardware and configuration outright; annual support is optional.
-- **What runs locally vs. online?** UI, backend, local lights, heating, Flows, local speakers (UPnP), local heat-pump LAN telemetry and lunar maths run offline on LAN; cloud feeds refresh online; Lorraine supports local Ollama and built-in local mode alongside Gemini, OpenAI and Claude.
+- **What runs locally vs. online?** UI, backend, local lights, heating, locks, Flows, local speakers (UPnP), local heat-pump LAN telemetry and lunar maths run offline on LAN; optional feeds are fetched directly by your Homey Pro, never via Nordisk Flow; Lorraine supports local Ollama and built-in local mode alongside Gemini, OpenAI and Claude.

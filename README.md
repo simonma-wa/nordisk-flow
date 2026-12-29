@@ -1,6 +1,6 @@
 # Nordisk Flow
 
-A static bilingual (Danish & English) marketing and technical showcase site for households in North Zealand and Greater Copenhagen — framed around **effortless everyday simplicity for the whole family, with complex multi-system engineering hidden quietly underneath**. GitHub Pages serves the repository root directly with zero build step and zero external runtime dependencies. Run `python3 -m http.server` for a local preview.
+A static bilingual (Danish & English) marketing and technical showcase site for households in North Zealand and Greater Copenhagen — framed around **local-only privacy — zero vendor cloud, everything runs strictly inside the home on the customer's own Homey Pro** — and **effortless everyday simplicity for the whole family, with complex multi-system engineering hidden quietly underneath**. GitHub Pages serves the repository root directly with zero build step and zero external runtime dependencies. Run `python3 -m http.server` for a local preview.
 
 ## Architecture & Pages
 
@@ -9,10 +9,17 @@ A static bilingual (Danish & English) marketing and technical showcase site for 
 - **Consolidated styles & vanilla JS (`assets/`):** Single `bundle.css` stylesheet paired with modular ES2020 scripts (`site.js`, `routine.js`, `lorraine.js`, `demo.js`, `technology.js`). Fonts (`Cormorant Garamond` and `DM Sans` WOFF2) and WebP imagery are served locally.
 - **SEO & GEO files:** `llms.txt` (concise executive directory), `llms-full.txt` (full structured RAG reference), `robots.txt` (explicit AI crawler allowances), and `sitemap.xml` (reciprocal `hreflang` for all 6 canonical pages).
 
+## Local-Only Privacy Architecture (central positioning)
+
+- **100% local, zero vendor cloud:** Nordisk Flow runs no servers, no central user accounts, no telemetry and no tracking. Dashboard, backend, lights, heating, locks, sensors, household history and Lorraine's built-in brain run on the customer's own Homey Pro and keep working offline.
+- **Direct, opt-in only:** electricity prices, weather, school, calendars, groceries and optional cloud AI connect directly from the customer's Homey Pro to the service — never through Nordisk Flow. Turn them off and 100% stays inside the house.
+- **Where it lives on the site:** flagship `#privatliv` band on both homepages (`index.html`, `en/index.html` — keep the same hash for DA↔EN continuity), the `.privacy-matrix` truth table in `teknik.html#privatliv` / `en/technology.html#security`, workflow #8 in both showrooms, plus matching FAQ, JSON-LD, `llms.txt` and `llms-full.txt` entries. Keep all of them in sync.
+
 ## Verified Product Facts Reflected on Site
 
 All copy and structured data match the verified `homeypro` reference system:
 
+- **Privacy principle (`#privatliv`):** 100% local operation by default — Lorraine's memory, house status and built-in brain run locally with no cloud AI; local Ollama supported; Gemini, OpenAI and Claude are strictly optional.
 - **Core UX principle (`#enkelthed`):** Cleanly separates **29 everyday household controls** (4 mobile favourites, 4 scroll-free wall-tablet screens, kids/guest views, plain-language Lorraine AI + 1-tap Undo) from **17 hidden admin tools** and dual simple/technical heat-pump views (`dashboard-heat-simple-*.webp` default family view vs. `dashboard-heat-*.webp` engine room).
 - **69 Lorraine AI tools** across **9 progressive-loading skills** (plus custom learned skills)
 - **5 AI modes:** `local`, `gemini` (with Gemini Live voice & 8 TTS voices), `openai`, `anthropic`, `ollama`
@@ -23,6 +30,7 @@ All copy and structured data match the verified `homeypro` reference system:
 
 ## Interactive Features
 
+- **Flagship `#privatliv` Liquid Glass band** with a 3-zone privacy flow (`.privacy-zone`: 100% local · zero vendor cloud · opt-in direct), 4 privacy pillars and a deep link to the local security architecture
 - **Stacked keynote hero (`.hero-showcase`)** with unobstructed 2× Retina panoramic house overview framed inside Midnight/Limestone/Amber Liquid Glass, inline simplicity pill, and click-to-zoom `<dialog>` lightbox
 - **Simple-outside / advanced-inside `#enkelthed` showcase** comparing the everyday family heat-pump view side-by-side with the hidden engine-room schematic (both click-to-zoom)
 - **Full-width Liquid Glass Surface Switcher** (`role="tablist"` with keyboard navigation) featuring 5 distinct 2× Retina surfaces (wall tablet, overview, screensaver, mobile, Lorraine) with click-to-zoom lightbox

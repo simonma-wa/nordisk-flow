@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b111a">
   <title>Architecture, security &amp; 18 dashboard screens | Nordisk Flow</title>
-  <meta name="description" content="The engine room hidden behind the calm daily interface: Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens (36 DA/EN WebPs), dedicated heat-pump app (v1.1.0), local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.">
+  <meta name="description" content="Local-only by design: the whole home runs on your own Homey Pro with zero vendor cloud, no telemetry and no central accounts. Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens, local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html">
@@ -18,7 +18,7 @@
   <meta property="og:locale:alternate" content="da_DK">
   <meta property="og:url" content="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
   <meta property="og:title" content="Architecture, security &amp; 18 dashboard screens | Nordisk Flow">
-  <meta property="og:description" content="How Nordisk Flow runs directly on Homey Pro SDK v3 with six surfaces, 18 dashboard screens, 69 Lorraine tools, 9 skills, 5 RBAC roles and zero extra server box.">
+  <meta property="og:description" content="100% local architecture: Nordisk Flow runs directly on your Homey Pro SDK v3 — zero vendor cloud, no telemetry, no central accounts, six surfaces, 69 Lorraine tools and 5 RBAC roles.">
   <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="2560">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Nordisk Flow panoramic dashboard overview showing live household status, power prices, train departures and scenes">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Architecture, security &amp; 18 dashboard screens | Nordisk Flow">
-  <meta name="twitter:description" content="How Nordisk Flow runs directly on Homey Pro SDK v3 with six surfaces, 69 Lorraine tools, 9 skills and 5 RBAC roles.">
+  <meta name="twitter:description" content="100% local architecture on Homey Pro SDK v3 — zero vendor cloud, no telemetry, no central accounts, 69 Lorraine tools and 5 RBAC roles.">
   <meta name="twitter:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp">
   <meta name="twitter:image:alt" content="Nordisk Flow panoramic dashboard overview showing live household status, power prices, train departures and scenes">
   <link rel="icon" href="../assets/mark.png" type="image/png">
@@ -43,7 +43,7 @@
       "@type": "TechArticle",
       "@id": "https://simonma-wa.github.io/nordisk-flow/en/technology.html#article",
       "headline": "Architecture, security & 18 dashboard screens",
-      "description": "Technical walkthrough of Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens (36 DA/EN WebP captures), dedicated heat-pump app (v1.1.0), local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.",
+      "description": "Technical walkthrough of a local-only architecture — zero vendor cloud, no telemetry, no central accounts — on Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens (36 DA/EN WebP captures), dedicated heat-pump app (v1.1.0), local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.",
       "inLanguage": "en",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-29",
@@ -52,6 +52,8 @@
       "image": "https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp",
       "keywords": [
         "Homey Pro SDK v3",
+        "Local-only smart home privacy",
+        "Zero vendor cloud",
         "Dedicated heat-pump app v1.1.0",
         "Local heat-pump LAN",
         "Lorraine AI 69 tools",
@@ -83,7 +85,7 @@
       "name": "Nordisk Flow Dashboard & Lorraine AI",
       "applicationCategory": "HomeAutomationApplication",
       "operatingSystem": "Homey Pro (SDK v3), Smart TVs (Chromium 53+)",
-      "description": "Private React and Node.js household system running directly on Homey Pro SDK v3 across 6 UI surfaces (18 dashboard screen pairs showcased publicly), with 69 Lorraine AI tools, 9 progressive-loading skills, 5 AI modes, 5 RBAC roles, pre/post-write readback, 8s single-use conditional Undo (HTTP 409) and 113 REST /api/ routes plus SSE.",
+      "description": "Private, local-only React and Node.js household system (no vendor servers, no telemetry, no central accounts) running directly on Homey Pro SDK v3 across 6 UI surfaces (18 dashboard screen pairs showcased publicly), with 69 Lorraine AI tools, 9 progressive-loading skills, 5 AI modes, 5 RBAC roles, pre/post-write readback, 8s single-use conditional Undo (HTTP 409) and 113 REST /api/ routes plus SSE.",
       "provider": { "@id": "https://simonma-wa.github.io/nordisk-flow/#business" }
     },
     {
@@ -105,6 +107,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Both the compiled React UI and Node.js API (113 REST routes plus per-audience SSE) run directly inside a private Homey Pro SDK v3 app alongside the standalone heat-pump app (v1.1.0)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Nordisk Flow see, store or route any of our data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nordisk Flow operates no vendor servers, no telemetry and no central accounts, so there is nothing for us to see, store or route. Everything runs on your own Homey Pro inside your home network and keeps working offline. Optional services such as electricity prices, weather, school, calendar, grocery feeds or cloud AI connect directly from your Homey Pro to that service only when you opt in — never through Nordisk Flow."
           }
         },
         {
@@ -453,7 +463,7 @@
         <ol class="tour-layers">
           <li>
             <h3>Devices &amp; external APIs</h3>
-            <p>Lights, locks, smart thermostats, robot vacuums, local speakers (UPnP), smart appliances and local heat-pump LAN connect locally or via Homey. Cloud feeds (Aula, Zenbi, Google Calendar, nemlig.com, Aarstiderne, eTilbudsavis, Todoist, DK2, ElOverblik, DMI, VesselAPI) stay server-side.</p>
+            <p>Lights, locks, smart thermostats, robot vacuums, local speakers (UPnP), smart appliances and local heat-pump LAN connect locally or via Homey. Optional online feeds (Aula, Zenbi, Google Calendar, nemlig.com, Aarstiderne, eTilbudsavis, Todoist, DK2, ElOverblik, DMI, VesselAPI) are fetched directly by your Homey Pro — never through a Nordisk Flow server.</p>
           </li>
           <li class="is-dark">
             <h3>Homey Pro SDK v3 hub</h3>
@@ -465,11 +475,43 @@
           </li>
         </ol>
 
-        <div id="security" class="tour-pillars" style="margin-top:2.5rem;">
+        <div id="security" style="margin-top:2.5rem;">
+          <div class="privacy-matrix" role="group" aria-labelledby="privacy-matrix-title">
+            <h3 id="privacy-matrix-title" class="sr-only">Local vs. direct opt-in: what stays inside your home</h3>
+            <article class="matrix-col is-local">
+              <span class="privacy-badge is-local">Runs 100% locally — works offline</span>
+              <h3>Inside your walls</h3>
+              <ul class="privacy-points">
+                <li>Dashboard UI and the REST/SSE hub on your Homey Pro</li>
+                <li>Lighting, heating, locks and Homey Flows</li>
+                <li>Local heat-pump LAN and local speakers (UPnP)</li>
+                <li>Moon phase and house status maths</li>
+                <li>Built-in AI brain and optional local Ollama</li>
+                <li>Memory, encrypted household history</li>
+                <li>Single-use QR pairing and 5 RBAC roles</li>
+              </ul>
+            </article>
+            <article class="matrix-col is-optin">
+              <span class="privacy-badge is-optin">Direct opt-in only — zero Nordisk Flow middleman</span>
+              <h3>Only when you connect it</h3>
+              <ul class="privacy-points">
+                <li>DK2 electricity prices, weather and DMI</li>
+                <li>Aula, Zenbi and Google Calendar</li>
+                <li>nemlig.com, Aarstiderne, Todoist and eTilbudsavis</li>
+                <li>EV charging control</li>
+                <li>Ship radar on demand</li>
+                <li>Optional cloud AI (Gemini, OpenAI or Claude)</li>
+              </ul>
+            </article>
+          </div>
+          <p class="privacy-matrix-note"><strong>Nordisk Flow runs no vendor servers, no telemetry and no central accounts</strong> — your Homey Pro talks to each service directly, and only when you switch it on.</p>
+
+          <div class="tour-pillars">
           <div><h3>Single-use QR &amp; 5 RBAC roles</h3><p>No shared household password. Devices pair via single-use QR invites into <code>admin</code>, <code>family</code>, <code>tablet</code>, <code>kids</code> or <code>kiosk_readonly</code> — backed by a 46-entry Household vs. Admin separation map (29 household, 17 admin).</p></div>
           <div><h3>Pre/post-write readback &amp; 8s Undo</h3><p>Every toggle reads state before and after writing (reporting <code>confirmed</code> vs. <code>dispatched_unconfirmed</code>). Single-use session-bound 8-second Undo tokens guard against race conditions via HTTP 409 and a 2,000-entry revision LRU.</p></div>
           <div><h3>Revision-bound AI approvals</h3><p>External and sensitive actions (door unlock, oven preheat, Aula/Zenbi messages, absence notes, nemlig slot booking, Wi-Fi node reboot, automation rules) pause behind 1-tap approval cards. Stale rule edits fail closed with HTTP 409.</p></div>
           <div><h3>TLS, WireGuard &amp; local AI option</h3><p>Encrypted remote access runs over automated Let’s Encrypt DNS-01 HTTPS or WireGuard VPN. Lorraine runs across 5 modes — built-in local logic, local Ollama, Google Gemini, OpenAI or Anthropic Claude — so you pick your privacy boundary.</p></div>
+          </div>
         </div>
 
         <details class="tour-detail">
@@ -586,6 +628,7 @@
         </div>
         <div>
           <details><summary>Does Nordisk Flow require a separate server box?</summary><p>No. Both the compiled React UI and Node.js API (113 REST routes plus per-audience SSE) run directly inside a private Homey Pro SDK v3 app alongside the standalone heat-pump app (v1.1.0).</p></details>
+          <details><summary>Does Nordisk Flow see, store or route any of our data?</summary><p>No. Nordisk Flow operates no vendor servers, no telemetry and no central accounts, so there is nothing for us to see, store or route. Everything runs on your own Homey Pro inside your home network and keeps working offline. Optional services such as electricity prices, weather, school, calendar, grocery feeds or cloud AI connect directly from your Homey Pro to that service only when you opt in — never through Nordisk Flow.</p></details>
           <details><summary>What runs locally if the internet goes down?</summary><p>Local lighting, smart thermostats, Homey Flows, local speaker audio/EQ (UPnP), local heat-pump LAN telemetry and the dashboard served over LAN keep running offline. External APIs (Aula, Zenbi, nemlig.com, Aarstiderne, DK2 prices, Rejseplanen, VesselAPI) refresh when online, and Lorraine can run 100% locally via Ollama or built-in local logic.</p></details>
           <details><summary>How are existing Home Assistant homes handled?</summary><p>We evaluate Home Assistant installations case by case during the free 15-minute call — connecting useful integrations rather than forcing an unnecessary rip-and-replace.</p></details>
         </div>
