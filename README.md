@@ -1,6 +1,6 @@
 # Nordisk Flow
 
-A static bilingual (Danish & English) marketing and technical showcase site for households in North Zealand and Greater Copenhagen. GitHub Pages serves the repository root directly with zero build step and zero external runtime dependencies. Run `python3 -m http.server` for a local preview.
+A static bilingual (Danish & English) marketing and technical showcase site for households in North Zealand and Greater Copenhagen — framed around **effortless everyday simplicity for the whole family, with complex multi-system engineering hidden quietly underneath**. GitHub Pages serves the repository root directly with zero build step and zero external runtime dependencies. Run `python3 -m http.server` for a local preview.
 
 ## Architecture & Pages
 
@@ -13,17 +13,19 @@ A static bilingual (Danish & English) marketing and technical showcase site for 
 
 All copy and structured data match the verified `homeypro` reference system:
 
+- **Core UX principle (`#enkelthed`):** Cleanly separates **29 everyday household controls** (4 mobile favourites, 4 scroll-free wall-tablet screens, kids/guest views, plain-language Lorraine AI + 1-tap Undo) from **17 hidden admin tools** and dual simple/technical heat-pump views (`dashboard-heat-simple-*.webp` default family view vs. `dashboard-heat-*.webp` engine room).
 - **69 Lorraine AI tools** across **9 progressive-loading skills** (plus custom learned skills)
 - **5 AI modes:** `local`, `gemini` (with Gemini Live voice & 8 TTS voices), `openai`, `anthropic`, `ollama`
 - **6 UI surfaces:** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, mobile phone view, strict-ES5 smart TV `/tv` app, Homey Pro SDK v3 dashboard app (113 REST `/api/` routes + SSE), and standalone heat-pump app (`v1.1.0`, 3 drivers, 23 capabilities, 7/3/10 Flow cards, pinned-TLS local heat-pump LAN)
 - **10 "2+2=5" compound workflows** showcased on `showroom.html` / `en/showroom.html`
-- **18 anonymised dashboard screen pairs (36 DA/EN WebP files)** — incl. panoramic Around the House live diagram, 4-screen kiosk & live screensaver, Smart Price 30d controller, simplified bloom heat pump, weekly meal plan and Lorraine Øresund Answer Cards — with a grouped gallery and native `<dialog>` lightbox (keyboard `Escape` and arrow-key navigation)
+- **18 anonymised dashboard screen pairs (36 DA/EN WebP files)** — 2× Retina captures (`2560×1600` landscape, `2560×2240` technical heat pump, `1920×1800` Lorraine cards, `780×1688` mobile) incl. panoramic Around the House live diagram, 4-screen kiosk & live screensaver, Smart Price 30d controller, simplified bloom heat pump, weekly meal plan and Lorraine Øresund Answer Cards — with a grouped gallery and native `<dialog>` lightbox (keyboard `Escape` and arrow-key navigation)
 - **14 Danish supermarket chains** compared via eTilbudsavis, **15 mapped robot-vacuum rooms** across 2 floors, **5 RBAC roles**, **8-second single-use conditional Undo (HTTP 409)**, and **46-entry Household vs. Admin separation**
 
 ## Interactive Features
 
-- **Split coastal hero** with floating Liquid Glass tablet and phone previews
-- **Dark-glass Surface Switcher** (`role="tablist"` with keyboard navigation)
+- **Stacked keynote hero (`.hero-showcase`)** with unobstructed 2× Retina panoramic house overview framed inside Midnight/Limestone/Amber Liquid Glass, inline simplicity pill, and click-to-zoom `<dialog>` lightbox
+- **Simple-outside / advanced-inside `#enkelthed` showcase** comparing the everyday family heat-pump view side-by-side with the hidden engine-room schematic (both click-to-zoom)
+- **Full-width Liquid Glass Surface Switcher** (`role="tablist"` with keyboard navigation) featuring 5 distinct 2× Retina surfaces (wall tablet, overview, screensaver, mobile, Lorraine) with click-to-zoom lightbox
 - **Shared departure routine** (`sessionStorage` synced across pages and DA/EN switch) with Liquid Glass status card and dynamic SVG DK2 chart
 - **DK2 30-day Smart Price interactive SVG simulator** (`#price-sim`) with cold-weather COP guard (`guard_cold`) and living-room comfort floor guard (`guard_room`)
 - **Inline & showroom price estimator** (exact published DKK/EUR pricing incl. 25% Danish VAT, seamless handoff to `#enquiry`)

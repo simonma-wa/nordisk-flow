@@ -1,6 +1,18 @@
 # Nordisk Flow — Comprehensive Reference (llms-full.txt)
 
-> Authoritative, citation-ready reference for Nordisk Flow (`https://simonma-wa.github.io/nordisk-flow/`). Last updated: 2026-12-29. All interactive demos on the public website use fictional, anonymised Hellebæk showcase data.
+> Authoritative, citation-ready reference for Nordisk Flow (`https://simonma-wa.github.io/nordisk-flow/`). Last updated: 2026-12-29. Core UX principle: **effortless everyday simplicity hiding complex multi-system engineering** — built for adults, kids and guests, not engineers. All interactive demos on the public website use fictional, anonymised Hellebæk showcase data.
+
+---
+
+## 0. Core UX Philosophy: Simple Outside, Advanced Inside
+
+Great home technology should disappear in daily life. Nordisk Flow deliberately separates what the family uses from the engineering underneath:
+
+- **29 everyday household controls vs. 17 hidden admin tools** (46-entry separation map) — technical menus never clutter shared tablets, kids profiles or guest views.
+- **Dual heat-pump views:** A calm, glanceable everyday bloom view (`dashboard-heat-simple-{da,en}.webp`) is shown by default; the detailed schematic (`dashboard-heat-{da,en}.webp`) with flow/return/COP stays hidden one layer deeper for curious owners.
+- **Calm, zero-friction screens:** Phones open straight to 4 pinned favourites; the kitchen wall tablet shows 4 scroll-free screens resting in a calm panoramic screensaver.
+- **Tailored kids & guest access:** One-time QR pairing assigns each device only what it needs across 5 RBAC roles (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`) — zero shared household passwords.
+- **Plain-language AI + 1-tap Undo:** Lorraine answers in everyday Danish or English, asks before acting on sensitive or external accounts, checks real device readback and offers single-use 8-second Undo.
 
 ---
 
@@ -180,6 +192,7 @@ Each workflow pairs **Problem → Connected Stack → Emergent Outcome** (why no
 ## 9. Complete FAQs (English & Danish)
 
 ### English
+- **Can kids, guests and less technical family members use it effortlessly?** Yes — that is the whole design principle. Phones open straight to four favourites, the kitchen wall tablet uses four calm screens with no scrolling, and scanning a single QR code sets up tailored views for adults, kids and guests. All 17 technical admin tools stay hidden behind the scenes while the family sees just the 29 simple everyday controls, plain-language help from Lorraine and one-tap Undo.
 - **What can Lorraine remember and do?** You choose which services to connect. Lorraine can remember or forget preferences on request and audit Homey Flows to propose improvements. Sensitive actions such as unlocking the front door, preheating the oven, sending Aula or Zenbi messages, reporting absence or reserving a grocery delivery slot always pause behind a one-tap confirmation card.
 - **Can we use the equipment we already have?** Yes. Every assessment starts with your existing heating, lighting, EV charger, speakers, TV and Wi-Fi mesh — including existing Home Assistant setups. You find out clearly what connects straight away and where new hardware genuinely adds value.
 - **Can we visit the reference home in Hellebæk?** Yes. After our free 15-minute call we can arrange a private visit in Hellebæk so you can try the wall tablet, phone view, TV controls and Lorraine in a home that lives with them every day.

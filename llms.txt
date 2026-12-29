@@ -1,15 +1,15 @@
 # Nordisk Flow
 
-> Local-first smart home design on Homey Pro (SDK v3), shared family dashboards across six UI surfaces, and Lorraine AI (69 tools, 9 skills) for households in North Zealand and Greater Copenhagen, Denmark.
+> Local-first smart home design built around effortless everyday simplicity — hiding complex multi-system engineering on Homey Pro (SDK v3), six calm UI surfaces, and plain-language Lorraine AI (69 tools, 9 skills) for households in North Zealand and Greater Copenhagen, Denmark.
 
-Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. It replaces fragmented vendor apps with one locally anchored Homey Pro system uniting lighting, heat pump control, DK2 electricity pricing, EV charging, school portals, meal planning, groceries, multi-room audio, smart TV, robot vacuums, recycling and coastal data — owned outright by the household with no mandatory subscription.
+Nordisk Flow is founded by Simon Munch-Andersen and based in Hellebæk, Denmark. Its core UX principle is simple: **great technology should disappear for the family.** Adults, kids and guests get four mobile favourites, a scroll-free 4-screen wall tablet, plain-language Lorraine help with one-tap Undo and tailored views (29 everyday household controls cleanly separated from 17 hidden admin tools) — while Homey Pro quietly coordinates lighting, dual simple/technical heat-pump views, DK2 electricity pricing, EV charging, school portals, meal planning, groceries, multi-room audio, smart TV, robot vacuums, recycling and coastal data underneath, owned outright with no mandatory subscription.
 
 For the full citation-ready reference (all 10 compound workflows, 6 surfaces, integrations matrix, security architecture and complete DA/EN FAQs), see [llms-full.txt](https://simonma-wa.github.io/nordisk-flow/llms-full.txt).
 
 ## Pages (Danish & English)
 
-- [Forside (DA)](https://simonma-wa.github.io/nordisk-flow/): Split coastal hero with live dashboard previews, ecosystem strip, 4 flagship "2+2=5" workflows, Surface Switcher, shared departure routine, Lorraine 4-task switcher, founder & 3-step process, pricing + inline estimator, FAQ and enquiry.
-- [Homepage (EN)](https://simonma-wa.github.io/nordisk-flow/en/): English equivalent of the homepage with dual EUR/DKK pricing, inline estimator and full structured data.
+- [Forside (DA)](https://simonma-wa.github.io/nordisk-flow/): Split coastal hero with live dashboard previews, ecosystem strip, 4 flagship "2+2=5" workflows, `#enkelthed` simple-outside/advanced-inside philosophy (dual heat-pump views), Surface Switcher, shared departure routine, Lorraine 4-task switcher, founder & 3-step process, pricing + inline estimator, FAQ and enquiry.
+- [Homepage (EN)](https://simonma-wa.github.io/nordisk-flow/en/): English equivalent of the homepage highlighting family-first simplicity hiding advanced engineering (`#enkelthed`), dual EUR/DKK pricing, inline estimator and full structured data.
 - [Showroom (DA)](https://simonma-wa.github.io/nordisk-flow/showroom.html): Filterable gallery of all 10 "2+2=5" compound workflows, 8 guided Lorraine AI conversations, interactive DK2 30-day Smart Price SVG simulator, synced Hellebæk routine and full price estimator.
 - [Showroom (EN)](https://simonma-wa.github.io/nordisk-flow/en/showroom.html): English interactive showroom with all 10 workflows, 8 Lorraine conversations, DK2 30-day Smart Price simulator and estimator.
 - [Teknik & Dashboard (DA)](https://simonma-wa.github.io/nordisk-flow/teknik.html): Technical walkthrough of 18 dashboard screen pairs (36 DA/EN WebP captures) with native lightbox, Homey Pro SDK v3 architecture, security/Undo model, Lorraine agent loop (`set_room_lights` trace) and searchable integrations directory.
@@ -21,9 +21,10 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 - **Founder & Contact:** Simon Munch-Andersen · Hellebæk, Denmark · hej@nordiskflow.dk (free 15-minute introductory call)
 - **Service Area:** North Zealand (Nordsjælland) & Greater Copenhagen (Storkøbenhavn), including Helsingør, Rungsted, Gentofte and Copenhagen; year-round homes and holiday houses (sommerhuse).
 - **Platform:** Private React + Node.js app on Homey Pro SDK v3 (zero extra server box), 113 REST `/api/` routes, per-audience SSE, automated Let's Encrypt DNS-01 HTTPS (DuckDNS/Cloudflare) and WireGuard VPN.
+- **Core UX Principle:** Effortless everyday simplicity hiding complex multi-system engineering — **29 everyday household controls** separated from **17 hidden admin tools** (46-entry map), dual simple/technical heat-pump views (calm family bloom screen vs. detailed schematic), kids/guest views with admin hidden, scroll-free 4-screen wall tablet + 4 mobile favourites, and plain-language Lorraine AI + 1-tap Undo.
 - **Lorraine AI:** Bilingual (DA/EN) voice & text assistant with **69 registered tools**, **9 progressive-loading skills** (plus custom learned skills), **5 AI modes** (`local`, `gemini`, `openai`, `anthropic`, `ollama`) and 8 selectable Gemini TTS voices.
-- **UI Surfaces (6):** Desktop panoramic overview, 4-screen zero-scroll wall tablet kiosk + 90s-idle live screensaver, favourites-first mobile view, strict-ES5 smart TV `/tv` app, Homey Pro dashboard app, and standalone heat-pump app (v1.1.0).
-- **Security & Reliability:** Single-use QR pairing, **5 RBAC roles** (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`), 46-entry Household vs. Admin separation, pre/post-write state readback, **8s single-use conditional Undo (HTTP 409)** and revision-bound approval cards.
+- **UI Surfaces (6):** Desktop panoramic overview, 4-screen scroll-free wall tablet kiosk + 90s-idle live screensaver, favourites-first mobile view, strict-ES5 smart TV `/tv` app, Homey Pro dashboard app, and standalone heat-pump app (v1.1.0).
+- **Security & Reliability:** Single-use QR pairing, **5 RBAC roles** (`admin`, `family`, `tablet`, `kids`, `kiosk_readonly`), 46-entry Household vs. Admin separation (29 everyday / 17 admin), pre/post-write state readback, **8s single-use conditional Undo (HTTP 409)** and revision-bound approval cards.
 - **Ownership:** Clients own all hardware and configuration; no forced subscription.
 
 ## Pricing (incl. 25% Danish VAT)
@@ -49,8 +50,9 @@ For the full citation-ready reference (all 10 compound workflows, 6 surfaces, in
 - **Family, Meals & Transit:** Aula, Zenbi, Google Calendar, Todoist, nemlig.com, Aarstiderne, eTilbudsavis (14 chains), Rejseplanen, Transitous, Binable.
 - **Home, Audio, TV & Outdoors:** Smart appliances (washer, dryer, dishwasher, oven), robot vacuums — Ground floor & Basement (15 mapped rooms), local speakers (UPnP, port 1400), wireless living-room speaker (DLNA), smart TV, mesh Wi-Fi, Open-Meteo 5-day, DMI OceanObs v2 Hornbæk, VesselAPI.
 
-## Top 5 FAQs
+## Top FAQs
 
+- **Can kids, guests and less technical family members use it effortlessly?** Yes — phones open straight to 4 favourites, the kitchen wall tablet uses 4 calm scroll-free screens, and one QR code sets up tailored views for adults, kids and guests. All 17 admin tools stay hidden while the family sees just the 29 everyday controls, plain-language Lorraine help and one-tap Undo.
 - **What can Lorraine remember and do?** Remembers or forgets preferences on request and audits Flows. External/sensitive actions (door unlock, oven preheat, Aula/Zenbi replies, school absence, nemlig slot booking) always pause behind a 1-tap confirmation card.
 - **Can existing equipment be used?** Yes — assessments start with existing heating, lights, EV charger, speakers, TV, network and Home Assistant setups.
 - **Can we visit the Hellebæk home?** Yes, by private appointment after the free 15-minute call.

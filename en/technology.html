@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f6ef">
+  <meta name="theme-color" content="#0b111a">
   <title>Architecture, security &amp; 18 dashboard screens | Nordisk Flow</title>
-  <meta name="description" content="Technical walkthrough of Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens (36 DA/EN WebPs), dedicated heat-pump app (v1.1.0), local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.">
+  <meta name="description" content="The engine room hidden behind the calm daily interface: Homey Pro SDK v3, six UI surfaces, 18 anonymised dashboard screens (36 DA/EN WebPs), dedicated heat-pump app (v1.1.0), local heat-pump LAN, 5 RBAC roles, 8s Undo and Lorraine AI’s 69 tools.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://simonma-wa.github.io/nordisk-flow/en/technology.html">
   <link rel="alternate" hreflang="da-DK" href="https://simonma-wa.github.io/nordisk-flow/teknik.html">
@@ -21,8 +21,8 @@
   <meta property="og:description" content="How Nordisk Flow runs directly on Homey Pro SDK v3 with six surfaces, 18 dashboard screens, 69 Lorraine tools, 9 skills, 5 RBAC roles and zero extra server box.">
   <meta property="og:image" content="https://simonma-wa.github.io/nordisk-flow/assets/dashboard-overview-en.webp">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="820">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1600">
   <meta property="og:image:alt" content="Nordisk Flow panoramic dashboard overview showing live household status, power prices, train departures and scenes">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Architecture, security &amp; 18 dashboard screens | Nordisk Flow">
@@ -161,9 +161,9 @@
 
   <main id="main">
     <section class="wrap tour-heading" aria-labelledby="tech-title">
-      <p class="kicker">Architecture &amp; proof · Homey Pro SDK v3</p>
-      <h1 id="tech-title">One hub runs the house — <em>zero extra server box.</em></h1>
-      <p>Compiled React UI, Node.js API (113 REST routes + SSE), 69 Lorraine AI tools, 9 progressive-loading skills, 5 RBAC roles and a standalone heat-pump app (v1.1.0) running straight on Homey Pro across six UI surfaces.</p>
+      <p class="kicker">Inside the engine room · Homey Pro SDK v3</p>
+      <h1 id="tech-title">Great technology <em>should disappear.</em></h1>
+      <p>Here is the engine room hidden behind the calm daily interface — everything the family never has to think about. Compiled React UI, Node.js API (113 REST routes + SSE), 69 Lorraine AI tools, 9 progressive-loading skills, 5 RBAC roles and a standalone heat-pump app (v1.1.0) running straight on Homey Pro across six UI surfaces.</p>
       <div class="hero-actions" style="margin-top:1.25rem;">
         <a class="text-link" href="#gallery-title">Browse 18 screens <span class="arr" aria-hidden="true">↓</span></a>
         <a class="text-link" href="#security">Security &amp; Undo <span class="arr" aria-hidden="true">↓</span></a>
@@ -191,19 +191,19 @@
 
         <div class="gallery-rail">
           <button type="button" class="gallery-thumb" data-screen-id="overview" data-group="surfaces" aria-current="true">
-            <img src="../assets/dashboard-overview-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-overview-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Overview</strong><span>Right Now &amp; scenes</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="house-overview" data-group="surfaces">
-            <img src="../assets/dashboard-house-overview-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-house-overview-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>House overview</strong><span>Panoramic live view</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="tablet" data-group="surfaces">
-            <img src="../assets/dashboard-tablet-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-tablet-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Wall tablet</strong><span>4-screen kiosk</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="tablet-screensaver" data-group="surfaces">
-            <img src="../assets/dashboard-tablet-screensaver-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-tablet-screensaver-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Screensaver</strong><span>Live idle mode</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="mobile" data-group="surfaces">
@@ -211,55 +211,55 @@
             <strong>Mobile phone</strong><span>Favourites-first</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="rooms" data-group="home">
-            <img src="../assets/dashboard-rooms-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-rooms-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Rooms &amp; audio</strong><span>Trends &amp; playback</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="energy" data-group="energy">
-            <img src="../assets/dashboard-energy-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-energy-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>DK2 electricity</strong><span>Cheapest blocks</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="heat" data-group="energy">
-            <img src="../assets/dashboard-heat-en.webp" alt="" width="320" height="295" loading="lazy">
+            <img src="../assets/dashboard-heat-en.webp" alt="" width="320" height="280" loading="lazy">
             <strong>Heat pump (tech)</strong><span>COP 3.90 &amp; flow</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="heat-simple" data-group="energy">
-            <img src="../assets/dashboard-heat-simple-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-heat-simple-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Heat pump (simple)</strong><span>Household bloom view</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="heat-smartprice" data-group="energy">
-            <img src="../assets/dashboard-heat-smartprice-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-heat-smartprice-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Smart Price 30d</strong><span>DK2 circuit controller</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="ev" data-group="energy">
-            <img src="../assets/dashboard-ev-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-ev-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>EV &amp; charger</strong><span>Smart charging &amp; map</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="vacuums" data-group="home">
-            <img src="../assets/dashboard-vacuums-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-vacuums-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Robot vacuums</strong><span>15 mapped rooms</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="appliances" data-group="home">
-            <img src="../assets/dashboard-appliances-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-appliances-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Appliances</strong><span>Connected appliances</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="meals" data-group="family">
-            <img src="../assets/dashboard-meals-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-meals-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Meal plan</strong><span>nemlig &amp; Aarstiderne</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="outdoors" data-group="family">
-            <img src="../assets/dashboard-outdoors-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-outdoors-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Coast &amp; moon</strong><span>DMI &amp; garden</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="network" data-group="family">
-            <img src="../assets/dashboard-network-en.webp" alt="" width="320" height="205" loading="lazy">
+            <img src="../assets/dashboard-network-en.webp" alt="" width="320" height="200" loading="lazy">
             <strong>Wi-Fi &amp; hub</strong><span>Mesh Wi-Fi &amp; Homey</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="lorraine" data-group="family">
-            <img src="../assets/dashboard-lorraine-en.webp" alt="" width="252" height="240" loading="lazy">
+            <img src="../assets/dashboard-lorraine-en.webp" alt="" width="256" height="240" loading="lazy">
             <strong>Lorraine Home</strong><span>Øresund greeting</span>
           </button>
           <button type="button" class="gallery-thumb" data-screen-id="lorraine-answer" data-group="family">
-            <img src="../assets/dashboard-lorraine-answer-en.webp" alt="" width="252" height="240" loading="lazy">
+            <img src="../assets/dashboard-lorraine-answer-en.webp" alt="" width="256" height="240" loading="lazy">
             <strong>Lorraine Cards</strong><span>Rich Answer Card</span>
           </button>
         </div>
@@ -269,7 +269,7 @@
                   data-lightbox-src="../assets/dashboard-overview-en.webp"
                   data-lightbox-title="Adaptive panoramic overview"
                   data-lightbox-caption="Time-of-day home screen combining Right Now alerts, washing machine progress, coastal train departure, EV state, Aula and quick scenes.">
-            <img src="../assets/dashboard-overview-en.webp" width="1280" height="820" alt="Adaptive home overview showing live priorities, electricity price, train departure, EV status and quick scenes" fetchpriority="high" decoding="async">
+            <img src="../assets/dashboard-overview-en.webp" width="2560" height="1600" alt="Adaptive home overview showing live priorities, electricity price, train departure, EV status and quick scenes" fetchpriority="high" decoding="async">
           </button>
           <figcaption><div><h3>Adaptive panoramic overview</h3><p>Adjusts automatically across morning rush, daytime, evening and night. Click to enlarge in the full-resolution lightbox (arrows and Escape supported).</p></div></figcaption>
         </figure>
@@ -279,7 +279,7 @@
                   data-lightbox-src="../assets/dashboard-house-overview-en.webp"
                   data-lightbox-title="Panoramic Around the House live diagram"
                   data-lightbox-caption="Full-bleed architectural snapshot combining EV charging power, front door lock state, active lighting moods, heat pump and live coastal conditions.">
-            <img src="../assets/dashboard-house-overview-en.webp" width="1280" height="820" alt="Full-bleed panoramic Around the House live diagram showing EV charging, locked front door, lighting moods, heat pump and coastal status" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-house-overview-en.webp" width="2560" height="1600" alt="Full-bleed panoramic Around the House live diagram showing EV charging, locked front door, lighting moods, heat pump and coastal status" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Panoramic Around the House live diagram</h3><p>One calm live stage displaying EV charging, locks, lighting scenes, heat pump and Hornbæk beach status — paired with a Copenhagen-day history timeline.</p></div></figcaption>
         </figure>
@@ -289,7 +289,7 @@
                   data-lightbox-src="../assets/dashboard-tablet-en.webp"
                   data-lightbox-title="4-screen zero-scroll wall tablet kiosk"
                   data-lightbox-caption="Kitchen wall tablet in PIN-locked kiosk mode across four dense zero-scroll swipe screens with bottom pager dock.">
-            <img src="../assets/dashboard-tablet-en.webp" width="1280" height="820" alt="4-screen zero-scroll wall tablet kiosk Home slide showing clock, scenes, Right Now briefing and pager dock" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-tablet-en.webp" width="2560" height="1600" alt="4-screen zero-scroll wall tablet kiosk Home slide showing clock, scenes, Right Now briefing and pager dock" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>4-screen zero-scroll wall tablet kiosk</h3><p>Home, Lights &amp; Audio, Climate &amp; Chores, and Family / Energy &amp; Mobility across four dense swipe screens with zero scrolling.</p></div></figcaption>
         </figure>
@@ -299,7 +299,7 @@
                   data-lightbox-src="../assets/dashboard-tablet-screensaver-en.webp"
                   data-lightbox-title="Live ambient tablet screensaver"
                   data-lightbox-caption="90s-idle live House Overview screensaver with clock, freshness pill, next appointment and wake-only tap; auto-pauses during dialogs and Cooking Mode.">
-            <img src="../assets/dashboard-tablet-screensaver-en.webp" width="1280" height="820" alt="Live ambient tablet screensaver showing clock, freshness pill, next appointment, panoramic house and quick scenes" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-tablet-screensaver-en.webp" width="2560" height="1600" alt="Live ambient tablet screensaver showing clock, freshness pill, next appointment, panoramic house and quick scenes" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Live ambient tablet screensaver</h3><p>Rests in a serene live House Overview after 90 seconds idle with night schedule, privacy filter and automatic pause during dialogs or Cooking Mode.</p></div></figcaption>
         </figure>
@@ -319,7 +319,7 @@
                   data-lightbox-src="../assets/dashboard-rooms-en.webp"
                   data-lightbox-title="Rooms, lighting & audio"
                   data-lightbox-caption="Responsive room cards capping density to three facts per card, offline never rendered as 0°C, 500ms long-press accessible light drawer and speaker playback.">
-            <img src="../assets/dashboard-rooms-en.webp" width="1280" height="820" alt="Rooms browser showing bedroom, guest room, utility room and garden devices" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-rooms-en.webp" width="2560" height="1600" alt="Rooms browser showing bedroom, guest room, utility room and garden devices" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Rooms, lighting &amp; audio</h3><p>Mixes dimmable lighting, smart thermostats with 3-day/7-day sparklines, wireless living-room speaker DLNA radio and local soundbar surround format/EQ controls.</p></div></figcaption>
         </figure>
@@ -329,7 +329,7 @@
                   data-lightbox-src="../assets/dashboard-energy-en.webp"
                   data-lightbox-title="DK2 electricity prices"
                   data-lightbox-caption="Spot vs estimated all-in DK2 prices (grid tariffs, levies, VAT) with 3h wash and 4h EV windows, negative-price badges and 30d seasonal comparison.">
-            <img src="../assets/dashboard-energy-en.webp" width="1280" height="820" alt="DK2 hourly electricity prices highlighting cheapest consecutive laundry and EV windows" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-energy-en.webp" width="2560" height="1600" alt="DK2 hourly electricity prices highlighting cheapest consecutive laundry and EV windows" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>DK2 electricity prices</h3><p>Spot vs. all-in cost including tariffs and VAT, DST-safe 25-hour keys, ElOverblik smart-meter history and cheapest consecutive runtime blocks.</p></div></figcaption>
         </figure>
@@ -339,7 +339,7 @@
                   data-lightbox-src="../assets/dashboard-heat-en.webp"
                   data-lightbox-title="Heat pump (technical)"
                   data-lightbox-caption="Flow, return, hot water, free air heat and COP 3.90 from the standalone heat-pump app (v1.1.0, 3 drivers, 23 capabilities, 7/3/10 Flow cards) plus local heat-pump LAN.">
-            <img src="../assets/dashboard-heat-en.webp" width="1280" height="1180" alt="Heat pump technical diagram showing supply, return, hot water, free air heat and COP 3.90" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-heat-en.webp" width="2560" height="2240" alt="Heat pump technical diagram showing supply, return, hot water, free air heat and COP 3.90" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Heat pump (technical)</h3><p>Powered by our standalone SDK v3 app (v1.1.0): 3 drivers, 23 capabilities, 7 triggers / 3 conditions / 10 actions, opt-in write mode (off by default) and pinned-TLS local heat-pump LAN.</p></div></figcaption>
         </figure>
@@ -349,9 +349,9 @@
                   data-lightbox-src="../assets/dashboard-heat-simple-en.webp"
                   data-lightbox-title="Heat pump household bloom diagram"
                   data-lightbox-caption="Simplified everyday view turning technical hydronics and COP metrics into calm, glanceable energy flow for the whole family.">
-            <img src="../assets/dashboard-heat-simple-en.webp" width="1280" height="820" alt="Simplified household heat pump bloom diagram showing energy flow" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-heat-simple-en.webp" width="2560" height="1600" alt="Simplified household heat pump bloom diagram showing energy flow" loading="lazy" decoding="async">
           </button>
-          <figcaption><div><h3>Heat pump household bloom diagram</h3><p>A calmer companion to the technical schematic, making heat-pump efficiency readable in one second on wall tablets and phones.</p></div></figcaption>
+          <figcaption><div><h3>Heat pump household bloom diagram</h3><p>The default view shown to the family — making heat-pump efficiency readable in one second on wall tablets and phones while the full schematic stays tucked away one layer deeper.</p></div></figcaption>
         </figure>
 
         <figure class="tour-screen" id="heat-smartprice" data-screen="heat-smartprice" hidden>
@@ -359,7 +359,7 @@
                   data-lightbox-src="../assets/dashboard-heat-smartprice-en.webp"
                   data-lightbox-title="Smart Price 30d DK2 controller"
                   data-lightbox-caption="Automated circuit offset comparing live all-in DK2 price against 30-day rolling percentiles with outdoor cold-temp and living-room comfort guards.">
-            <img src="../assets/dashboard-heat-smartprice-en.webp" width="1280" height="820" alt="Smart Price 30d DK2 heat pump controller circuit row showing Pre-heat +1°C, 30-day median reason text and Auto ON" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-heat-smartprice-en.webp" width="2560" height="1600" alt="Smart Price 30d DK2 heat pump controller circuit row showing Pre-heat +1°C, 30-day median reason text and Auto ON" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Smart Price 30d DK2 controller</h3><p>Automatically boosts on cheap hours (<code>guard_cold</code> protected) and shaves peaks (<code>guard_room</code> protected), logging a clear plain-English reason straight on the circuit row.</p></div></figcaption>
         </figure>
@@ -369,7 +369,7 @@
                   data-lightbox-src="../assets/dashboard-ev-en.webp"
                   data-lightbox-title="EV, charger & cabin pre-heat"
                   data-lightbox-caption="Electric car state (74% / 258 km, charging 10.8 kW), wallbox charger controls, cabin pre-heat and dark-mode Hellebæk coastal map.">
-            <img src="../assets/dashboard-ev-en.webp" width="1280" height="820" alt="EV panel showing charge percentage, range, charging power, wallbox controls and dark coastal map" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-ev-en.webp" width="2560" height="1600" alt="EV panel showing charge percentage, range, charging power, wallbox controls and dark coastal map" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>EV, charger &amp; cabin pre-heat</h3><p>Combines battery %, range, lock/door state, smart EV charging (single source of truth for overnight charging), wallbox charger telemetry and Nominatim map pins.</p></div></figcaption>
         </figure>
@@ -379,7 +379,7 @@
                   data-lightbox-src="../assets/dashboard-vacuums-en.webp"
                   data-lightbox-title="Multi-floor robot vacuums"
                   data-lightbox-caption="Ground-floor and basement robot vacuums with interactive SVG floor plans spanning 15 mapped DA/EN room names.">
-            <img src="../assets/dashboard-vacuums-en.webp" width="1280" height="820" alt="Two robot vacuums with interactive floor plans for basement and ground floor" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-vacuums-en.webp" width="2560" height="1600" alt="Two robot vacuums with interactive floor plans for basement and ground floor" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Multi-floor robot vacuums</h3><p>Select exact rooms across two floors (15 mapped room names &amp; aliases), adjust suction/water repeats or launch smart-clean mode via wall tablet or Lorraine voice.</p></div></figcaption>
         </figure>
@@ -389,7 +389,7 @@
                   data-lightbox-src="../assets/dashboard-appliances-en.webp"
                   data-lightbox-title="Smart connected appliances"
                   data-lightbox-caption="Washing machine (75% / 24m left), dryer, dishwasher and oven progress with cycle-scoped notification deduplication and door-checked remote preheat safety.">
-            <img src="../assets/dashboard-appliances-en.webp" width="1280" height="820" alt="Connected appliances panel showing washing machine, dryer, dishwasher and oven progress" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-appliances-en.webp" width="2560" height="1600" alt="Connected appliances panel showing washing machine, dryer, dishwasher and oven progress" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Smart connected appliances</h3><p>Cycle-scoped completion banners synced across wall tablet, phone and Lorraine’s briefing — snoozing today’s cycle never hides tomorrow’s. Oven preheat verifies door-closed + Remote Start.</p></div></figcaption>
         </figure>
@@ -399,7 +399,7 @@
                   data-lightbox-src="../assets/dashboard-meals-en.webp"
                   data-lightbox-title="Weekly meal plan & grocery sync"
                   data-lightbox-caption="Meal planner synced with Google Calendar, Todoist store tags, nemlig.com delivery slot and Aarstiderne organic veg boxes.">
-            <img src="../assets/dashboard-meals-en.webp" width="1280" height="820" alt="Weekly Meal Plan synced with Google Calendar, Todoist, nemlig.com and Aarstiderne" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-meals-en.webp" width="2560" height="1600" alt="Weekly Meal Plan synced with Google Calendar, Todoist, nemlig.com and Aarstiderne" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Weekly meal plan &amp; grocery sync</h3><p>Connects dinner headcount, allergen checks, Schema.org recipe parsing, incoming Aarstiderne boxes and eTilbudsavis unit-price matching across 14 Danish chains.</p></div></figcaption>
         </figure>
@@ -409,7 +409,7 @@
                   data-lightbox-src="../assets/dashboard-outdoors-en.webp"
                   data-lightbox-title="Coastline, moon & garden sensors"
                   data-lightbox-caption="DMI OceanObs v2 Hornbæk sea level (+14 cm) and water temperature (4.8°C), waning gibbous moon phase, Open-Meteo 5-day forecast and garden soil moisture sensors.">
-            <img src="../assets/dashboard-outdoors-en.webp" width="1280" height="820" alt="Øresund outdoors view showing coastal narrative, sea level, water temp, lunar phase, forecast and garden sensors" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-outdoors-en.webp" width="2560" height="1600" alt="Øresund outdoors view showing coastal narrative, sea level, water temp, lunar phase, forecast and garden sensors" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Coastline, moon &amp; garden sensors</h3><p>Open-Meteo 5-day forecast (morning/midday/evening split), DMI Hornbæk sea level &amp; water temp, Jean Meeus moon phase, soil moisture sensors and strictly on-demand VesselAPI (150 calls/mo cap).</p></div></figcaption>
         </figure>
@@ -419,7 +419,7 @@
                   data-lightbox-src="../assets/dashboard-network-en.webp"
                   data-lightbox-title="Mesh Wi-Fi & Homey Pro health"
                   data-lightbox-caption="Live WAN/node health, CPU/RAM/backhaul, pinned TLS cert and confirm-gated node reboot — plus privacy-safe summary pills for shared tablets.">
-            <img src="../assets/dashboard-network-en.webp" width="1280" height="820" alt="Mesh Wi-Fi topology showing throughput and healthy status" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-network-en.webp" width="2560" height="1600" alt="Mesh Wi-Fi topology showing throughput and healthy status" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Mesh Wi-Fi &amp; Homey Pro health</h3><p>Shows node backhaul, throughput, Homey Pro CPU/RAM/storage/temp and confirm-gated reboots. Shared tablets receive only a minimal health pill (hidden from <code>kids</code> profiles).</p></div></figcaption>
         </figure>
@@ -429,7 +429,7 @@
                   data-lightbox-src="../assets/dashboard-lorraine-en.webp"
                   data-lightbox-title="Lorraine Øresund Home (69 tools · 9 skills)"
                   data-lightbox-caption="Redesigned bilingual Øresund greeting screen with live lowest power price card, school/Zenbi shortcuts and meal/grocery entry point.">
-            <img src="../assets/dashboard-lorraine-en.webp" width="960" height="914" alt="Redesigned Lorraine Øresund home screen with greeting, lowest power price mini chart, school and grocery shortcuts" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-lorraine-en.webp" width="1920" height="1800" alt="Redesigned Lorraine Øresund home screen with greeting, lowest power price mini chart, school and grocery shortcuts" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Lorraine Øresund Home (69 tools · 9 skills)</h3><p>Speaks and types in English and Danish across five AI modes (local, Gemini, OpenAI, Claude, Ollama) with Gemini Live voice and 8 selectable TTS voices.</p></div></figcaption>
         </figure>
@@ -439,7 +439,7 @@
                   data-lightbox-src="../assets/dashboard-lorraine-answer-en.webp"
                   data-lightbox-title="Lorraine Rich Answer Cards"
                   data-lightbox-caption="Structured interactive Answer Card uniting a 7-day meal plan with nemlig.com, Aarstiderne and Todoist store-routed items.">
-            <img src="../assets/dashboard-lorraine-answer-en.webp" width="960" height="914" alt="Lorraine Øresund rich Answer Card summarizing meal plan, nemlig.com, Aarstiderne and Todoist items" loading="lazy" decoding="async">
+            <img src="../assets/dashboard-lorraine-answer-en.webp" width="1920" height="1800" alt="Lorraine Øresund rich Answer Card summarizing meal plan, nemlig.com, Aarstiderne and Todoist items" loading="lazy" decoding="async">
           </button>
           <figcaption><div><h3>Lorraine Rich Answer Cards</h3><p>Replaces walls of chat text with crisp interactive cards summarizing meal plans, grocery drafts, energy checks and approval steps at a glance.</p></div></figcaption>
         </figure>
