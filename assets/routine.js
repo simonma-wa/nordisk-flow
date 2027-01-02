@@ -39,9 +39,9 @@
     svg.innerHTML = '';
 
     const labelTpl = svg.dataset.ariaTemplate || (danish
-      ? 'Illustrativ DK2 elpris 00–09. Billigste 2-timers vindue: {window}.'
-      : 'Illustrative DK2 price 00–09. Cheapest 2-hour window: {window}.');
-    svg.setAttribute('aria-label', labelTpl.replace('{window}', clock(startHour) + '–' + clock(startHour + 2)));
+      ? 'Illustrativ DK2 elpris 00-09. Billigste 2-timers vindue: {window}.'
+      : 'Illustrative DK2 price 00-09. Cheapest 2-hour window: {window}.');
+    svg.setAttribute('aria-label', labelTpl.replace('{window}', clock(startHour) + '-' + clock(startHour + 2)));
 
     hourlyPrices.forEach((price, hour) => {
       const h = Math.max(8, (price / maxPrice) * usableH);
@@ -57,11 +57,11 @@
       rect.setAttribute('height', h.toFixed(1));
       rect.setAttribute('rx', '4');
       if (inWindow) {
-        rect.setAttribute('fill', '#f2e1c4');
+        rect.setAttribute('fill', '#b9d4db');
       } else if (pastDeparture) {
-        rect.setAttribute('fill', 'rgba(255,255,255,0.14)');
+        rect.setAttribute('fill', 'rgba(238,243,245,0.14)');
       } else {
-        rect.setAttribute('fill', 'rgba(132,193,136,0.45)');
+        rect.setAttribute('fill', 'rgba(104,174,184,0.48)');
       }
       svg.appendChild(rect);
 
@@ -73,7 +73,7 @@
         text.setAttribute('font-size', '9.5');
         text.setAttribute('font-family', 'DM Sans, system-ui, sans-serif');
         text.setAttribute('font-weight', inWindow ? '700' : '400');
-        text.setAttribute('fill', inWindow ? '#f2e1c4' : 'rgba(200,210,198,0.78)');
+        text.setAttribute('fill', inWindow ? '#eef3f5' : 'rgba(185,199,206,0.82)');
         text.textContent = String(hour).padStart(2, '0');
         svg.appendChild(text);
       }
@@ -85,7 +85,7 @@
     const windowAvg = Math.round((hourlyPrices[start] + hourlyPrices[start + 1]) / 2);
     const peakAvg = Math.round(Math.max(...hourlyPrices.slice(0, hour)));
     const times = {
-      charge: clock(start) + '–' + clock(start + 2),
+      charge: clock(start) + '-' + clock(start + 2),
       light: clock(hour - 1, 15),
       warm: clock(hour - 1, 45)
     };
@@ -98,7 +98,6 @@
       if (depEl) depEl.textContent = clock(hour);
     }
 
-    // Update Liquid Glass mini-status card (if rendered on page).
     if (glassCard) {
       const set = (selector, text) => {
         const el = glassCard.querySelector(selector);
@@ -108,7 +107,7 @@
       set('[data-glass-charge]', times.charge);
       set('[data-glass-light]', times.light);
       set('[data-glass-warm]', times.warm);
-      const unit = glassCard.dataset.priceUnit || (danish ? 'øre/kWh' : 'øre/kWh');
+      const unit = glassCard.dataset.priceUnit || 'øre/kWh';
       set('[data-glass-price]', `${windowAvg} ${unit}`);
       const delta = Math.max(0, Math.round(((peakAvg - windowAvg) / peakAvg) * 100));
       const saveTpl = glassCard.dataset.savingsTemplate || (danish
@@ -118,13 +117,11 @@
       renderChart(glassCard.querySelector('[data-routine-chart]'), start, hour);
     }
 
-    // Also render any standalone chart outside [data-routine-glass].
     for (const svg of document.querySelectorAll('[data-routine-chart]')) {
       if (!glassCard || !glassCard.contains(svg)) renderChart(svg, start, hour);
     }
   }
 
-  // Shared state across homepage, showroom, and DA/EN switch.
   let departure = 7;
   try {
     const saved = Number(sessionStorage.getItem('nordisk-flow-demo-departure'));
@@ -132,7 +129,6 @@
   } catch { /* Graceful fallback when storage is disabled. */ }
   showPlan(departure);
 
-  // Recycling bin sync (optional widget present on showroom/legacy pages).
   const recycle = document.querySelector('#sample-recycle input');
   if (recycle) {
     const showBinStatus = () => {

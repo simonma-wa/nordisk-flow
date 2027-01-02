@@ -4,7 +4,7 @@
   const danish = language === 'da';
   const base = new URL(danish ? './' : '../', page);
 
-  // Preserve original bilingual and feature deep links.
+  // Preserve original bilingual and feature deep links on homepage only.
   const legacyLanguage = page.searchParams.get('lang')?.toLowerCase();
   const targetLanguage = ['en', 'eng'].includes(legacyLanguage) ? 'en'
     : ['da', 'dk'].includes(legacyLanguage) ? 'da' : language;
@@ -13,10 +13,7 @@
     'lorraine-console', 'hellebaek-gallery', 'hellebaek-gallery-wrap',
     'tablet-canvas', 'familietavlen', 'beregner', 'est-price-output'
   ];
-  const isHome = !location.pathname.endsWith('showroom.html') &&
-    !location.pathname.endsWith('teknik.html') &&
-    !location.pathname.endsWith('technology.html') &&
-    !location.pathname.endsWith('404.html');
+  const isHome = !/\/(?:showroom|teknik|technology|404)\.html$/i.test(page.pathname);
 
   if (isHome && legacySections.includes(page.hash.slice(1))) {
     const target = new URL('showroom.html', base);
@@ -47,31 +44,121 @@
     });
   }
 
-  // Sticky header scroll elevation.
-  const header = document.querySelector('header');
-  if (header) {
-    const updateScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
+  // Single-tree responsive popover header controller.
+  const header = document.querySelector('.site-header') || document.querySelector('header');
+  const inner = header ? header.querySelector('.header-inner') : null;
+  const wordmark = header ? header.querySelector('.wordmark') : null;
+  const menu = document.getElementById('site-menu');
+  const menuButton = header ? header.querySelector('.menu-button') : null;
+  const supportsPopover = Boolean(menu && typeof menu.showPopover === 'function');
+
+  function isMenuOpen() {
+    if (!menu) return false;
+    return supportsPopover
+      ? menu.matches(':popover-open')
+      : menu.classList.contains(':popover-open');
   }
 
-  // Accessible mobile menu toggle (click link or press Escape).
-  const menu = document.querySelector('.mobile-menu');
-  if (menu) {
+  function closeMenu() {
+    if (!menu || !isMenuOpen()) return;
+    if (supportsPopover) {
+      try { menu.hidePopover(); } catch { /* Already closed */ }
+    } else {
+      menu.classList.remove(':popover-open');
+      if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  if (header && !header.hasAttribute('data-home-header')) {
+    const updateScroll = () => {
+      header.classList.add('is-scrolled');
+    };
+    updateScroll();
+    addEventListener('scroll', updateScroll, { passive: true });
+  }
+
+  if (header && inner && wordmark && menu && menuButton) {
+    let measureRaf = 0;
+
+    function updateHeaderLayout() {
+      const wasOpen = isMenuOpen();
+      const wasWide = header.classList.contains('is-wide');
+
+      if (supportsPopover && !wasWide && menu.hasAttribute('popover')) {
+        menu.removeAttribute('popover');
+      }
+      header.classList.add('is-measuring');
+      const gap = parseFloat(getComputedStyle(inner).columnGap || getComputedStyle(inner).gap) || 24;
+      const needed = wordmark.getBoundingClientRect().width + gap + menu.scrollWidth + 8;
+      const available = inner.clientWidth;
+      const fitsWide = available >= needed;
+      header.classList.remove('is-measuring');
+
+      if (fitsWide) {
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+        menu.classList.remove(':popover-open');
+        menuButton.removeAttribute('aria-expanded');
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen) {
+          if (supportsPopover) {
+            try { menu.showPopover(); } catch { /* Ignore if top-layer unavailable */ }
+          } else {
+            menu.classList.add(':popover-open');
+            menuButton.setAttribute('aria-expanded', 'true');
+          }
+        } else if (!supportsPopover) {
+          menuButton.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+
+    const scheduleMeasure = () => {
+      if (measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        updateHeaderLayout();
+      });
+    };
+
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(scheduleMeasure);
+      ro.observe(inner);
+    } else {
+      addEventListener('resize', scheduleMeasure, { passive: true });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleMeasure);
+    }
+    updateHeaderLayout();
+
     menu.addEventListener('click', event => {
-      if (event.target.closest('a')) menu.open = false;
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
+      if (event.target.closest('a') && !header.classList.contains('is-wide')) {
+        closeMenu();
       }
     });
-    document.addEventListener('click', event => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
-    });
+
+    if (!supportsPopover) {
+      menuButton.addEventListener('click', () => {
+        if (header.classList.contains('is-wide')) return;
+        const nextOpen = !menu.classList.contains(':popover-open');
+        menu.classList.toggle(':popover-open', nextOpen);
+        menuButton.setAttribute('aria-expanded', String(nextOpen));
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isMenuOpen()) {
+          closeMenu();
+          menuButton.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (isMenuOpen() && !menu.contains(event.target) && !menuButton.contains(event.target)) {
+          closeMenu();
+        }
+      });
+    }
   }
 
   // Update dynamic copyright year if present.
@@ -169,6 +256,30 @@
     setTimeout(() => note.classList.remove('is-highlighted'), 2800);
   }
 
+  // Sync :user-invalid / fallback validation state with ARIA attributes.
+  function syncValidity(field) {
+    if (!field || typeof field.checkValidity !== 'function') return;
+    const valid = field.checkValidity();
+    field.classList.toggle('user-invalid-fallback', !valid);
+    if (!valid) {
+      field.setAttribute('aria-invalid', 'true');
+      field.dataset.error = field.validationMessage || (danish ? 'Tjek feltet.' : 'Please check this field.');
+    } else {
+      field.removeAttribute('aria-invalid');
+      delete field.dataset.error;
+    }
+  }
+
+  for (const field of form.querySelectorAll('input, textarea, select')) {
+    field.addEventListener('blur', () => syncValidity(field));
+    field.addEventListener('invalid', () => syncValidity(field));
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid') || field.classList.contains('user-invalid-fallback')) {
+        syncValidity(field);
+      }
+    });
+  }
+
   function buildMessage() {
     const service = interest?.selectedOptions?.[0]?.textContent || (danish ? 'Rådgivning' : 'Enquiry');
     const greeting = form.dataset.greeting || (danish ? 'Hej Simon,' : 'Hi Simon,');
@@ -176,7 +287,7 @@
     const signoff = form.dataset.signoff || (danish ? 'Venlig hilsen' : 'Best regards');
     const closing = firstName?.value.trim() ? signoff + '\n' + firstName.value.trim() : '';
     return {
-      subject: 'Nordisk Flow · ' + service,
+      subject: 'Nordisk Flow: ' + service,
       body: [greeting, intro + ' ' + service.toLowerCase() + '.', note?.value.trim() || '', closing]
         .filter(Boolean).join('\n\n')
     };
@@ -221,7 +332,7 @@
   }
 
   // Seamless in-page estimator handoff (fires from demo.js when on same page).
-  window.addEventListener('nf:estimate-apply', event => {
+  addEventListener('nf:estimate-apply', event => {
     const detail = event.detail || {};
     if (interest && detail.service && Array.from(interest.options).some(opt => opt.value === detail.service)) {
       interest.value = detail.service;
@@ -234,7 +345,7 @@
     }
     updateDraft();
     const target = document.getElementById('kontakt') || form;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => note?.focus({ preventScroll: true }), reduced ? 0 : 450);
     if (detail.toast) showToast(detail.toast);

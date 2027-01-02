@@ -1,5 +1,77 @@
 (() => {
-  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateTrace(container) {
+    if (reducedMotion()) return;
+    const chips = container.querySelectorAll('.trace-chip');
+    chips.forEach((chip, i) => {
+      chip.classList.remove('is-entering');
+      chip.style.animationDelay = `${i * 70}ms`;
+      void chip.offsetWidth;
+      chip.classList.add('is-entering');
+    });
+  }
+
+  function initTablist({ container, tabs, panels, getTabId, onSelect }) {
+    if (!container || !tabs.length || !panels.length) return null;
+
+    function activate(tab, { focus = false, scrollTab = false, triggerCallback = true, animate = false } = {}) {
+      const targetId = getTabId(tab);
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        if (item.hasAttribute('aria-current')) item.removeAttribute('aria-current');
+      }
+      for (const panel of panels) {
+        const match = panel.id === targetId;
+        if (match) {
+          panel.removeAttribute('hidden');
+          panel.setAttribute('tabindex', '0');
+          if (animate) animateTrace(panel);
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      }
+      if (scrollTab) {
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+      if (focus) tab.focus({ preventScroll: true });
+      if (triggerCallback && onSelect) onSelect(targetId, tab);
+    }
+
+    container.addEventListener('click', event => {
+      const tab = event.target.closest('[role="tab"], [data-job-tab], [data-job-link], [data-choice]');
+      if (!tab || !tabs.includes(tab)) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(tab, { scrollTab: true, animate: true });
+    });
+
+    container.addEventListener('keydown', event => {
+      const current = event.target.closest('[role="tab"], [data-job-tab], [data-job-link], [data-choice]');
+      if (!current || !tabs.includes(current)) return;
+      const index = tabs.indexOf(current);
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[nextIndex], { focus: true, scrollTab: true, animate: true });
+    });
+
+    for (const panel of panels) {
+      panel.addEventListener('beforematch', () => {
+        const match = tabs.find(tab => getTabId(tab) === panel.id);
+        if (match) activate(match, { scrollTab: true });
+      });
+    }
+
+    return { activate };
+  }
 
   // 1) "2+2=5" Use-Case Category Filter.
   for (const filterGroup of document.querySelectorAll('[data-usecase-filter]')) {
@@ -40,84 +112,39 @@
     applyFilter(initial);
   }
 
-  // 2) Homepage Lorraine 4-Task Switcher ([data-jobs]).
+  // 2) Homepage Lorraine Task Switcher ([data-jobs]).
   const jobs = document.querySelector('[data-jobs]');
   if (jobs) {
-    const links = [...jobs.querySelectorAll('[data-job-link]')];
-    const examples = [...jobs.querySelectorAll('[data-job]')];
     const jobNav = jobs.querySelector('.job-nav');
+    const jobTabs = jobNav ? [...jobNav.querySelectorAll('[data-job-tab], [data-job-link]')] : [];
+    const jobPanels = [...jobs.querySelectorAll('[data-job]')];
+    const getJobId = tab => tab.dataset.jobTab || (tab.hash ? tab.hash.slice(1) : '');
 
-    function animateTrace(container) {
-      if (reducedMotion()) return;
-      const chips = container.querySelectorAll('.trace-chip');
-      chips.forEach((chip, i) => {
-        chip.classList.remove('is-entering');
-        chip.style.animationDelay = `${i * 70}ms`;
-        void chip.offsetWidth;
-        chip.classList.add('is-entering');
-      });
-    }
-
-    function showJob(hash, shouldAnimate = false) {
-      const current = links.find(link => link.hash === hash) || links[0];
-      if (!current) return;
-      for (const link of links) {
-        if (link === current) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
+    const jobController = initTablist({
+      container: jobNav,
+      tabs: jobTabs,
+      panels: jobPanels,
+      getTabId: getJobId,
+      onSelect: id => {
+        const nextHash = '#' + id;
+        if (location.hash !== nextHash) history.pushState(null, '', nextHash);
       }
-      for (const example of examples) {
-        const match = '#' + example.id === current.hash;
-        example.hidden = !match;
-        if (match && shouldAnimate) animateTrace(example);
+    });
+
+    function syncJobFromHash(scrollToCard) {
+      const requested = location.hash.slice(1);
+      const match = jobTabs.find(tab => getJobId(tab) === requested);
+      if (jobController) {
+        jobController.activate(match || jobTabs[0], { triggerCallback: false });
       }
+      if (scrollToCard && match) jobs.scrollIntoView({ block: 'start' });
     }
 
-    function followJobLink() {
-      showJob(location.hash, false);
-      if (links.some(link => link.hash === location.hash)) {
-        jobs.scrollIntoView({ block: 'start' });
-      }
-    }
-
-    followJobLink();
-    window.addEventListener('hashchange', followJobLink);
-
-    if (jobNav) {
-      jobNav.addEventListener('click', event => {
-        const link = event.target.closest('[data-job-link]');
-        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-        showJob(link.hash, true);
-      });
-      jobNav.addEventListener('keydown', event => {
-        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-        const idx = links.indexOf(document.activeElement);
-        if (idx === -1) return;
-        event.preventDefault();
-        let nextIdx = idx;
-        if (event.key === 'ArrowRight') nextIdx = (idx + 1) % links.length;
-        else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + links.length) % links.length;
-        else if (event.key === 'Home') nextIdx = 0;
-        else if (event.key === 'End') nextIdx = links.length - 1;
-        links[nextIdx].focus();
-        links[nextIdx].click();
-      });
-    }
+    syncJobFromHash(true);
+    addEventListener('hashchange', () => syncJobFromHash(true));
   }
 
   // 3) Guided Conversations ([data-chat]) with visual tool-trace stagger.
-  function revealTrace(container) {
-    if (reducedMotion()) return;
-    const chips = container.querySelectorAll('.trace-chip');
-    chips.forEach((chip, i) => {
-      chip.classList.remove('is-entering');
-      chip.style.animationDelay = `${i * 80}ms`;
-      void chip.offsetWidth;
-      chip.classList.add('is-entering');
-    });
-  }
-
   for (const chat of document.querySelectorAll('[data-chat]')) {
     const ask = chat.querySelector('[data-ask]');
     const act = chat.querySelector('[data-act]');
@@ -130,7 +157,7 @@
 
     function reveal(turn, currentBtn, nextBtn) {
       turn.hidden = false;
-      revealTrace(turn);
+      animateTrace(turn);
       if (currentBtn) currentBtn.hidden = true;
       if (nextBtn) nextBtn.hidden = false;
       const response = turn.querySelector('.answer');
@@ -169,36 +196,42 @@
   // 4) Showroom Chapter Navigation (.chapter-nav).
   const nav = document.querySelector('.chapter-nav');
   if (!nav) return;
-  const choices = [...nav.querySelectorAll('[data-choice]')];
+  const chapterTabs = [...nav.querySelectorAll('[data-choice]')];
   const chapters = [...document.querySelectorAll('[data-chapter]')];
-  if (!choices.length || !chapters.length) return;
+  const getChapterId = tab => {
+    const raw = tab.dataset.choice || tab.getAttribute('href') || '';
+    return raw.startsWith('#') ? raw.slice(1) : raw;
+  };
 
-  function select(hash) {
-    const current = choices.find(choice => choice.hash === hash);
-    if (!current) return false;
-    for (const choice of choices) {
-      if (choice === current) choice.setAttribute('aria-current', 'true');
-      else choice.removeAttribute('aria-current');
+  const chapterController = initTablist({
+    container: nav,
+    tabs: chapterTabs,
+    panels: chapters,
+    getTabId: getChapterId,
+    onSelect: id => {
+      const nextHash = '#' + id;
+      if (location.hash !== nextHash) history.pushState(null, '', nextHash);
     }
-    for (const chapter of chapters) {
-      chapter.hidden = '#' + chapter.id !== hash;
+  });
+
+  function syncChapterFromHash(scrollToPanel) {
+    const requested = location.hash.slice(1);
+    const match = chapterTabs.find(tab => getChapterId(tab) === requested);
+    if (chapterController) {
+      chapterController.activate(match || chapterTabs[0], { triggerCallback: false });
     }
-    return true;
+    if (scrollToPanel && match) {
+      document.getElementById(requested)?.scrollIntoView({ block: 'start' });
+    }
   }
 
-  if (!select(location.hash)) select(choices[0].hash);
-  nav.addEventListener('click', event => {
-    const choice = event.target.closest('[data-choice]');
-    if (!choice || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    select(choice.hash);
-    if (location.hash !== choice.hash) history.pushState(null, '', choice.hash);
-  });
-  window.addEventListener('hashchange', () => {
-    if (select(location.hash)) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    } else if (!location.hash || location.hash === '#lorraine-console') {
-      select(choices[0].hash);
+  syncChapterFromHash(false);
+  addEventListener('hashchange', () => {
+    const requested = location.hash.slice(1);
+    if (chapterTabs.some(tab => getChapterId(tab) === requested)) {
+      syncChapterFromHash(true);
+    } else if (!requested || requested === 'lorraine-console') {
+      syncChapterFromHash(false);
     }
   });
 })();
